@@ -10,21 +10,21 @@ emitiendo, el osciloscopio adquiriendo y el módulo de temperatura
 operando de forma simultánea.
 
 Conviene precisar de entrada qué se pretende demostrar. Las sesiones no
-caracterizan el agua: el arreglo no normaliza por la energía del pulso,
-según se estableció en la \cref{sec:equipos}, y la señal registrada
-lleva impresa la respuesta del transductor. Lo que se evalúa es la
-herramienta: cuánto varía de una captura a otra lo que el sistema
-registra bajo condiciones que cambian lentamente, si el eje de tiempos
-reconstruido es estable, y si el registro de sesión conserva la
-información necesaria para examinar todo ello después sin recurrir a la
-memoria del operador.
+caracterizan el agua ni interpretan la señal fotoacústica; su
+procesamiento y análisis quedan fuera del alcance de este trabajo
+(\cref{sec:alcance}). Lo que se evalúa es la herramienta: que las
+secuencias automáticas se completen con los tres instrumentos, que el
+testigo de adquisición marque las capturas que no corresponden a una
+adquisición nueva, que el eje de tiempos reconstruido sea estable y que
+el registro de sesión conserve la información necesaria para examinar
+todo ello después sin recurrir a la memoria del operador.
 
 La evidencia proviene de dos grupos de sesiones. El principal son las
 sesiones del 3 y del 5 de noviembre de 2026, tomadas con el formato de
 registro de 34 columnas (\cref{sec:formato_datos}) y con las versiones
-del código que se detallan abajo; con ellas se evalúan la
-repetibilidad, la estabilidad del eje de tiempos y el comportamiento
-del ruido en ambos modos automáticos. El segundo es la sesión del 25 de
+del código que se detallan abajo; con ellas se evalúan el testigo de
+adquisición, la estabilidad del eje de tiempos y el número de promedios
+en ambos modos automáticos. El segundo es la sesión del 25 de
 agosto de 2026, que se conserva porque es la única que contiene un
 cambio deliberado de un parámetro del láser.
 
@@ -58,30 +58,20 @@ consideradas.
 
 \begin{table}[htbp]
   \centering
-  \caption{Capturas automáticas de las sesiones de noviembre. $N$:
-    adquisiciones promediadas por captura. La amplitud es el valor pico a
-    pico en la ventana de \SIrange{55}{75}{\micro\second} del eje
-    reconstruido. CV: coeficiente de variación de la amplitud. Pendiente
-    y $R^2$: recta de la amplitud contra la temperatura registrada,
-    con la pendiente relativa a la amplitud media. CV residual: el de los
-    residuos de esa recta, con $n-2$ grados de libertad.}
+  \caption{Capturas automáticas de las sesiones de noviembre consideradas
+    en la prueba. $N$: adquisiciones promediadas por captura, según el
+    contador del osciloscopio.}
   \label{tab:sesiones_congeladas}
   \small
-  \setlength{\tabcolsep}{3.5pt}
-  \begin{tabular}{l l c c c c c c}
+  \begin{tabular}{l l c c}
     \toprule
-    Sesión & Modo & Capt. & $N$ & CV & Pendiente & $R^2$ & CV resid. \\
+    Sesión & Modo & Capturas & $N$ \\
     \midrule
-    \texttt{20261103\_194433} & tiempo & 8 & 100 &
-      \SI{2.1}{\percent} & \SI{6.7}{\percent\per\celsius} & 0.62 & \SI{1.4}{\percent} \\
-    \texttt{20261103\_200010} & temp., $\pm\SI{0.1}{\celsius}$ & 6 & 416--452 &
-      \SI{3.6}{\percent} & \SI{3.8}{\percent\per\celsius} & 0.99 & \SI{0.3}{\percent} \\
-    \texttt{20261105\_191232} & temp., $\pm\SI{0.1}{\celsius}$ & 5 & 728--924 &
-      \SI{6.3}{\percent} & \SI{7.9}{\percent\per\celsius} & 0.99 & \SI{0.6}{\percent} \\
-    \texttt{20261105\_200231} & temp., $\pm\SI{0.02}{\celsius}$ & 6 & 14--140 &
-      \SI{14.9}{\percent} & \SI{15.5}{\percent\per\celsius} & 0.98 & \SI{2.4}{\percent} \\
-    \texttt{20261105\_201925} & tiempo & 10 & 100 &
-      \SI{8.1}{\percent} & \SI{16.5}{\percent\per\celsius} & 1.00 & \SI{0.5}{\percent} \\
+    \texttt{20261103\_194433} & tiempo & 8 & 100 \\
+    \texttt{20261103\_200010} & temp., $\pm\SI{0.1}{\celsius}$ & 6 & 416--452 \\
+    \texttt{20261105\_191232} & temp., $\pm\SI{0.1}{\celsius}$ & 5 & 728--924 \\
+    \texttt{20261105\_200231} & temp., $\pm\SI{0.02}{\celsius}$ & 6 & 14--140 \\
+    \texttt{20261105\_201925} & tiempo & 10 & 100 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -113,90 +103,18 @@ marcó todas las capturas de esa sesión en el momento de tomarlas. Desde
 la sesión \texttt{20261105\_195004}, el sistema reafirma el modo de
 adquisición y la condición de paro antes de cada orden de marcha.
 
-\subsubsection{Métrica de amplitud}
-
-La amplitud se mide como el valor pico a pico, una vez restada la línea
-base, dentro de una ventana fija de \SIrange{55}{75}{\micro\second} del
-eje reconstruido mediante la \cref{eq:conv_tiempo}. El eje tiene su cero
-en el evento de disparo y su reconstrucción no depende de la posición
-horizontal del osciloscopio (\cref{sec:origen_tiempos}): en todas las
-sesiones de noviembre el máximo de la señal principal cayó entre
-\SI{65.6}{\micro\second} y \SI{67.7}{\micro\second}, dentro de la
-ventana.
-
-Medir sobre la traza completa no es equivalente. La traza contiene,
-además de la señal principal, rasgos posteriores (a unos 88, 159 y
-\SI{309}{\micro\second}) cuya amplitud relativa cambia de una captura a
-otra; en varias capturas del 5 de noviembre el máximo de la traza
-completa salta a uno de ellos y el mínimo queda en otro, de modo que el
-valor pico a pico de la traza completa mezcla rasgos distintos y
-subestima la variación de la señal principal.
-
-\subsubsection{Repetibilidad y deriva}
-\label{sec:repetibilidad}
-
-El coeficiente de variación dentro de cada sesión va de
-\SI{2.1}{\percent} a \SI{14.9}{\percent}, pero casi toda esa variación
-es una tendencia y no dispersión de captura a captura. En cuatro de las
-cinco sesiones, la amplitud desciende de forma monótona y casi lineal a
-lo largo de la secuencia ($R^2 \geq 0.98$ contra la temperatura
-registrada), y la dispersión en torno a esa tendencia es de
-\SIrange{0.3}{0.6}{\percent} cuando cada captura promedia 100
-adquisiciones o más. Esa dispersión residual acota lo que la
-herramienta añade de una captura a la siguiente. En la sesión con
-margen de $\pm\SI{0.02}{\celsius}$ sube a \SI{2.4}{\percent}, con
-capturas de solo 14 a 140 adquisiciones. La excepción es la
-\texttt{20261103\_194433}, en modo por tiempo: la amplitud cae
-\SI{5.7}{\percent} en las primeras cuatro capturas y en las cuatro
-siguientes se mantiene con un coeficiente de variación de
-\SI{0.25}{\percent}.
-
-La tendencia no puede atribuirse a la temperatura de la muestra. Su
-pendiente relativa va de \SI{3.8}{\percent\per\celsius} a
-\SI{16.5}{\percent\per\celsius} según la sesión, y llega a cuadruplicarse
-entre sesiones de la misma tarde. Más directo:
-a temperaturas casi iguales, la amplitud fue de \SI{9.85}{\milli\volt}
-a \SI{34.4}{\celsius} a las 19:53 (\texttt{20261105\_195004}) y de
-\SI{5.74}{\milli\volt} a \SI{34.3}{\celsius} a las 20:20
-(\texttt{20261105\_201925}): una caída de \SI{42}{\percent} a la misma
-temperatura en menos de media hora. En las
-secuencias, la temperatura y el tiempo transcurrido avanzan juntos, y
-la deriva con el tiempo domina. Su causa ---la emisión del láser, el
-acoplamiento del transductor o la propia muestra--- no puede
-determinarse sin medir la energía de cada pulso.
-
-En consecuencia, las amplitudes que registra el sistema son comparables
-entre capturas consecutivas, con una dispersión de unas décimas de por
-ciento en torno a la tendencia, pero no entre capturas separadas por
-varios minutos ni entre sesiones.
-
 \subsubsection{Estabilidad del eje de tiempos}
 
 El instante del máximo de la señal principal se mantuvo entre
 \SI{66.64}{\micro\second} y \SI{66.72}{\micro\second} en las ocho
 capturas en modo por tiempo del 3 de noviembre, una diferencia de una
-sola muestra (\SI{0.08}{\micro\second}). A lo largo de los barridos ese
-instante se desplaza unas pocas muestras, pero su sentido no es
-consistente: en el del 3 de noviembre pasó de \SI{65.60}{\micro\second}
-a \SI{65.84}{\micro\second} mientras la muestra se enfriaba de
-\SI{40.4}{\celsius} a \SI{37.9}{\celsius}, y en los dos del 5 de
-noviembre se desplazó hacia tiempos menores (de \SI{67.44}{} a
-\SI{67.20}{\micro\second} y de \SI{67.52}{} a
-\SI{66.80}{\micro\second}). Lo que la prueba establece es que el sistema
-resuelve y registra corrimientos de pocas muestras de forma estable; su
-interpretación física queda fuera del alcance de este trabajo y se
-retoma como pregunta abierta en la \cref{sec:trabajo_futuro}.
+sola muestra (\SI{0.08}{\micro\second}). En los barridos por
+temperatura ese instante se desplazó unas pocas muestras. Lo que la
+prueba establece es que el sistema resuelve y registra corrimientos de
+pocas muestras de forma estable; su interpretación física queda fuera
+del alcance de este trabajo.
 
-\subsubsection{Ruido y número de promedios}
-
-El ruido, medido como la desviación estándar de las primeras 400
-muestras de la traza, disminuye con el número de adquisiciones
-promediadas $N$: de \SI{16.3}{\micro\volt} con $N = 14$ a
-\SI{3.4}{\micro\volt} con $N = 396$, un factor de 4.9 frente al 5.3 que
-predice la dependencia $1/\sqrt{N}$. Por encima de unas 400
-adquisiciones se estanca en un piso de unos \SI{3}{\micro\volt}
-(\SIrange{2.8}{3.2}{\micro\volt} con $N$ de 728 a 924), lo que sugiere
-una componente que el promedio no elimina; no se identificó su origen.
+\subsubsection{Número de promedios por captura}
 
 En el modo por temperatura, $N$ no lo fija el operador sino la duración
 de la ventana, es decir, el tiempo que tarda la muestra en cruzar el
@@ -273,28 +191,13 @@ no se anunciaba como tal.
 \subsubsection{Registro del cambio}
 \label{sec:discriminacion}
 
-Con la métrica de la \cref{sec:sesiones_congeladas}, la amplitud media
-pasa de \SI{9.67}{\milli\volt} en la primera serie a
-\SI{8.74}{\milli\volt} en la segunda, una diferencia cercana al
-\SI{10}{\percent}, mientras que el coeficiente de variación dentro de
-cada serie es de \SI{0.42}{\percent} y \SI{0.77}{\percent}.
-
-Esa diferencia no puede atribuirse al cambio del retardo. Entre una
-serie y otra transcurrieron unos doce minutos y la muestra se enfrió al
-menos \SI{0.9}{\celsius}; las sesiones de noviembre muestran que, en
-lapsos así, la amplitud deriva varios por ciento por sí sola, y la
-segunda serie desciende de forma monótona a lo largo de sus diez
-capturas. El retardo, el tiempo transcurrido y la temperatura cambiaron
-juntos, y la sesión no permite separarlos.
-
-Lo que la sesión sí muestra es el valor del registro completo. Con el
-formato de entonces, ni siquiera el cambio del retardo podía
-reconstruirse desde el archivo: dependía de la memoria del operador. El
-formato vigente registra en cada fila \texttt{output\_level},
-\texttt{eo\_delay\_us} y \texttt{burst\_mode}
-(\cref{sec:formato_datos}), además de la marca de tiempo y la
-temperatura, de modo que en una sesión como esta las tres variables
-quedarían a la vista. Separar el efecto de un parámetro del láser
+La sesión muestra el valor del registro completo. Con el formato de
+entonces, el cambio del retardo no podía reconstruirse desde el archivo:
+dependía de la memoria del operador. El formato vigente registra en
+cada fila \texttt{output\_level}, \texttt{eo\_delay\_us} y
+\texttt{burst\_mode} (\cref{sec:formato_datos}), además de la marca de
+tiempo y la temperatura, de modo que en una sesión como esta las tres
+variables quedarían a la vista. Separar el efecto de un parámetro del láser
 exige, además, alternar el parámetro varias veces dentro de la misma
 sesión y medir la energía del pulso, lo que queda como trabajo a
 futuro.
@@ -306,30 +209,19 @@ futuro.
 
 Ambos modos automáticos se recorrieron de punta a punta con los tres
 instrumentos reales; las dos últimas sesiones, con el código de la
-versión entregada. Quedan cuatro límites que conviene declarar.
+versión entregada. Quedan tres límites que conviene declarar.
 
-El primero es la normalización. Sin una medida de la energía de cada
-pulso, la deriva de la amplitud a lo largo de una sesión y entre
-sesiones no puede atribuirse al láser, al transductor ni a la muestra,
-y las amplitudes solo son comparables entre capturas cercanas en el
-tiempo.
+El primero es el objeto de la prueba. Se evalúa la herramienta y no la
+señal fotoacústica: ni la amplitud de la señal ni sus rasgos temporales
+se interpretan, y su identificación con trayectos de la celda
+(\cref{ap:tiempos_arribo}) queda como trabajo a futuro.
 
-El segundo es la métrica. La amplitud se mide en una ventana fija
-alrededor de la señal de mayor amplitud; los rasgos posteriores de la
-traza, cuya amplitud relativa cambia entre capturas, no se analizan. Ni
-esa señal ni los rasgos posteriores se identificaron con trayectos de
-la celda (\cref{ap:tiempos_arribo}): con la separación de
-\SI{50}{\milli\meter}, el arribo directo esperado es de unos
-\SI{34}{\micro\second} y el máximo aparece hacia los
-\SI{66}{\micro\second}. Esa identificación queda como trabajo a
-futuro.
-
-El tercero es la temperatura. La incertidumbre de la temperatura
+El segundo es la temperatura.El tercero es la temperatura. La incertidumbre de la temperatura
 asignada a cada captura la fijan la exactitud y la dispersión de los
 sensores, no el margen de la ventana, y el modo por temperatura recorre
 solo objetivos en descenso (\cref{sec:secuencia}).
 
-El cuarto es el alcance experimental. Las sesiones cubren agua entre
+El tercero es el alcance experimental. Las sesiones cubren agua entre
 unos 29 y \SI{42}{\celsius} en enfriamiento pasivo; no queda establecido
 el comportamiento del sistema con otros líquidos, intervalos más
 amplios o regímenes distintos del enfriamiento pasivo.

@@ -15,7 +15,7 @@ este tipo de medios y las técnicas actuales empleadas con ese fin.
 \label{sec:efecto_fotoacustico}
 % ============================================================
 
-\subsection*{Origen histórico}
+\subsection{Origen histórico}
 
 El efecto fotoacústico fue descrito por primera vez por Alexander
 Graham Bell en 1880 \cite{Bell1880}. Bell trabajaba entonces, junto
@@ -38,7 +38,7 @@ propiedades térmicas de la muestra \cite{RosencwaigGersho1976},
 modelo que se convierte en la referencia estándar de la técnica
 convencional \cite{PatelTam1981}.
 
-\subsection*{Descripción del mecanismo físico}
+\subsection{Descripción del mecanismo físico}
 
 El efecto fotoacústico consiste en la generación de una onda de
 presión en un medio como consecuencia de la absorción de radiación
@@ -64,15 +64,16 @@ etapas sucesivas \cite{Marin2008}:
 \end{enumerate}
 
 La magnitud de la señal depende, en consecuencia, tanto de propiedades
-ópticas ($\alpha$) como termodinámicas y mecánicas del medio
-(coeficiente de expansión volumétrica $\beta$, calor específico a
+ópticas (el coeficiente de absorción óptica $\alpha$) como
+termodinámicas y mecánicas del medio (coeficiente de expansión térmica
+volumétrica $\beta$, calor específico a
 presión constante $C_p$, densidad $\rho$ y velocidad del sonido
 $v_s$). Esta doble dependencia es precisamente lo que convierte al
 efecto fotoacústico en una técnica de caracterización: la señal
 acústica contiene información que no es accesible por medición
 óptica directa.
 
-\subsection*{Régimen modulado y régimen pulsado}
+\subsection{Régimen modulado y régimen pulsado}
 
 Históricamente la técnica se desarrolló en el régimen de
 \textit{excitación modulada}, en el que un haz continuo se interrumpe
@@ -101,35 +102,36 @@ generada admite la forma
     p_0 = \text{const} \cdot \frac{\beta\, v_s^2}{C_p}\, E_0\, \alpha,
     \label{eq:presion_general}
 \end{equation}
-donde $p_0$ es la amplitud de presión acústica, $E_0$ la energía del
-pulso láser, $\beta$ el coeficiente de expansión térmica, $C_p$ el
-calor específico a presión constante, $v_s$ la velocidad acústica y
-$\alpha$ el coeficiente de absorción óptica del medio
-\cite{PatelTam1981}. El agrupamiento $\beta v_s^2 / C_p$ se conoce
-como parámetro de Grüneisen y sintetiza la eficiencia con la que un
-medio convierte calor depositado en presión acústica.
+donde \cite{PatelTam1981}:
+\begin{itemize}
+    \item $p_0$ es la amplitud de presión acústica, en \si{\pascal};
+    \item $E_0$ es la energía del pulso láser, en \si{\joule};
+    \item $\beta$ es el coeficiente de expansión térmica volumétrica,
+          en \si{\per\kelvin};
+    \item $C_p$ es el calor específico a presión constante, en
+          \si{\joule\per\kilogram\per\kelvin};
+    \item $v_s$ es la velocidad del sonido en el medio, en
+          \si{\metre\per\second};
+    \item $\alpha$ es el coeficiente de absorción óptica del medio, en
+          \si{\per\metre}.
+\end{itemize}
+El agrupamiento $\beta v_s^2 / C_p$ es adimensional, se conoce como
+parámetro de Grüneisen y sintetiza la eficiencia con la que un medio
+convierte calor depositado en presión acústica. La constante agrupa los
+factores geométricos de la iluminación, como el radio del haz, y las
+propiedades del pulso láser, que permanecen fijos para un mismo montaje
+\cite{PatelTam1981}.
 
-De la \cref{eq:presion_general} se desprende la propiedad que
-sustenta el uso cuantitativo de la técnica: normalizando la señal
-detectada por la energía del pulso, la cantidad resultante es
-directamente proporcional al coeficiente de absorción óptica del
-medio \cite{PatelTam1981}.
-
-De ahí se sigue también lo que ocurre cuando esa normalización no
-está disponible: sin una medida de $E_0$, la amplitud registrada
-conserva el producto $E_0\,\alpha$ y no permite despejar el
-coeficiente de absorción. El arreglo descrito en el
-\cref{cap:arreglo} no incorpora un sensor calibrado de energía, de
-modo que el análisis de las señales se apoya en amplitudes relativas
-entre capturas de una misma sesión y en su forma temporal, y no en su
-amplitud absoluta.
+De la \cref{eq:presion_general} se desprende que, para un mismo medio
+y una misma energía de pulso, la amplitud de presión es directamente
+proporcional al coeficiente de absorción óptica \cite{PatelTam1981}.
 
 % ============================================================
 \section{El efecto fotoacústico en líquidos de baja absorción}
 \label{sec:fotoacustico_liquidos}
 % ============================================================
 
-\subsection*{Geometría de la fuente acústica}
+\subsection{Geometría de la fuente acústica}
 
 El caso de los líquidos de baja absorción óptica constituye un
 régimen distinto y requiere un tratamiento propio. Si el producto
@@ -169,7 +171,7 @@ $2R/v_s$ \cite{PatelTam1981}. Esta firma bipolar
 es el rasgo distintivo de la generación fotoacústica en volumen y
 es la que se busca identificar en las señales adquiridas.
 
-\subsection*{Sensibilidad alcanzable}
+\subsection{Sensibilidad alcanzable}
 
 La motivación central del régimen pulsado con detección
 piezoeléctrica es la medición de coeficientes de absorción muy
@@ -186,7 +188,7 @@ fotoacústica sobre alternativas ópticas directas cuando el medio de
 interés es esencialmente transparente a la longitud de onda de
 excitación, como ocurre con el agua en la región visible.
 
-\subsection*{Detección con hidrófono de banda ancha}
+\subsection{Detección con hidrófono de banda ancha}
 
 La configuración empleada en este trabajo tiene un antecedente
 directo en el trabajo de Quan \textit{et al.}, quienes generaron
@@ -208,7 +210,7 @@ acústicas múltiples que se superponen a la señal de interés
 \cite{Quan1994}. Este último punto es determinante para el diseño
 de la celda fotoacústica descrita en el \cref{cap:arreglo}.
 
-\subsection*{Mecanismos competidores: electrostricción}
+\subsection{Mecanismos competidores: electrostricción}
 
 Conforme el coeficiente de absorción disminuye, la contribución
 termoelástica descrita en la \cref{sec:efecto_fotoacustico} deja de
@@ -271,29 +273,16 @@ Un aspecto relevante para este trabajo es que la señal fotoacústica
 no depende exclusivamente de la absorción óptica. Como muestra la
 \cref{eq:presion_general}, la amplitud registrada involucra también
 $\beta$, $C_p$ y $v_s$, parámetros que son característicos de cada
-líquido y que varían con la temperatura. En consecuencia, el
-análisis conjunto de la amplitud, la forma temporal y el contenido
-espectral de la señal permite extraer parámetros físicos del medio
-que sirven para discriminar entre un conjunto acotado de líquidos
-candidatos conocidos.
-
-Conviene precisar el alcance de esta afirmación. La identificación
-molecular abierta de una sustancia desconocida requiere realizar un
-barrido espectral, esto es, excitar la muestra a múltiples
-longitudes de onda y reconstruir su espectro de absorción, tal como
-hicieron Patel y Tam para obtener los espectros del agua y del agua
-pesada \cite{PatelTam1981}. Un láser de longitudes de onda fijas
-como el empleado en este trabajo no permite ese barrido. El objetivo
-perseguido aquí es, por tanto, la caracterización de parámetros
-físicos y la discriminación entre candidatos conocidos, no la
-identificación espectroscópica abierta.
+líquido y que varían con la temperatura, razón por la cual el sistema
+desarrollado registra la temperatura de la muestra junto con cada
+captura.
 
 % ============================================================
 \section{Técnicas actuales de caracterización de líquidos}
 \label{sec:tecnicas_actuales}
 % ============================================================
 
-\subsection*{Espectrofotometría de transmisión}
+\subsection{Espectrofotometría de transmisión}
 
 El método de referencia para determinar el coeficiente de absorción
 óptica de un líquido es la medición directa de la transmitancia,
@@ -309,7 +298,15 @@ significado. Es esta limitación la que motivó el desarrollo de las
 técnicas fotoacústicas para la medición de absorciones débiles
 \cite{PatelTam1981}.
 
-\subsection*{Fotoacústica de gas con micrófono}
+\subsection{Técnicas fotoacústicas}
+
+Las variantes fotoacústicas se distinguen por el tipo de excitación
+(modulada o pulsada) y por el modo de detectar la onda de presión. La
+primera de ellas emplea un gas como medio de acoplamiento, pero se
+aplica a muestras condensadas, sólidas o líquidas, colocadas en
+contacto con él \cite{RosencwaigGersho1976,PatelTam1981}.
+
+\subsubsection{Fotoacústica de gas con micrófono}
 
 La configuración convencional, derivada del trabajo de Bell y
 reactivada en los años setenta, emplea un haz modulado y un
@@ -321,7 +318,7 @@ hacia el gas, un mecanismo de acoplamiento ineficiente que limita
 la sensibilidad y restringe su utilidad a absorciones
 relativamente altas \cite{PatelTam1981}.
 
-\subsection*{Detección piezoeléctrica con excitación modulada}
+\subsubsection{Detección piezoeléctrica con excitación modulada}
 
 Una mejora intermedia consiste en conservar la modulación a
 frecuencias de audio pero sustituir el micrófono por un transductor
@@ -332,7 +329,7 @@ detección con micrófono, pero la excitación modulada continúa
 limitando la relación señal a ruido alcanzable frente al régimen
 pulsado.
 
-\subsection*{Métodos ópticos de detección}
+\subsubsection{Detección óptica de la onda de presión}
 
 La onda de presión también puede detectarse por vía óptica, sin
 transductor en contacto. Las variaciones locales de presión alteran
@@ -344,7 +341,7 @@ Estos métodos evitan perturbar mecánicamente la muestra, a costa de
 un arreglo óptico considerablemente más complejo y de una
 alineación más delicada.
 
-\subsection*{Fotoacústica pulsada con detección piezoeléctrica}
+\subsubsection{Fotoacústica pulsada con detección piezoeléctrica}
 
 La técnica adoptada en este trabajo combina excitación por pulsos
 láser cortos, detección piezoeléctrica en contacto directo con el

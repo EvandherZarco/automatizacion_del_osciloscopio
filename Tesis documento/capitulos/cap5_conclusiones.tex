@@ -17,8 +17,8 @@ osciloscopio y el registro de la temperatura de la muestra en cada
 punto experimental. El resultado es un sistema de control e
 instrumentación orientado a software: los tres instrumentos se operan
 desde una sola aplicación, la secuencia de medición se ejecuta sin
-intervención entre puntos, y cada captura queda guardada junto con las
-condiciones bajo las cuales fue tomada. El aporte es ese sistema y la
+intervención entre puntos, y cada captura queda guardada junto con los
+metadatos necesarios para reconstruirla en unidades físicas. El aporte es ese sistema y la
 verificación que lo respalda, no la caracterización del fenómeno
 fotoacústico. La \cref{tab:objetivos_evidencia} contrasta cada objetivo
 particular con su evidencia y declara el estado en que queda; las
@@ -81,7 +81,7 @@ salvedades se desarrollan en las limitaciones que cierran esta sección.
   \end{tabular}
 \end{table}
 
-\subsection*{El sistema como resultado}
+\subsection{El sistema como resultado}
 
 Lo que la operación manual no garantizaba no era la velocidad, sino la
 correspondencia entre un dato y las condiciones que lo produjeron. Una
@@ -101,19 +101,14 @@ aplicó. Entrega menos control y más confianza, y para un sistema cuyo
 producto son datos destinados a sostener afirmaciones, la confianza es
 lo que importa.
 
-Las sesiones de noviembre (\cref{sec:sesiones_congeladas}) acotan
-cuánto vale ese dato. Entre capturas consecutivas, la amplitud de la
-señal principal se dispersa de 0.3 a \SI{0.6}{\percent} en torno a su
-tendencia; pero esa tendencia es una deriva monótona de hasta
-\SI{34}{\percent} a lo largo de una sesión, y a la misma temperatura la
-amplitud cayó \SI{42}{\percent} en menos de media hora. Las amplitudes
-registradas solo son comparables entre capturas cercanas en el tiempo.
-El sistema no oculta esa deriva; la registra con la información
-suficiente para verla ---la marca de tiempo, la temperatura y los
-parámetros del láser de cada captura---, aunque no para atribuirla, lo
-que exige medir la energía del pulso.
+Las sesiones de noviembre (\cref{sec:sesiones_congeladas}) muestran ese
+registro en uso: ambos modos automáticos completaron sus secuencias con
+los tres instrumentos, el testigo corregido marcó en el momento de
+ocurrir una sesión completa con el promedio acumulado, y el instante de
+la señal principal se mantuvo dentro de una muestra entre las capturas
+de una misma secuencia por tiempo.
 
-\subsection*{La verificación como método}
+\subsection{La verificación como método}
 
 El acceso al laboratorio fue el recurso más escaso, y obligó a separar
 lo que depende de la lógica del programa ---validable por simulación,
@@ -145,7 +140,7 @@ propia herramienta de verificación se equivocó una vez (falla~6), y
 solo el contraste con una magnitud independiente distinguió el hallazgo
 del artefacto.
 
-\subsection*{Limitaciones del trabajo}
+\subsection{Limitaciones del trabajo}
 \label{sec:limitaciones}
 
 La primera es de alcance experimental. El modo por temperatura se
@@ -157,13 +152,7 @@ noviembre de 2026, que revelaron la falla del testigo de adquisición
 noviembre, marcó en el momento de ocurrir una sesión completa con el
 promedio acumulado (\cref{sec:sesiones_congeladas}). La prueba
 integrada (\cref{sec:prueba_integrada}) se apoya en las sesiones del 3 y
-del 5 de noviembre: entre capturas consecutivas la amplitud se dispersa
-unas décimas de por ciento en torno a su tendencia, pero deriva hasta
-\SI{34}{\percent} a lo largo de una sesión, sin que pueda atribuirse al
-láser, al transductor ni a la muestra mientras el arreglo no mida la
-energía del pulso; por la misma razón, la sesión del 25 de agosto
-registra el cambio de un parámetro del láser pero no permite atribuirle
-la diferencia de amplitud. No queda
+del 5 de noviembre y evalúa la herramienta, no la señal fotoacústica. No queda
 establecido el
 comportamiento del sistema sobre otros líquidos, intervalos más amplios
 o regímenes distintos del enfriamiento pasivo, y el modo por temperatura
@@ -188,10 +177,9 @@ exactitud de \SI{\pm0.5}{\celsius} del DS18B20 con la muestra caliente, y
 el promedio registrado la incorpora. El módulo, además, solo acepta
 lecturas entre \SI{10}{\celsius} y \SI{50}{\celsius}.
 
-La tercera es que el arreglo no mide la energía del pulso láser, de modo
-que las amplitudes registradas no son normalizables y el sistema no
-puede sostener por sí solo afirmaciones cuantitativas sobre el
-coeficiente de absorción del medio.
+La tercera es que el arreglo no mide la energía del pulso láser: el
+sistema registra los parámetros configurados del láser, pero no la
+energía entregada en cada pulso.
 
 La cuarta es la protección frente a la inactividad
 (\cref{sec:protecciones}): con el láser en marcha y fuera de una
@@ -212,7 +200,7 @@ ciclo de retraso (falla~12). Y el modo degradado, al que la interfaz
 entra si un paro de emergencia no obtiene confirmación en
 \SI{150}{\second}, solo se abandona reiniciando la aplicación.
 
-\subsection*{Balance}
+\subsection{Balance}
 
 El sistema entregado no caracteriza líquidos: hace posible
 caracterizarlos. Convierte una sesión experimental que dependía de la
@@ -226,7 +214,7 @@ ocasiones en que algo salió mal.
 \label{sec:trabajo_futuro}
 % =========================================================
 
-\subsection*{Barrido en ambos sentidos}
+\subsection{Barrido en ambos sentidos}
 
 El código recorre la temperatura de caliente a frío, porque la muestra
 se calienta en un horno de microondas y no hay un calentador controlado
@@ -236,7 +224,7 @@ temperatura en ascenso. Soportar ambos sentidos es un cambio acotado en
 la lógica de la secuencia, pero exige una fuente de calor controlada en
 la celda, y debe hacerse junto con ella.
 
-\subsection*{Estimador de arribo y la pregunta abierta}
+\subsection{Estimador de arribo y la pregunta abierta}
 
 Ningún criterio de umbral resultó robusto frente a la pérdida de
 amplitud que acompaña al enfriamiento (falla~6). En los barridos de noviembre el
@@ -253,7 +241,7 @@ para cada captura, las escalas, la temperatura y la geometría de la
 sesión. La correlación cruzada debería sustituir al umbral en cualquier
 análisis que compare capturas de un mismo barrido.
 
-\subsection*{Mejoras al hardware}
+\subsection{Mejoras al hardware}
 
 El módulo de temperatura podría sustituir la comunicación USB-serial
 por una conexión inalámbrica y alimentarse directamente del puerto USB
@@ -269,7 +257,7 @@ distancia hidrófono--haz, o su medición con un instrumento de mayor
 resolución, reduciría la incertidumbre que hoy domina el cálculo de la
 ventana útil (\cref{ap:tiempos_arribo}).
 
-\subsection*{Estabilización del láser}
+\subsection{Estabilización del láser}
 
 El disparo continuo en modo temperatura (\cref{sec:secuencia}) es una
 decisión tomada ante un tiempo de estabilización no medido. Un primer
@@ -278,11 +266,9 @@ por disparo, registrar el valor pico a pico contra el tiempo hasta que
 se mantenga dentro de \SI{5}{\percent}. Conocido ese tiempo, el sistema
 podría detener el láser entre ventanas y reanudarlo con esa anticipación
 respecto de la apertura que predice la velocidad de enfriamiento,
-reduciendo la energía depositada en la muestra. La misma
-caracterización aclararía si la deriva de la amplitud a lo largo de las
-sesiones (\cref{sec:repetibilidad}) se debe al láser.
+reduciendo la energía depositada en la muestra.
 
-\subsection*{Mejoras al software}
+\subsection{Mejoras al software}
 
 La prueba de mutación del verificador (\cref{sec:val_verificador}) se
 aplicó a mano; incorporarla como procedimiento automatizado es lo que
@@ -309,7 +295,7 @@ concentración, temperatura o fecha, y la integración del
 procesamiento ---coeficiente de absorción, corrección por la energía del
 pulso y reportes en PDF--- completarían el flujo hasta el análisis.
 
-\subsection*{Extensión y continuación}
+\subsection{Extensión y continuación}
 
 El sistema fue diseñado y probado con agua. Una extensión directa es
 caracterizar soluciones de distintas concentraciones de absorbentes y

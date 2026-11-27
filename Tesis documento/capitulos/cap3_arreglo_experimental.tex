@@ -31,7 +31,7 @@ para la caracterización del hidrófono empleado en este trabajo
 celda física, por lo que su geometría constituye una condición de
 frontera del experimento y no un parámetro de diseño.
 
-\subsection*{Construcción y dimensiones}
+\subsection{Construcción y dimensiones}
 
 La celda es un recipiente prismático de acrílico de \SI{3}{\milli\meter}
 de espesor, ensamblado mediante pestañas y ranuras y sellado con
@@ -95,7 +95,7 @@ aporta beneficio y aproxima la superficie libre al eje del haz.
   \label{fig:celda_completa}
 \end{figure}
 
-\subsection*{Montaje del hidrófono}
+\subsection{Montaje del hidrófono}
 
 Una de las dos paredes transversales de la celda está formada por tres
 placas de acrílico dispuestas coaxialmente, con barrenos de
@@ -115,7 +115,7 @@ como una distancia única, según se detalla en el
 relativa entre el hidrófono y la pared de la celda se conserve entre
 sesiones experimentales.
 
-\subsection*{Geometría de la interacción y consecuencias acústicas}
+\subsection{Geometría de la interacción y consecuencias acústicas}
 
 El haz láser ingresa a la muestra a través de la ventana rectangular
 de cuarzo situada en una de las paredes largas, de manera que su
@@ -174,7 +174,7 @@ interés y complican su interpretación \cite{Quan1994}; la
 \cref{tab:tiempos_celda} cuantifica ese efecto para la celda
 particular empleada en este trabajo.
 
-\subsection*{Naturaleza de los tiempos de la tabla \ref{tab:tiempos_celda}}
+\subsection{Naturaleza de los tiempos de la tabla \ref{tab:tiempos_celda}}
 \label{sec:origen_tiempos}
 
 Los valores de la \cref{tab:tiempos_celda} son tiempos de vuelo:
@@ -203,13 +203,11 @@ Lo que sí es comparable, y lo que la \cref{tab:tiempos_celda} predice,
 son las \emph{diferencias} entre arribos: el intervalo de
 aproximadamente \SI{6}{\micro\second} que separa la señal directa de
 la primera reflexión se conserva con independencia de dónde caiga el
-conjunto dentro del registro. Por esa razón, las magnitudes que el
-\cref{cap:resultados} emplea para juzgar la repetibilidad del sistema
-son amplitudes dentro de una ventana fija del eje reconstruido,
-intervalos y dispersiones, y no posiciones absolutas comparadas entre
-sesiones.
+conjunto dentro del registro. Por esa razón, el \cref{cap:resultados}
+juzga la estabilidad del eje de tiempos dentro de una misma sesión, y no
+con posiciones absolutas comparadas entre sesiones.
 
-\subsection*{Condiciones de operación y limitaciones identificadas}
+\subsection{Condiciones de operación y limitaciones identificadas}
 
 Debe señalarse que la primera reflexión que limita la ventana útil es
 la de la superficie libre, cuya posición depende del volumen vertido
@@ -270,7 +268,7 @@ en el \cref{cap:conclusiones}.
 \label{sec:equipos}
 % ============================================================
 
-\subsection*{Osciloscopio}
+\subsection{Osciloscopio}
 
 La adquisición de señales se realiza con un osciloscopio digital
 Tektronix de la serie TDS5000B. El sistema se validó con
@@ -288,7 +286,7 @@ protocolo VXI-11, lo que permite su control remoto mediante comandos
 SCPI sobre Ethernet. Las características de esta interfaz y su
 aprovechamiento se describen en la \cref{sec:auto_osci}.
 
-\subsection*{Hidrófono}
+\subsection{Hidrófono}
 
 El transductor acústico es el hidrófono diseñado, manufacturado y
 caracterizado por Rangel Mendieta \cite{Rangel2023}. Su elemento
@@ -331,7 +329,7 @@ del hidrófono sumergido en agua supera al doble de la obtenida con el
 hidrófono en aire, lo que confirma un acoplamiento acústico adecuado
 con el medio en el que opera \cite{Rangel2023}.
 
-\subsection*{Alcance de la caracterización del transductor}
+\subsection{Alcance de la caracterización del transductor}
 
 La caracterización del hidrófono, incluida su respuesta en
 frecuencia, corresponde al trabajo en el que fue desarrollado y se
@@ -350,7 +348,7 @@ invariante. El desarrollo
 de un hidrófono de mayor ancho de banda constituye una línea de
 trabajo identificada y se aborda en el \cref{cap:conclusiones}.
 
-\subsection*{Fotodiodo}
+\subsection{Fotodiodo}
 
 El disparo de la adquisición se obtiene mediante un fotodiodo
 amplificado de silicio Thorlabs PDA10A \cite{Rangel2023}, que capta
@@ -366,22 +364,14 @@ acústicos; sin esta referencia, los valores de la
 ya que no existiría un instante conocido desde el cual contar.
 
 Debe precisarse que el fotodiodo no se emplea como medidor de energía
-del pulso. El arreglo no incorpora un sensor calibrado de energía,
-por lo que las señales adquiridas no se normalizan respecto de $E_0$.
-De acuerdo con la \cref{eq:presion_general}, la amplitud registrada
-es proporcional al producto $E_0\,\alpha$, de modo que las
-variaciones de amplitud entre mediciones no pueden atribuirse de
-manera unívoca al coeficiente de absorción del medio. Por esta razón,
-el análisis de las señales en este trabajo se limita a amplitudes
-relativas entre capturas de una misma sesión y a su forma temporal, y
-no a su amplitud absoluta.
+del pulso.
 
 % ============================================================
 \section{Fuente de excitación y trayectoria óptica}
 \label{sec:excitacion}
 % ============================================================
 
-\subsection*{Láser de excitación}
+\subsection{Láser de excitación}
 
 La excitación se realiza con un láser pulsado de estado sólido
 EKSPLA NL303HT-10-SH, de Nd:YAG con conmutación Q, cuyas
@@ -420,7 +410,7 @@ tasa medida en el osciloscopio varió entre sesiones: de 9.1 a 10.0
 adquisiciones por segundo el 3 de noviembre y de 9.2 a 9.4 el 5 de
 noviembre de 2026.
 
-\subsection*{Control de energía}
+\subsection{Control de energía}
 
 El láser no expone un valor de energía por pulso en unidades físicas,
 sino un conjunto de niveles discretos de salida denominados
@@ -435,7 +425,7 @@ modificar el nivel de salida del láser, pero no cuantificar la
 energía resultante. Esta distinción es relevante y se retoma en la
 discusión de resultados del \cref{cap:resultados}.
 
-\subsection*{Trayectoria óptica}
+\subsection{Trayectoria óptica}
 
 El haz emitido incide sobre la ventana rectangular de cuarzo de la
 celda, situada a aproximadamente \SI{27.5}{\centi\meter} de la salida
@@ -481,7 +471,7 @@ La \cref{fig:esquema_optico} resume el arreglo y la
 \label{sec:auto_osci}
 % ============================================================
 
-\subsection*{Interfaz de comunicación}
+\subsection{Interfaz de comunicación}
 
 Los osciloscopios de la serie TDS5000B implementan el protocolo
 VXI-11, un estándar de control de instrumentos sobre TCP/IP basado en
@@ -505,7 +495,7 @@ osciloscopio se encuentra en ejecución. Si dicha aplicación está
 cerrada, los intentos de conexión fallan aunque el instrumento
 responda a nivel de red.
 
-\subsection*{Configuración de la transferencia de datos}
+\subsection{Configuración de la transferencia de datos}
 
 Antes de cualquier adquisición, el módulo de control establece los
 parámetros que gobiernan el formato de transferencia de la forma de
@@ -542,7 +532,7 @@ inferior al desplazamiento del punto de disparo provoca que la
 transferencia contenga únicamente muestras anteriores al evento de
 interés, sin que el instrumento reporte error alguno.
 
-\subsection*{Conversión a unidades físicas}
+\subsection{Conversión a unidades físicas}
 
 La respuesta al comando \texttt{CURVE?} consiste en un bloque binario
 precedido por una cabecera que indica su longitud, y contiene los
@@ -572,7 +562,7 @@ Ambas conversiones se aplican de forma vectorizada sobre el arreglo
 completo mediante \texttt{numpy}, lo que evita iterar sobre registros
 que pueden alcanzar varios millones de muestras.
 
-\subsection*{Parámetros de adquisición: lectura y escritura}
+\subsection{Parámetros de adquisición: lectura y escritura}
 
 El módulo distingue dos grupos de parámetros según quién los
 establece.
@@ -604,7 +594,7 @@ que se reconstruye la señal. Al iniciar una secuencia, el módulo
 guarda el modo y el número de promedios vigentes y los restituye al
 concluirla.
 
-\subsection*{Modos de adquisición}
+\subsection{Modos de adquisición}
 
 El módulo implementa dos formas de adquisición que corresponden a los
 modos de operación descritos en el \cref{cap:resultados}.
@@ -629,7 +619,7 @@ corresponde a unos \SI{18}{\minute}. En ambos modos el valor
 efectivamente integrado se lee con \texttt{ACQ:NUMACQ?} y se guarda
 junto con la captura.
 
-\subsection*{Robustez de la comunicación}
+\subsection{Robustez de la comunicación}
 
 La lectura del preámbulo \texttt{WFMPRE} y la de la curva se
 reintentan hasta tres veces antes de declararse fallidas. El módulo
@@ -663,7 +653,7 @@ adicional.
 \label{sec:auto_laser}
 % ============================================================
 
-\subsection*{Interfaz de comunicación}
+\subsection{Interfaz de comunicación}
 
 El láser expone su control remoto a través de un enlace RS-232 y de
 una biblioteca de enlace dinámico proporcionada por el fabricante,
@@ -684,7 +674,7 @@ temporalmente el directorio de la biblioteca como ruta de búsqueda y
 cambia a él durante la carga, restaurando el directorio original
 inmediatamente después.
 
-\subsection*{Modelo de registros}
+\subsection{Modelo de registros}
 
 El control del instrumento se ejerce mediante lectura y escritura de
 registros identificados por nombre, a través de las funciones
@@ -724,7 +714,7 @@ directamente. Todas las llamadas a la biblioteca se serializan
 mediante un mecanismo de exclusión mutua, requisito impuesto por el
 carácter no reentrante del enlace RS-232 subyacente.
 
-\subsection*{Procedimiento de estado seguro}
+\subsection{Procedimiento de estado seguro}
 
 El sistema incorpora un procedimiento que devuelve el láser a una
 condición de operación segura. Dicho procedimiento se activa ante
@@ -796,7 +786,7 @@ y el peso relativo de los mecanismos de generación también lo hace
 la temperatura del medio impide interpretar correctamente las
 variaciones observadas.
 
-\subsection*{Arquitectura del módulo}
+\subsection{Arquitectura del módulo}
 
 El módulo se compone de un microcontrolador ESP32 WROOM-32
 \cite{EspressifWROOM32} y cuatro sensores digitales de temperatura
@@ -847,7 +837,7 @@ sano, y en las sesiones de noviembre de 2026 la marca aparece activa en
 el \SI{81}{\percent} de las lecturas. Esa función la cumple el contador
 de fallos del firmware que se describe a continuación.
 
-\subsection*{Consideraciones de firmware}
+\subsection{Consideraciones de firmware}
 
 La adquisición de los cuatro sensores incorpora cuatro decisiones que
 merecen mención.
@@ -888,7 +878,7 @@ conversión se solicita y se recoge de forma no bloqueante,
 permitiendo que el firmware permanezca receptivo mientras la
 conversión se encuentra en curso.
 
-\subsection*{Colocación de los sensores}
+\subsection{Colocación de los sensores}
 
 Los cuatro sensores se disponen en las esquinas de la celda,
 completamente sumergidos y próximos al fondo de la cavidad. Esta
@@ -919,7 +909,7 @@ depende del gradiente vertical presente y no fue cuantificada en este
 trabajo. Se documenta aquí como fuente de incertidumbre sistemática y
 se retoma en el \cref{cap:conclusiones}.
 
-\subsection*{Calibración relativa entre sensores}
+\subsection{Calibración relativa entre sensores}
 
 Los sensores DS18B20 no leen exactamente lo mismo aunque estén a la
 misma temperatura: el fabricante declara una exactitud de

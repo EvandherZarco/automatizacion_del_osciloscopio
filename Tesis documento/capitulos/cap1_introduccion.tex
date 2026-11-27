@@ -15,9 +15,7 @@ líquidos de baja absorción óptica. El arreglo es funcional y ha
 sostenido trabajos experimentales previos, pero su operación es
 enteramente manual: cada punto experimental exige coordinar el disparo
 del láser, la adquisición del osciloscopio y el registro de la
-temperatura de la muestra, y anotar aparte las condiciones bajo las
-cuales se tomó la medición. Los fundamentos físicos que justifican esa
-configuración se desarrollan en el \cref{cap:fundamentos}.
+temperatura de la muestra.
 
 La consecuencia más visible de esa operación manual es la lentitud, y
 es también la menos importante. El problema de fondo es la
@@ -64,16 +62,16 @@ o del historial de versiones del programa.
 \label{sec:objetivos}
 % =========================================================
 
-\subsection*{Objetivo general}
+\subsection{Objetivo general}
 
 Desarrollar un sistema de automatización que integre el láser de
 excitación, el osciloscopio de adquisición y la medición de temperatura
 de la muestra bajo una sola aplicación, ejecute secuencias de medición
-sin intervención del operador entre puntos, y conserve para cada
-captura los metadatos necesarios para reconstruirla en unidades físicas
-y para conocer las condiciones bajo las cuales fue adquirida.
+sin intervención del operador entre mediciones, y almacene cada señal
+adquirida junto con los metadatos necesarios para reconstruirla
+posteriormente en unidades físicas.
 
-\subsection*{Objetivos particulares}
+\subsection{Objetivos particulares}
 
 \begin{enumerate}[label=\arabic*.]
   \item Implementar el control programático del láser a través de la
@@ -129,15 +127,12 @@ experimental preexistente. No modifica la celda fotoacústica, diseñada y
 manufacturada en un trabajo anterior, ni el hidrófono, cuyo ancho de
 banda condiciona la forma de las señales registradas; ambos se describen
 en el \cref{cap:arreglo} como condiciones de frontera del experimento.
-Tampoco incorpora un sensor calibrado de energía del pulso láser, de
-modo que las amplitudes adquiridas no son normalizables y el sistema, por
-completo que sea su registro, no sostiene por sí solo afirmaciones
-cuantitativas sobre el coeficiente de absorción del medio.
+Tampoco incorpora un sensor de energía del pulso láser.
 
 El trabajo tampoco caracteriza líquidos. Las sesiones experimentales
 reportadas se realizaron con agua y su propósito es evaluar la
-herramienta —su repetibilidad, su capacidad de distinguir un cambio
-deliberado de parámetros y la integridad de su registro—, no las
+herramienta —que complete sus secuencias, que marque las capturas
+anómalas y que su registro sea íntegro—, no las
 propiedades del líquido empleado. La caracterización de líquidos es lo
 que el sistema hace posible, no lo que este trabajo entrega.
 
