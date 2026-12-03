@@ -1,5 +1,5 @@
 # Corrida de probar_verificacion.py (verificar_sesion.py sobre las sesiones sintéticas de generar_sesion_prueba.py), 2026-12-03
-# Entorno: contenedor Linux, Python 3.13.18, numpy 2.5.3; herramientas sin la comprobación de deriva de onset (nueve condiciones más una sesión limpia); commit base 4c72d3f con cambios sin commit en herramientas/
+# Entorno: contenedor Linux, Python 3.13.18, numpy 2.5.3; herramientas sin la comprobación de deriva de onset ni la columna de pico (nueve condiciones más una sesión limpia); commit base adc38d3 con cambios sin commit en herramientas/
 
 
 === Caso — npy_ausente ===

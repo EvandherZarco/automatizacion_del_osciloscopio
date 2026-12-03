@@ -74,12 +74,6 @@ class Captura:
         return float(self.voltaje_mv.max() - self.voltaje_mv.min())
 
     @property
-    def pico_us(self) -> float:
-        if self.voltaje_mv is None:
-            return float("nan")
-        return float(self.tiempo_us[np.argmax(np.abs(self.voltaje_mv))])
-
-    @property
     def saturada(self) -> bool:
         if self.raw is None:
             return False
@@ -119,14 +113,14 @@ def agrupar_por_escala(capturas: list[Captura]) -> dict[tuple, list[Captura]]:
 
 def tabla(capturas: list[Captura]) -> None:
     print(f"\n{'ID':>6}  {'T °C':>7}  {'Vpp mV':>9}  "
-          f"{'pico µs':>9}  {'ruido mV':>9}  {'modo':>8}  flag")
-    print("-" * 66)
+          f"{'ruido mV':>9}  {'modo':>8}  flag")
+    print("-" * 56)
     for c in capturas:
         if c.problema:
             print(f"{c.etiqueta:>6}  {'—':>7}  {c.problema}")
             continue
         print(f"{c.etiqueta:>6}  {c.temperatura:>7.2f}  {c.vpp_mv:>9.3f}  "
-              f"{c.pico_us:>9.2f}  {c.ruido_mv:>9.4f}  "
+              f"{c.ruido_mv:>9.4f}  "
               f"{c.modo:>8}  {c.error_flag}")
 
 

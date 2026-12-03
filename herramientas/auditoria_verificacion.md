@@ -17,6 +17,32 @@ antes de que existiera el generador de casos de esta sección).
 
 ---
 
+## Equivalencia de numeración de fallas (tesis ↔ auditoría original)
+
+La tesis numera las fallas sin la falla 6 original, que se retiró (su único origen era el
+estimador de onset de `verificar_sesion.py`, eliminado de la herramienta). A partir de la 6
+de la tesis, el número de la tesis es el de la auditoría original menos uno.
+
+| Falla en la tesis | Falla en la auditoría original |
+|---|---|
+| 1 | 1 |
+| 2 | 2 |
+| 3 | 3 |
+| 4 | 4 |
+| 5 | 5 |
+| — (retirada) | 6 |
+| 6 | 7 |
+| 7 | 8 |
+| 8 | 9 |
+| 9 | 10 |
+| 10 | 11 |
+| 11 | 12 |
+| 12 | 13 |
+| 13 | 14 |
+| 14 | 15 |
+
+---
+
 ## `verificar_sesion.py`
 
 ### Tabla de chequeos
@@ -42,7 +68,7 @@ antes de que existiera el generador de casos de esta sección).
 ### Constantes o campos declarados sin uso
 
 - Ninguna constante del módulo queda sin usar: `MARGEN_SATURACION` y `DISPERSION_ACEPTABLE_PCT` se leen todas dentro de `chequeos()`, `tabla()` o `resumen_por_temperatura()`.
-- Campos leídos del CSV pero no usados en ningún chequeo de `chequeos()`: `self.pulsos` (`pulsos_estimados`), `self.eo_delay`, `self.output_level`, `self.timestamp`, `self.modo` (se imprime en `tabla()` pero no participa en ninguna alerta), `self.pico_us` (se imprime en `tabla()` pero no se usa en `chequeos()`).
+- Campos leídos del CSV pero no usados en ningún chequeo de `chequeos()`: `self.pulsos` (`pulsos_estimados`), `self.eo_delay`, `self.output_level`, `self.timestamp`, `self.modo` (se imprime en `tabla()` pero no participa en ninguna alerta).
 
 ---
 
