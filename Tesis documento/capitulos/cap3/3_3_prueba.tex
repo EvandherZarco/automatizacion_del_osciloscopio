@@ -15,7 +15,7 @@ procesamiento y análisis quedan fuera del alcance de este trabajo
 (\cref{sec:alcance}). Lo que se evalúa es la herramienta: que las
 secuencias automáticas se completen con los tres instrumentos, que el
 testigo de adquisición marque las capturas que no corresponden a una
-adquisición nueva, que el eje de tiempos reconstruido sea estable y que
+adquisición nueva, que el eje de tiempos se reconstruya de forma consistente y que
 el registro de sesión conserve la información necesaria para examinar
 todo ello después sin recurrir a la memoria del operador.
 
@@ -23,7 +23,7 @@ La evidencia proviene de dos grupos de sesiones. El principal son las
 sesiones del 3 y del 5 de noviembre de 2026, tomadas con el formato de
 registro de 34 columnas (\cref{sec:formato_datos}) y con las versiones
 del código que se detallan abajo; con ellas se evalúan el testigo de
-adquisición, la estabilidad del eje de tiempos y el número de promedios
+adquisición, la reconstrucción del eje de tiempos y el número de promedios
 en ambos modos automáticos. El segundo es la sesión del 25 de
 agosto de 2026, que se conserva porque es la única que contiene un
 cambio deliberado de un parámetro del láser.
@@ -38,9 +38,10 @@ osciloscopio a \SI{2}{\milli\volt} por división y
 \SI{200}{\micro\second} por división, registros de \num{25000}
 muestras, el láser en disparo continuo con el nivel \textit{E Adjust} y
 un \textit{EO delay} de \SI{3700}{\micro\second}, y una separación
-hidrófono--haz registrada de \SI{50}{\milli\meter}. En todas ellas el
-M.~en~C. Arturo Ronquillo Arvizu operó el sistema en el laboratorio, con
-supervisión a distancia.
+hidrófono--haz registrada de \SI{50}{\milli\meter}. En todas ellas las
+mediciones se realizaron en el laboratorio, con la presencia del
+M.~en~C. Arturo Ronquillo Arvizu, y el sistema se operó y supervisó de
+forma remota mediante escritorio remoto.
 
 No todas corrieron con el mismo código, y la diferencia importa para
 lo que sigue. Las del 3 de noviembre usaron la primera versión del
@@ -103,17 +104,6 @@ marcó todas las capturas de esa sesión en el momento de tomarlas. Desde
 la sesión \texttt{20261105\_195004}, el sistema reafirma el modo de
 adquisición y la condición de paro antes de cada orden de marcha.
 
-\subsubsection{Estabilidad del eje de tiempos}
-
-El instante del máximo de la señal principal se mantuvo entre
-\SI{66.64}{\micro\second} y \SI{66.72}{\micro\second} en las ocho
-capturas en modo por tiempo del 3 de noviembre, una diferencia de una
-sola muestra (\SI{0.08}{\micro\second}). En los barridos por
-temperatura ese instante se desplazó unas pocas muestras. Lo que la
-prueba establece es que el sistema resuelve y registra corrimientos de
-pocas muestras de forma estable; su interpretación física queda fuera
-del alcance de este trabajo.
-
 \subsubsection{Número de promedios por captura}
 
 En el modo por temperatura, $N$ no lo fija el operador sino la duración
@@ -165,24 +155,21 @@ dos valores del retardo no constan en el registro de la sesión: su
 formato, de dieciocho columnas, es anterior a la incorporación de los
 parámetros del láser a cada fila.
 
-\subsubsection{Reconstrucción temporal entre escalas distintas}
+\subsubsection{Verificación del eje de tiempos}
 \label{sec:reconstruccion_escalas}
 
 Las dos series se adquirieron con bases de tiempo diferentes, de modo
-que el máximo de la señal aparece en índices de muestra muy distintos
-según la serie: alrededor de la muestra \num{13641} en la primera y de
-la \num{6729} en la segunda. Reconstruidos los ejes con sus respectivos
-valores de \texttt{XINCR}, \texttt{XZERO} y \texttt{PT\_OFF} mediante la
-\cref{eq:conv_tiempo}, las diecisiete capturas sitúan el máximo de la
-amplitud absoluta entre \SI{69.06}{\micro\second} y
-\SI{69.24}{\micro\second}, con media de \SI{69.16}{\micro\second} y
-desviación estándar de \SI{0.05}{\micro\second}.
+que sus índices de muestra no son comparables entre sí. Reconstruidos
+los ejes con los respectivos valores de \texttt{XINCR}, \texttt{XZERO} y
+\texttt{PT\_OFF} mediante la \cref{eq:conv_tiempo}, las diecisiete
+capturas quedan referidas a un mismo eje de tiempos, consistente entre
+series.
 
-Dos muestreos con resoluciones distintas, aplicados a la misma señal
-física, convergen al mismo instante tras la reconstrucción. Eso valida
-simultáneamente tres cosas: que el preámbulo se consulta de forma
-atómica con la transferencia de la forma de onda, que sus valores se
-escriben correctamente en el registro de sesión, y que la fórmula de
+Dos muestreos con resoluciones distintas, reconstruidos a partir de los
+parámetros de escala que el instrumento reporta, resultan consistentes.
+Eso valida simultáneamente tres cosas: que el preámbulo se consulta de
+forma atómica con la transferencia de la forma de onda, que sus valores
+se escriben correctamente en el registro de sesión, y que la fórmula de
 conversión los interpreta como corresponde. La
 \cref{sec:fallas_entorno} documenta un caso en el que ese emparejamiento
 entre muestras y metadatos falló y produjo una reconstrucción falsa que

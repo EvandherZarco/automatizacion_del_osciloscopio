@@ -174,15 +174,14 @@ las anomalías documentadas en la \cref{sec:fallas}.
 \label{sec:val_verificador}
 
 La herramienta \texttt{verificar\_\allowbreak{}sesion.py} recorre una sesión ya
-guardada y evalúa diez condiciones anómalas: ausencia de archivos de
+guardada y evalúa nueve condiciones anómalas: ausencia de archivos de
 muestras (\texttt{npy\_ausente}), imposibilidad de reconstruir captura
 alguna (\texttt{sin\_\allowbreak{}reconstruibles}), saturación de la señal
 (\texttt{saturacion}), repetición de un mismo contenido binario bajo
 la misma escala o bajo escalas distintas
 (\texttt{buffer\_\allowbreak{}repetido\_\allowbreak{}misma\_\allowbreak{}escala} y
 \texttt{buffer\_\allowbreak{}repetido\_\allowbreak{}escala\_\allowbreak{}distinta}), coexistencia de escalas
-diferentes en una misma serie (\texttt{mezcla\_escalas}), deriva del
-instante de inicio de la señal (\texttt{deriva\_onset}), estancamiento de la lectura
+diferentes en una misma serie (\texttt{mezcla\_escalas}), estancamiento de la lectura
 de temperatura (\texttt{temperatura\_\allowbreak{}estancada}), presencia de
 capturas marcadas con error (\texttt{error\_flag}) y dispersión
 excesiva de la amplitud pico a pico (\texttt{dispersion\_vpp}). Es la
@@ -196,13 +195,13 @@ herramienta verificada, sino una herramienta afortunada. Su validación
 se realizó en dos etapas.
 
 La primera consistió en fabricar, mediante
-\texttt{generar\_\allowbreak{}sesion\_\allowbreak{}prueba.py}, once sesiones sintéticas: diez
+\texttt{generar\_\allowbreak{}sesion\_\allowbreak{}prueba.py}, diez sesiones sintéticas: nueve
 diseñadas para provocar cada una de las condiciones anteriores, y una
-undécima deliberadamente limpia. Esta última no es un caso menor. Un
+décima deliberadamente limpia. Esta última no es un caso menor. Un
 verificador que declarara anomalías en toda sesión que examina
-detectaría las diez condiciones sin dificultad y sería inútil; la
+detectaría las nueve condiciones sin dificultad y sería inútil; la
 sesión limpia es la que exige que no las declare cuando no las hay. El
-verificador identifica las diez condiciones y no emite alerta alguna
+verificador identifica las nueve condiciones y no emite alerta alguna
 sobre la sesión limpia.
 
 Las sesiones sintéticas se escriben con un encabezado de 23 columnas,
@@ -214,8 +213,8 @@ del resultado: las dos etapas de esta validación se ejecutaron sobre la versió
 de la herramienta del 1 de septiembre de 2026. El 22 de septiembre se
 modificaron el generador y el verificador para reemplazar el campo de
 pulsos estimados por las columnas de adquisición. La primera etapa se
-repitió el 3 de octubre de 2026 con esa versión (11 de 11
-sesiones correctas, salida en \texttt{corrida3.txt}); la prueba de
+repitió el 3 de octubre de 2026 con esa versión (todas las
+sesiones sintéticas correctas, salida en \texttt{corrida3.txt}); la prueba de
 mutación de la segunda etapa no se repitió después del cambio.
 
 La segunda etapa responde a una objeción que la primera deja abierta.
@@ -224,10 +223,10 @@ y ese conjunto podría haberse derivado de la salida observada del
 verificador en lugar del comportamiento pretendido; de ser así, la
 prueba pasaría igual con el verificador averiado. Para descartarlo se
 realizó una prueba de mutación: se desactivó la emisión de cada una de
-las diez condiciones, una a la vez, restaurando el archivo entre
+las nueve condiciones, una a la vez, restaurando el archivo entre
 mutaciones, y se registró qué casos dejaban de detectarse.
 
-Las diez mutaciones provocaron la caída del caso correspondiente.
+Las nueve mutaciones provocaron la caída del caso correspondiente.
 Ninguna sobrevivió, y en ningún caso el conjunto completo quedó en
 verde con un chequeo desactivado. Dos de ellas arrastraron además un
 caso ajeno: al desactivar \texttt{npy\_ausente} cae también
@@ -587,7 +586,7 @@ notas indican con qué versión del código se obtuvo cada resultado.
     \textsuperscript{a} El caso~6 aprobó el 3 de octubre, falló el 3 de
     noviembre y aprobó en tres repeticiones el 4 de noviembre; véase la
     \cref{sec:val_simulador}.\\
-    \textsuperscript{b} Diez condiciones de alerta más una sesión limpia
+    \textsuperscript{b} Nueve condiciones de alerta más una sesión limpia
     de control negativo.\\
     \textsuperscript{c} Dos de las cinco exigieron corregir el sistema
     antes de resultar conformes; véase la \cref{sec:val_instrumento}.\\

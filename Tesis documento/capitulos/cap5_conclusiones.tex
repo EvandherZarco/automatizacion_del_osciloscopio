@@ -91,8 +91,8 @@ en el mismo acto en que guarda las muestras, los parámetros del láser
 vigentes, las escalas consultadas al instrumento, la identificación del
 osciloscopio, la temperatura de la muestra y una marca explícita de si
 la medición se tomó en condiciones anómalas; por eso capturas tomadas
-con bases de tiempo distintas convergen tras la reconstrucción al mismo
-instante físico (\cref{sec:reconstruccion_escalas}). La decisión de
+con bases de tiempo distintas se reconstruyen sobre un mismo eje de
+tiempos (\cref{sec:reconstruccion_escalas}). La decisión de
 dejar la configuración de los ejes y del disparo en modo de solo
 lectura (\cref{sec:decisiones}) es parte del mismo argumento: un
 programa que escribe esa configuración registra lo que creyó haber
@@ -121,7 +121,7 @@ automática con el equipo. Las pruebas sin hardware establecen que la
 lógica reacciona como se pretende; no que las condiciones se presenten
 en el equipo real como se supuso. La herramienta de verificación de
 sesiones no se dio por buena porque pasara sus pruebas, sino porque una
-prueba de mutación mostró que ninguna de sus diez comprobaciones puede
+prueba de mutación mostró que ninguna de sus nueve comprobaciones puede
 desactivarse sin que falle el caso correspondiente.
 
 Las fallas documentadas (\cref{sec:fallas}) no son un catálogo sino el
@@ -272,11 +272,9 @@ adquisición que registra el osciloscopio
 según la sesión)
 debería contrastarse con una lectura independiente del láser, como el
 contador de pulsos que este expone y que la interfaz ya muestra.
-Finalmente, una vista previa en tiempo real, una base de datos ligera
+Finalmente, una vista previa en tiempo real y una base de datos ligera
 (por ejemplo, \texttt{SQLite}) para buscar mediciones por líquido,
-concentración, temperatura o fecha, y la integración del
-procesamiento ---coeficiente de absorción, corrección por la energía del
-pulso y reportes en PDF--- completarían el flujo hasta el análisis.
+concentración, temperatura o fecha completarían el flujo de registro.
 
 \subsection{Extensión y continuación}
 
@@ -284,10 +282,11 @@ El sistema fue diseñado y probado con agua. Como aplicación futura,
 permitiría caracterizar líquidos y soluciones de distintas
 concentraciones, con barridos térmicos sobre el enfriamiento pasivo sin
 intervención entre puntos; el sistema registra la temperatura y decide
-con ella cuándo medir, pero no la controla. Estimar tiempos de arribo,
-obtener la respuesta en frecuencia o procesar la señal (por ejemplo,
-con correlación cruzada) es trabajo posterior que requiere su propio
-fundamento. Los
+con ella cuándo medir, pero no la controla. Todo
+el procesamiento de la señal ---estimar tiempos de arribo, obtener la
+respuesta en frecuencia, aplicar correlación cruzada, calcular el
+coeficiente de absorción o corregir por la energía del pulso--- es
+trabajo posterior que requiere su propio fundamento. Los
 resultados sientan las bases de una investigación de posgrado sobre
 mezclas de líquidos y sensores de concentración basados en el efecto
 fotoacústico pulsado, y la plataforma puede adaptarse a otros

@@ -61,8 +61,8 @@ sistema podía hacer ---y se verificó que hizo--- es registrarlas.
     Marcada en ejecución (\cref{sec:verificacion_adquisicion}) \\
     \addlinespace[2pt]
     6 & Artefacto del criterio de umbral & Verificación posterior &
-    \SI{30}{\micro\second} de diferencia aparente entre dos series de la
-    misma muestra; el desplazamiento seguía a la amplitud &
+    Diferencia aparente entre dos series de la misma muestra; seguía al
+    nivel de ruido y no a la señal &
     Documentada; ningún umbral es robusto en un barrido \\
     \addlinespace[2pt]
     12 & Latencia de la bandera del monitor de conexiones &
@@ -97,23 +97,15 @@ marca el testigo del contador de adquisiciones del instrumento
 (\cref{sec:verificacion_adquisicion}).
 
 \paragraph{Artefacto del criterio de umbral (6).} Es una falla de la
-herramienta de verificación, no del sistema de adquisición. El instante
-de inicio de la señal, definido como el primer punto que supera ocho
-veces la desviación estándar del ruido, resultó de
-\SI{31.4}{\micro\second} en una serie y de \SI{1.6}{\micro\second} en
-otra de la misma muestra: el ruido de la segunda era un tercio del de
-la primera (\SI{0.0056}{\milli\volt} contra \SI{0.0171}{\milli\volt}) y
-el umbral cruzaba antes. El instante del máximo, que no depende de
-umbral, coincidió en \SI{69.13}{\micro\second} y
-\SI{69.16}{\micro\second}: la señal no se movió. Un umbral fijo corrige
-ese artefacto, pero no es robusto en un barrido por temperatura, donde
-la amplitud pico a pico varía de una captura a la siguiente (de
-\SI{1.579}{\milli\volt} a \SI{1.322}{\milli\volt} en una serie): un
-flanco de menor amplitud cruza cualquier umbral más tarde sin que la
-onda se haya movido, de modo que el umbral mide la pérdida de amplitud
-y no un desplazamiento de la señal. La herramienta detecta que algo
-cambia; lo que no puede hacer, con un criterio de umbral, es decir qué,
-y su interpretación queda fuera del alcance de este trabajo.
+herramienta de verificación, no del sistema de adquisición. Un criterio
+basado en un umbral relativo al ruido de cada captura arrojó una
+diferencia aparente entre dos series de la misma muestra: el resultado
+dependía del nivel de ruido de cada serie y no de la señal. Un umbral
+fijo corrige ese artefacto, pero no es robusto en un barrido por
+temperatura, donde la amplitud varía de una captura a la siguiente. La
+herramienta detecta que algo cambia; lo que no puede hacer, con un
+criterio de umbral, es decir qué, y su interpretación queda fuera del
+alcance de este trabajo.
 
 \subsection{Defectos de software}
 \label{sec:fallas_software}
