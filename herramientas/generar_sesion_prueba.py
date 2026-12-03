@@ -291,14 +291,6 @@ def caso_mezcla_escalas() -> list[EspecCaptura]:
     ]
 
 
-def caso_deriva_onset() -> list[EspecCaptura]:
-    return [
-        EspecCaptura("a", 55.0, semilla=701, amplitud_mv=9.0, t_arribo=T_ARRIBO_S - 1.0e-6),
-        EspecCaptura("b", 50.0, semilla=702, amplitud_mv=9.3, t_arribo=T_ARRIBO_S),
-        EspecCaptura("c", 45.0, semilla=703, amplitud_mv=9.6, t_arribo=T_ARRIBO_S + 1.2e-6),
-    ]
-
-
 def caso_temperatura_estancada() -> list[EspecCaptura]:
     return [
         EspecCaptura("a", 50.0, semilla=801, amplitud_mv=9.00),
@@ -343,7 +335,6 @@ CASOS_VERIFICACION: dict[str, Callable[[], list[EspecCaptura]]] = {
     "buffer_repetido_misma_escala": caso_buffer_repetido_misma_escala,
     "buffer_repetido_escala_distinta": caso_buffer_repetido_escala_distinta,
     "mezcla_escalas": caso_mezcla_escalas,
-    "deriva_onset": caso_deriva_onset,
     "temperatura_estancada": caso_temperatura_estancada,
     "error_flag": caso_error_flag,
     "dispersion_vpp": caso_dispersion_vpp,

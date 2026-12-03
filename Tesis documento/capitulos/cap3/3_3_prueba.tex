@@ -38,14 +38,14 @@ osciloscopio a \SI{2}{\milli\volt} por división y
 \SI{200}{\micro\second} por división, registros de \num{25000}
 muestras, el láser en disparo continuo con el nivel \textit{E Adjust} y
 un \textit{EO delay} de \SI{3700}{\micro\second}, y una separación
-hidrófono--haz registrada de \SI{50}{\milli\meter}. En todas ellas las
-mediciones se realizaron en el laboratorio, con la presencia del
-M.~en~C. Arturo Ronquillo Arvizu, y el sistema se operó y supervisó de
-forma remota mediante escritorio remoto.
+hidrófono--haz registrada de \SI{50}{\milli\meter}. En todas ellas el
+M.~en~C. Arturo Ronquillo Arvizu operó el sistema en el laboratorio, con
+supervisión remota del autor de este trabajo mediante escritorio
+remoto.
 
 No todas corrieron con el mismo código, y la diferencia importa para
 lo que sigue. Las del 3 de noviembre usaron la primera versión del
-testigo de adquisición, la que dio lugar a la falla~15
+testigo de adquisición, la que dio lugar a la falla~14
 (\cref{tab:fallas_software}). La sesión \texttt{20261105\_191232} usó
 ya el testigo corregido, con el margen de ventana de
 $\pm\SI{0.1}{\celsius}$; la \texttt{20261105\_195004} añadió la
@@ -84,7 +84,7 @@ criterios de exclusión forman parte del resultado. La sesión
 instrumento registró más adquisiciones de las que el láser pudo
 producir, es decir, el promedio arrastraba las capturas anteriores. Son
 las seis capturas con exceso que el testigo de entonces aceptó
-(falla~15). En sentido opuesto, las capturas \texttt{m0006} y
+(falla~14). En sentido opuesto, las capturas \texttt{m0006} y
 \texttt{m0007} de esa sesión y siete de la \texttt{20261103\_194433}
 llevan la marca de error del testigo anterior y se incluyen, porque su
 conteo de adquisiciones es coherente con el ritmo del láser: son falsos
@@ -158,19 +158,19 @@ parámetros del láser a cada fila.
 \subsubsection{Verificación del eje de tiempos}
 \label{sec:reconstruccion_escalas}
 
-Las dos series se adquirieron con bases de tiempo diferentes, de modo
-que sus índices de muestra no son comparables entre sí. Reconstruidos
-los ejes con los respectivos valores de \texttt{XINCR}, \texttt{XZERO} y
-\texttt{PT\_OFF} mediante la \cref{eq:conv_tiempo}, las diecisiete
-capturas quedan referidas a un mismo eje de tiempos, consistente entre
-series.
+Las dos series se adquirieron con bases de tiempo diferentes. En cada
+captura el sistema reconstruye el eje de tiempos mediante la
+\cref{eq:conv_tiempo}, a partir de los parámetros que reporta el
+osciloscopio en el preámbulo (\texttt{XINCR}, \texttt{XZERO} y
+\texttt{PT\_OFF}, junto con el número de puntos, \texttt{NR\_PT}), y esos
+parámetros se guardan en los metadatos de la propia captura. Cada una de
+las diecisiete capturas lleva así consigo lo necesario para reconstruir
+su eje, aun cuando la base de tiempo cambió entre series.
 
-Dos muestreos con resoluciones distintas, reconstruidos a partir de los
-parámetros de escala que el instrumento reporta, resultan consistentes.
-Eso valida simultáneamente tres cosas: que el preámbulo se consulta de
-forma atómica con la transferencia de la forma de onda, que sus valores
-se escriben correctamente en el registro de sesión, y que la fórmula de
-conversión los interpreta como corresponde. La
+Lo que esta sesión verifica es esa cadena: que el preámbulo se consulta
+de forma atómica con la transferencia de la forma de onda, que sus
+valores se escriben correctamente en el registro de sesión, y que la
+fórmula de conversión los interpreta como corresponde. La
 \cref{sec:fallas_entorno} documenta un caso en el que ese emparejamiento
 entre muestras y metadatos falló y produjo una reconstrucción falsa que
 no se anunciaba como tal.

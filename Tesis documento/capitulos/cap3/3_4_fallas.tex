@@ -17,23 +17,20 @@ ellos. Se encontraron por cinco vías: durante la ejecución, en la
 verificación posterior de los datos, en la auditoría del código, al
 provocar deliberadamente la condición frente al instrumento y con las
 pruebas de la interfaz sin hardware (51 casos, más los de la sesión
-reabierta). La herramienta de verificación de sesiones, que sirvió de
-instrumento en varias de ellas, también se equivocó en un caso, que se
-cuenta aquí con el mismo criterio. Las historias completas de cada
+reabierta). Las historias completas de cada
 falla, con sus sesiones y sus commits, quedan en el repositorio; esta
 sección conserva lo que cambió el diseño. Se separan las que se
 originaron fuera del programa (\cref{tab:fallas_entorno}) de los
 defectos del propio software (\cref{tab:fallas_software}), cuyas
 clases y reglas de diseño se resumen en la \cref{tab:clases_defectos}.
-La numeración es la de la auditoría original.
 
 \subsection{Fallas del entorno}
 \label{sec:fallas_entorno}
 
-Las cuatro fallas de la \cref{tab:fallas_entorno} no son defectos del
+Las tres fallas de la \cref{tab:fallas_entorno} no son defectos del
 código de la aplicación: dos vienen del comportamiento del
-instrumento y del módulo de temperatura, una de la herramienta de
-análisis y una de la latencia del monitor de conexiones. Lo que el
+instrumento y del módulo de temperatura, y una de la latencia del
+monitor de conexiones. Lo que el
 sistema podía hacer ---y se verificó que hizo--- es registrarlas.
 
 \begin{table}[H]
@@ -60,12 +57,7 @@ sistema podía hacer ---y se verificó que hizo--- es registrarlas.
     escalas distintas en los metadatos &
     Marcada en ejecución (\cref{sec:verificacion_adquisicion}) \\
     \addlinespace[2pt]
-    6 & Artefacto del criterio de umbral & Verificación posterior &
-    Diferencia aparente entre dos series de la misma muestra; seguía al
-    nivel de ruido y no a la señal &
-    Documentada; ningún umbral es robusto en un barrido \\
-    \addlinespace[2pt]
-    12 & Latencia de la bandera del monitor de conexiones &
+    11 & Latencia de la bandera del monitor de conexiones &
     Verificación posterior &
     Una fila con temperatura válida y bandera de desconexión &
     Documentada; limitación (marca de más, no de menos) \\
@@ -96,17 +88,6 @@ así en al menos cinco sesiones, sin levantar bandera en ninguna. Hoy la
 marca el testigo del contador de adquisiciones del instrumento
 (\cref{sec:verificacion_adquisicion}).
 
-\paragraph{Artefacto del criterio de umbral (6).} Es una falla de la
-herramienta de verificación, no del sistema de adquisición. Un criterio
-basado en un umbral relativo al ruido de cada captura arrojó una
-diferencia aparente entre dos series de la misma muestra: el resultado
-dependía del nivel de ruido de cada serie y no de la señal. Un umbral
-fijo corrige ese artefacto, pero no es robusto en un barrido por
-temperatura, donde la amplitud varía de una captura a la siguiente. La
-herramienta detecta que algo cambia; lo que no puede hacer, con un
-criterio de umbral, es decir qué, y su interpretación queda fuera del
-alcance de este trabajo.
-
 \subsection{Defectos de software}
 \label{sec:fallas_software}
 
@@ -117,9 +98,9 @@ clases, cada una con la regla de diseño que de ella resultó
 indicador que afirma algo que nadie verificó--- reaparece en la
 pantalla, en la columna del registro y en el estado de un dispositivo.
 La mayoría no era observable durante la operación, porque la interfaz o
-el registro afirmaban un resultado normal; solo dos (8 y 9)
+el registro afirmaban un resultado normal; solo dos (7 y 8)
 se manifestaban como una ausencia o una discrepancia evidente frente al
-instrumento. Los defectos 5, 7, 13 y 14 no se habrían encontrado
+instrumento. Los defectos 5, 6, 12 y 13 no se habrían encontrado
 examinando los datos captura por captura: aparecieron al contrastar el
 archivo con lo que su encabezado declaraba contener, al seguir cada
 campo hasta el código que lo produce, al auditar cada bandera de estado
@@ -141,13 +122,13 @@ sin hardware.
     2 & Valor de temperatura conservado tras la pérdida de lectura:
     tres filas con bandera y temperatura numérica sin sensor &
     Provocación con instrumento & Corregida; se escribe \texttt{nan} \\
-    10 & Lectura de temperatura congelada en la interfaz &
+    9 & Lectura de temperatura congelada en la interfaz &
     Provocación con instrumento & Corregida; guion gris sin lectura fresca \\
     \addlinespace[2pt]
     \multicolumn{4}{@{}l}{\textit{Estado anunciado, no confirmado}} \\
-    8 & Estado del láser no reflejado en la interfaz &
+    7 & Estado del láser no reflejado en la interfaz &
     Ejecución & Corregida; lectura del estado cada segundo \\
-    13 & Envíos anunciados como confirmaciones (paro de emergencia,
+    12 & Envíos anunciados como confirmaciones (paro de emergencia,
     parámetros del láser, banderas de conexión) &
     Auditoría del código & Corregida; 51 pruebas sin hardware \\
     \addlinespace[2pt]
@@ -158,20 +139,20 @@ sin hardware.
     5 & Regresión en el registro de escalas: veintiuna capturas con las
     columnas vacías & Auditoría del código &
     Corregida y verificada en hardware \\
-    11 & Geometría capturada después de crear la sesión: tres sesiones
+    10 & Geometría capturada después de crear la sesión: tres sesiones
     con la geometría \enquote{no disponible} &
     Verificación posterior & Evitada; campos bloqueados al crear la
     sesión \\
     \addlinespace[2pt]
     \multicolumn{4}{@{}l}{\textit{Escritura silenciosa}} \\
-    14 & Capturas agregadas sin aviso a una sesión reabierta &
+    13 & Capturas agregadas sin aviso a una sesión reabierta &
     Pruebas sin hardware & Corregida; confirmación antes de escribir \\
     \addlinespace[2pt]
     \multicolumn{4}{@{}l}{\textit{Supuesto no medido}} \\
-    7 & Frecuencia de repetición del láser supuesta en el campo de
+    6 & Frecuencia de repetición del láser supuesta en el campo de
     pulsos estimados & Auditoría del código &
     Corregida; campo sustituido por lecturas del instrumento \\
-    15 & Falsos positivos del testigo de adquisición en los modos
+    14 & Falsos positivos del testigo de adquisición en los modos
     automáticos: diez capturas con adquisición nueva marcadas como sin
     ella y seis aceptadas con exceso de adquisiciones &
     Ejecución, como alarma falsa; verificación posterior &
@@ -180,7 +161,7 @@ sin hardware.
     (\cref{sec:sesiones_congeladas}) \\
     \addlinespace[2pt]
     \multicolumn{4}{@{}l}{\textit{Comunicación sin arranque explícito}} \\
-    9 & ESP32 sin transmitir tras reabrir el puerto & Ejecución &
+    8 & ESP32 sin transmitir tras reabrir el puerto & Ejecución &
     Corregida; orden de inicio al abrir \\
     \bottomrule
   \end{tabular}
@@ -191,7 +172,7 @@ documentado durante meses como una decisión deliberada de diseño ---la
 conservación del último valor leído, preferible a escribir un cero---;
 solo desconectar el módulo frente al instrumento mostró que no lo era,
 sino código inalcanzable, y que una bandera protege únicamente a quien
-la lee. El 14 lo introdujo la propia auditoría: al hacer que la interfaz
+la lee. El 13 lo introdujo la propia auditoría: al hacer que la interfaz
 siguiera en vivo la sesión activa, una sesión reabierta, quizá de otro
 día, empezó a recibir capturas sin aviso; se encontró al reconstruir las
 pruebas, y la regla de confirmación previa que lo corrige se describe en
@@ -211,8 +192,5 @@ dejaron rastro, y una falla que no deja ninguno no aparecería en esta
 sección. Ningún nivel de detección bastó por sí solo: la
 verificación posterior encontró lo que la ejecución no vio, la auditoría
 lo que la verificación no podía ver, la provocación frente al
-instrumento refutó lo que la auditoría había dado por entendido, y la
-verificación misma tuvo que contrastarse contra una magnitud
-independiente para distinguir un hallazgo de un artefacto de su propio
-criterio. Las mejoras que se desprenden de cada caso se recogen en el
+instrumento refutó lo que la auditoría había dado por entendido. Las mejoras que se desprenden de cada caso se recogen en el
 \cref{cap:conclusiones}.

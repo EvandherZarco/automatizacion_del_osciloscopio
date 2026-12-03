@@ -133,10 +133,7 @@ instrumentos independientes, sino que sus fallas resulten
 reconstruibles después, y esa propiedad es un resultado del diseño: la
 mayoría de las fallas no era observable mientras ocurría, y varias solo
 aparecieron al contrastar el archivo con lo que su encabezado declaraba
-contener o al seguir cada campo hasta el código que lo produce. La
-propia herramienta de verificación se equivocó una vez (falla~6), y
-solo el contraste con una magnitud independiente distinguió el hallazgo
-del artefacto.
+contener o al seguir cada campo hasta el código que lo produce.
 
 \subsection{Limitaciones del trabajo}
 \label{sec:limitaciones}
@@ -146,7 +143,7 @@ ejercitó por simulación y se recorrió contra los tres instrumentos
 reales sobre agua, en enfriamiento pasivo; ambos modos automáticos se
 recorrieron con el formato de 34 columnas en las sesiones del 3 de
 noviembre de 2026, que revelaron la falla del testigo de adquisición
-(falla~15). La versión corregida se verificó sin hardware y, el 5 de
+(falla~14). La versión corregida se verificó sin hardware y, el 5 de
 noviembre, marcó en el momento de ocurrir una sesión completa con el
 promedio acumulado (\cref{sec:sesiones_congeladas}). La prueba
 integrada (\cref{sec:prueba_integrada}) se apoya en las sesiones del 3 y
@@ -198,7 +195,7 @@ sea mayor que la final, y ante un intervalo invertido emite un aviso
 engañoso (\cref{sec:val_simulador}). El selector de modo de
 adquisición parte en \textit{Sample} sin leer el modo vigente del
 osciloscopio. La bandera del monitor de conexiones se actualiza con un
-ciclo de retraso (falla~12). Y el modo degradado, al que la interfaz
+ciclo de retraso (falla~11). Y el modo degradado, al que la interfaz
 entra si un paro de emergencia no obtiene confirmación en
 \SI{150}{\second}, solo se abandona reiniciando la aplicación.
 

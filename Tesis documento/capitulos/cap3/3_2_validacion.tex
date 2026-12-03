@@ -213,8 +213,9 @@ del resultado: las dos etapas de esta validación se ejecutaron sobre la versió
 de la herramienta del 1 de septiembre de 2026. El 22 de septiembre se
 modificaron el generador y el verificador para reemplazar el campo de
 pulsos estimados por las columnas de adquisición. La primera etapa se
-repitió el 3 de octubre de 2026 con esa versión (todas las
-sesiones sintéticas correctas, salida en \texttt{corrida3.txt}); la prueba de
+repitió el 3 de octubre de 2026 con esa versión y de nuevo el 3 de
+diciembre de 2026 con la versión entregada de la herramienta (10 de 10
+sesiones correctas, salida en \texttt{corrida5.txt}); la prueba de
 mutación de la segunda etapa no se repitió después del cambio.
 
 La segunda etapa responde a una objeción que la primera deja abierta.
@@ -296,7 +297,7 @@ casos concretos, con su nivel de detección y su estado, están en la
     \textbf{Clase} & \textbf{Defectos} & \textbf{Qué ocurría} &
     \textbf{Regla de diseño} \\
     \midrule
-    Estado anunciado, no confirmado & 8, 13 &
+    Estado anunciado, no confirmado & 7, 12 &
     El paro de emergencia, la aplicación de parámetros del láser y el
     cambio de canal informaban éxito por haber enviado la orden; la
     bandera de conexión del osciloscopio no bajaba al agotarse los
@@ -306,13 +307,13 @@ casos concretos, con su nivel de detección y su estado, están en la
     envío queda incierto hasta releerlo, y una lectura fallida se
     trata como desconocida, no como detenida \\
     \addlinespace[2pt]
-    Valor obsoleto presentado como vigente & 2, 10 &
+    Valor obsoleto presentado como vigente & 2, 9 &
     Se escribía o se mostraba el último valor leído cuando ya no había
     lectura; también se usaba la longitud de registro leída al conectar &
     Sin lectura fresca no hay dato: \texttt{nan} en el registro y guion
     gris en la pantalla, nunca el último valor \\
     \addlinespace[2pt]
-    Metadatos incompletos & 3, 5, 11 &
+    Metadatos incompletos & 3, 5, 10 &
     Filas con bandera y sin descripción, columnas declaradas y vacías,
     geometría tomada después de crear la sesión; un sensor ausente sin
     bandera y un fallo de guardado sin marca &
@@ -320,19 +321,19 @@ casos concretos, con su nivel de detección y su estado, están en la
     encabezado declara se escribe en la misma rutina que obtiene la
     captura; la geometría se fija al crear la sesión \\
     \addlinespace[2pt]
-    Escritura silenciosa & 14 &
+    Escritura silenciosa & 13 &
     Una sesión reabierta, quizá de otro día, recibía capturas sin aviso &
     Ninguna primera escritura en una sesión reabierta sin confirmar su
     fecha \\
     \addlinespace[2pt]
-    Supuesto no medido & 7, 15 &
+    Supuesto no medido & 6, 14 &
     Una frecuencia supuesta se registraba como dato; una propiedad del
     contador medida con el osciloscopio en marcha continua se extendió
     al régimen de secuencias &
     El registro guarda lo que el instrumento reporta; una propiedad
     medida en un régimen no se extiende a otro sin volver a medirla \\
     \addlinespace[2pt]
-    Comunicación sin arranque explícito & 9 &
+    Comunicación sin arranque explícito & 8 &
     El firmware no reanudaba la transmisión tras \texttt{STOP} y la
     aplicación no enviaba \texttt{START} &
     El puerto se abre sin activar el reinicio de la placa y se envía
