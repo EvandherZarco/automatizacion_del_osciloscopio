@@ -134,8 +134,8 @@ muestra sino un intervalo invertido, que la interfaz no valida. Es un
 defecto menor de la interfaz y no una confirmación del caso~7.
 
 La simulación no sustituye el recorrido con el equipo real: la
-ejecución de punta a punta del modo por temperatura con los tres
-instrumentos se documenta en la \cref{sec:val_instrumento}.
+ejecución completa del modo por temperatura, de principio a fin y con los tres
+instrumentos conectados, se documenta en la \cref{sec:val_instrumento}.
 
 \subsection{Validación de la cadena de medición y almacenamiento}
 \label{sec:val_cadena}
@@ -182,7 +182,7 @@ la misma escala o bajo escalas distintas
 (\texttt{buffer\_\allowbreak{}repetido\_\allowbreak{}misma\_\allowbreak{}escala} y
 \texttt{buffer\_\allowbreak{}repetido\_\allowbreak{}escala\_\allowbreak{}distinta}), coexistencia de escalas
 diferentes en una misma serie (\texttt{mezcla\_escalas}), deriva del
-tiempo de arribo (\texttt{deriva\_onset}), estancamiento de la lectura
+instante de inicio de la señal (\texttt{deriva\_onset}), estancamiento de la lectura
 de temperatura (\texttt{temperatura\_\allowbreak{}estancada}), presencia de
 capturas marcadas con error (\texttt{error\_flag}) y dispersión
 excesiva de la amplitud pico a pico (\texttt{dispersion\_vpp}). Es la
@@ -450,7 +450,7 @@ del láser y del módulo de temperatura se reduce al de un dispositivo
 ausente. Lo que estas pruebas establecen es que la lógica de la
 interfaz reacciona como se pretende ante cada condición; no que las
 condiciones se presenten en el equipo real como se supuso. Un indicio
-concreto de esa frontera apareció en una corrida de punta a punta sin
+concreto de esa frontera apareció en una ejecución completa sin
 hardware ---la aplicación completa operada con clics reales y el
 osciloscopio simulado---: la
 interfaz mostró el diálogo «Dispositivo crítico desconectado», que
@@ -482,8 +482,8 @@ sustituir.
 
 La cuarta comprobación es la que ninguna simulación puede sustituir:
 el modo de adquisición gobernado por temperatura, ejercitado en ocho
-escenarios simulados según la \cref{sec:val_simulador}, no había recorrido nunca
-de punta a punta los tres instrumentos simultáneos.
+escenarios simulados según la \cref{sec:val_simulador}, no había recorrido nunca,
+de principio a fin, los tres instrumentos simultáneos.
 
 La sesión \texttt{20260908\_203856} lo recorrió. Con la muestra
 calentada por encima del rango de interés y midiendo sobre su

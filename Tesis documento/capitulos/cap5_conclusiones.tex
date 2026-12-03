@@ -53,8 +53,8 @@ salvedades se desarrollan en las limitaciones que cierran esta sección.
     3 & Interfaz de temperatura &
     \cref{sec:modulo_temperatura}, \cref{tab:fallas_entorno} y
     \cref{sec:val_instrumento} &
-    Cumplido; la calibración relativa entre los cuatro sensores
-    está definida y no aplicada \\
+    Cumplido; cuatro sensores promediados, sin calibración (véanse las
+    limitaciones) \\
     \addlinespace[2pt]
     4 & Modos de secuencia por tiempo y por temperatura &
     \cref{sec:secuencia}, \cref{sec:val_simulador},
@@ -104,9 +104,7 @@ lo que importa.
 Las sesiones de noviembre (\cref{sec:sesiones_congeladas}) muestran ese
 registro en uso: ambos modos automáticos completaron sus secuencias con
 los tres instrumentos, el testigo corregido marcó en el momento de
-ocurrir una sesión completa con el promedio acumulado, y el instante de
-la señal principal se mantuvo dentro de una muestra entre las capturas
-de una misma secuencia por tiempo.
+ocurrir una sesión completa con el promedio acumulado.
 
 \subsection{La verificación como método}
 
@@ -157,15 +155,15 @@ establecido el
 comportamiento del sistema sobre otros líquidos, intervalos más amplios
 o regímenes distintos del enfriamiento pasivo, y el modo por temperatura
 recorre solo objetivos en descenso (\cref{sec:secuencia}). En la
-corrida de punta a punta sin hardware apareció el diálogo «Dispositivo
+ejecución completa sin hardware apareció el diálogo «Dispositivo
 crítico desconectado»; se atribuyó a la ausencia de la biblioteca del
 láser en el entorno de prueba, pero la atribución no se ha confirmado en
 el equipo.
 
-La segunda es que la calibración relativa entre los cuatro sensores de
-temperatura quedó definida pero no aplicada, de modo que las lecturas
-individuales arrastran la dispersión entre unidades, que no se
-cuantificó en condiciones controladas. En las sesiones del 3 de noviembre de 2026, con la muestra
+La segunda es que los cuatro sensores de temperatura no se calibraron,
+por falta de un termómetro de referencia trazable, de modo que las
+lecturas individuales arrastran la dispersión entre unidades, que no se
+cuantificó en condiciones controladas, y el promedio no la corrige. En las sesiones del 3 de noviembre de 2026, con la muestra
 entre 29 y \SI{42}{\celsius}, el sensor S4 registró entre 0.8 y
 \SI{1.8}{\celsius} menos que la media de los otros tres, mientras que
 con agua a \SI{15.6}{\celsius} la diferencia fue de
@@ -174,8 +172,12 @@ con agua a \SI{15.6}{\celsius} la diferencia fue de
 diferencia cambia de signo y de magnitud entre sesiones, por lo que no
 puede atribuirse sin más a un desvío fijo de un sensor; excede la
 exactitud de \SI{\pm0.5}{\celsius} del DS18B20 con la muestra caliente, y
-el promedio registrado la incorpora. El módulo, además, solo acepta
-lecturas entre \SI{10}{\celsius} y \SI{50}{\celsius}.
+el promedio registrado la incorpora. Además, el semiancho de
+\SI{0.02}{\celsius} de la ventana de disparo es menor que la resolución
+de un solo sensor (\SI{0.0625}{\celsius}), por lo que la temperatura de
+cada captura no puede asegurarse con esa finura
+(\cref{sec:lectura_promediado}). El módulo solo acepta lecturas
+entre \SI{10}{\celsius} y \SI{50}{\celsius}.
 
 La tercera es que el arreglo no mide la energía del pulso láser: el
 sistema registra los parámetros configurados del láser, pero no la
@@ -224,38 +226,19 @@ temperatura en ascenso. Soportar ambos sentidos es un cambio acotado en
 la lógica de la secuencia, pero exige una fuente de calor controlada en
 la celda, y debe hacerse junto con ella.
 
-\subsection{Estimador de arribo y la pregunta abierta}
-
-Ningún criterio de umbral resultó robusto frente a la pérdida de
-amplitud que acompaña al enfriamiento (falla~6). En los barridos de noviembre el
-instante del máximo se desplazó hacia tiempos mayores en uno y hacia
-tiempos menores en los otros dos (\cref{sec:sesiones_congeladas}), de
-modo que tampoco su sentido es consistente entre sesiones. Las explicaciones posibles son
-instrumental (la fuente de disparo dependería de la propia señal),
-geométrica (el hidrófono sin sujeción rígida y la distancia medida con
-flexómetro) o de interpretación (la característica seguida podría ser
-una trayectoria reflejada, según el \cref{ap:tiempos_arribo}).
-Distinguirlas exige intervenir el arreglo y queda fuera de este trabajo;
-se enuncia porque su formulación depende de que el registro conserve,
-para cada captura, las escalas, la temperatura y la geometría de la
-sesión. La correlación cruzada debería sustituir al umbral en cualquier
-análisis que compare capturas de un mismo barrido.
-
 \subsection{Mejoras al hardware}
 
 El módulo de temperatura podría sustituir la comunicación USB-serial
 por una conexión inalámbrica y alimentarse directamente del puerto USB
-mediante un regulador integrado en la PCB. La calibración relativa entre
-los cuatro sensores (\cref{sec:modulo_temperatura}) es una tarea
-acotada ---una sesión de registro con los sensores sumergidos en agua en
-agitación continua--- cuyo resultado permitiría cuantificar y reducir la
-dispersión entre sensores. La reconexión automática reintenta sobre el
+mediante un regulador integrado en la PCB. Calibrar los cuatro
+sensores (\cref{sec:lectura_promediado}) contra un termómetro de
+referencia trazable permitiría obtener constantes de corrección y
+reducir la dispersión entre sensores. La reconexión automática reintenta sobre el
 puerto declarado; resolver la reasignación del puerto sin recorrer
 puertos ajenos exigiría identificar al módulo por su descriptor de
 dispositivo. Una montura que fije la
 distancia hidrófono--haz, o su medición con un instrumento de mayor
-resolución, reduciría la incertidumbre que hoy domina el cálculo de la
-ventana útil (\cref{ap:tiempos_arribo}).
+resolución, daría un valor más confiable del metadato de geometría.
 
 \subsection{Estabilización del láser}
 
@@ -297,12 +280,14 @@ pulso y reportes en PDF--- completarían el flujo hasta el análisis.
 
 \subsection{Extensión y continuación}
 
-El sistema fue diseñado y probado con agua. Una extensión directa es
-caracterizar soluciones de distintas concentraciones de absorbentes y
-construir una base de coeficientes de absorción en función de la
-concentración y la temperatura, con barridos térmicos sobre el
-enfriamiento pasivo sin intervención entre puntos; el sistema registra
-la temperatura y decide con ella cuándo medir, pero no la controla. Los
+El sistema fue diseñado y probado con agua. Como aplicación futura,
+permitiría caracterizar líquidos y soluciones de distintas
+concentraciones, con barridos térmicos sobre el enfriamiento pasivo sin
+intervención entre puntos; el sistema registra la temperatura y decide
+con ella cuándo medir, pero no la controla. Estimar tiempos de arribo,
+obtener la respuesta en frecuencia o procesar la señal (por ejemplo,
+con correlación cruzada) es trabajo posterior que requiere su propio
+fundamento. Los
 resultados sientan las bases de una investigación de posgrado sobre
 mezclas de líquidos y sensores de concentración basados en el efecto
 fotoacústico pulsado, y la plataforma puede adaptarse a otros

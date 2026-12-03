@@ -108,111 +108,22 @@ Mendieta \cite{Rangel2023}, cuyas características se detallan en la
 El escalonamiento de los tres diámetros no obedece únicamente a la
 sujeción: al apoyar el transductor en tres secciones separadas a lo
 largo de su eje, el conjunto restringe su inclinación y mantiene la
-cara sensora perpendicular al eje del haz. Esa perpendicularidad es la
-condición que permite tratar la separación entre el hidrófono y el haz
-como una distancia única, según se detalla en el
-\cref{ap:tiempos_arribo}. El montaje garantiza además que la posición
-relativa entre el hidrófono y la pared de la celda se conserve entre
-sesiones experimentales.
-
-\subsection{Geometría de la interacción y consecuencias acústicas}
+cara sensora perpendicular al eje del haz. El montaje garantiza además
+que la posición relativa entre el hidrófono y la pared de la celda se
+conserve entre sesiones experimentales.
 
 El haz láser ingresa a la muestra a través de la ventana rectangular
-de cuarzo situada en una de las paredes largas, de manera que su
-trayectoria dentro del líquido corresponde al ancho interno de la
-cavidad, es decir, aproximadamente \SI{70}{\milli\meter}. El haz
-viaja paralelo a la cara sensora del hidrófono, a una distancia
-aproximada de \SI{10}{\milli\meter} \cite{Rangel2023}.
-
-Esta configuración reproduce la geometría de fuente cilíndrica
-descrita en la \cref{sec:fotoacustico_liquidos}: una columna
-iluminada larga y delgada que emite una onda cilíndrica hacia un
-transductor situado a corta distancia perpendicular
-\cite{PatelTam1981}.
-
-Ahora bien, las dimensiones finitas de la celda imponen un límite
-temporal a la señal utilizable. Tomando la velocidad del sonido en
-agua como \SI{1480}{\meter\per\second} a \SI{20}{\celsius}, los
-tiempos de arribo al hidrófono de la señal directa y de las primeras
-reflexiones en las fronteras de la cavidad son los indicados en la
-\cref{tab:tiempos_celda}. El desarrollo del cálculo, junto con las
-hipótesis geométricas empleadas, se presenta en el
-\cref{ap:tiempos_arribo}.
-
-\begin{table}[H]
-  \centering
-  \caption{Tiempos de arribo estimados al hidrófono para la señal
-           directa y las primeras reflexiones en las fronteras de la
-           celda.}
-  \label{tab:tiempos_celda}
-  \begin{tabular}{lcc}
-    \toprule
-    \textbf{Trayectoria} & \textbf{Distancia [\si{\milli\meter}]}
-    & \textbf{Arribo [\si{\micro\second}]} \\
-    \midrule
-    Señal directa                      &  10 &  6.8 \\
-    Reflexión en superficie libre      &  19 & 12.9 \\
-    Reflexión en el fondo              &  42 & 28.5 \\
-    Pared transversal (solo ida)       & 100 & 67.6 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-De la \cref{tab:tiempos_celda} se desprende que, con la geometría
-nominal, la ventana temporal libre de reflexiones es de aproximadamente
-\SI{6}{\micro\second} contados a partir de la llegada de la señal
-directa; con las separaciones registradas en las sesiones de medición,
-mayores que la nominal, se reduce a entre 1.7 y
-\SI{2.8}{\micro\second} (\cref{ap:tiempos_arribo}). Este intervalo
-es el que contiene el pulso bipolar de generación fotoacústica en
-volumen, y determina tanto la base de tiempo que debe configurarse
-en el osciloscopio como la longitud de registro necesaria para
-resolverlo adecuadamente. Quan \textit{et al.} advierten
-explícitamente que las dimensiones finitas del recipiente producen
-reflexiones acústicas múltiples que se superponen a la señal de
-interés y complican su interpretación \cite{Quan1994}; la
-\cref{tab:tiempos_celda} cuantifica ese efecto para la celda
-particular empleada en este trabajo.
-
-\subsection{Naturaleza de los tiempos de la tabla \ref{tab:tiempos_celda}}
-\label{sec:origen_tiempos}
-
-Los valores de la \cref{tab:tiempos_celda} son tiempos de vuelo:
-miden el trayecto acústico desde la columna iluminada hasta el
-transductor, y su origen es el instante de emisión del pulso láser. No
-deben confundirse con las posiciones que esos mismos eventos ocupan
-dentro de un registro adquirido, y la distinción importa porque el
-\cref{cap:resultados} reporta instantes que difieren de ellos en varias
-decenas de microsegundos.
-
-Una razón es que el instante que reporta ese capítulo no es el de
-arribo, sino el del máximo de la señal, que llega después del inicio de
-la perturbación. El eje temporal reconstruido mediante la
-\cref{eq:conv_tiempo} tiene su cero en el evento de disparo: el
-preámbulo de cada registro incluye la posición del disparo
-(\texttt{PT\_OFF}) y el desplazamiento horizontal (\texttt{XZERO}, nulo
-en todas las sesiones), de modo que mover la posición horizontal del
-osciloscopio cambia el índice en que aparece la señal, no el instante
-reconstruido. Aun así, el instante absoluto depende de la geometría del
-día ---la separación hidrófono--haz, que se restablece en cada
-sesión--- y del punto en que dispara el fotodiodo, que se retira y se
-reinstala entre sesiones, por lo que no se compara entre sesiones
-distintas.
-
-Lo que sí es comparable, y lo que la \cref{tab:tiempos_celda} predice,
-son las \emph{diferencias} entre arribos: el intervalo de
-aproximadamente \SI{6}{\micro\second} que separa la señal directa de
-la primera reflexión se conserva con independencia de dónde caiga el
-conjunto dentro del registro. Por esa razón, el \cref{cap:resultados}
-juzga la estabilidad del eje de tiempos dentro de una misma sesión, y no
-con posiciones absolutas comparadas entre sesiones.
+de cuarzo situada en una de las paredes largas, de modo que su
+trayectoria dentro del líquido recorre el ancho interno de la cavidad,
+de aproximadamente \SI{70}{\milli\meter}, paralela a la cara sensora del
+hidrófono. La separación entre el haz y esa cara es la magnitud
+geométrica que cambia de una sesión a otra; se registra como metadato,
+junto con el volumen vertido, según se describe a continuación.
 
 \subsection{Condiciones de operación y limitaciones identificadas}
 
-Debe señalarse que la primera reflexión que limita la ventana útil es
-la de la superficie libre, cuya posición depende del volumen vertido
-según la \cref{eq:tirante}. Una variación en el llenado desplaza este
-tiempo de arribo, por lo que el volumen de muestra constituye un
+El nivel del líquido depende del volumen vertido según la
+\cref{eq:tirante}, por lo que el volumen de muestra constituye un
 parámetro experimental que debe controlarse y registrarse.
 
 El láser de excitación es un recurso compartido entre varios usuarios
@@ -225,9 +136,9 @@ permanece inalterado, pero sí impide comparar amplitudes absolutas
 entre sesiones distintas sin información adicional.
 
 La estrategia adoptada consiste en registrar como metadato de cada
-sesión las dos magnitudes geométricas que cambian con el montaje y de
-las que dependen los tiempos de arribo: la separación entre la cara
-sensora del hidrófono y el eje del haz, y el volumen vertido. La
+sesión las dos magnitudes geométricas que cambian con el montaje: la
+separación entre la cara sensora del hidrófono y el eje del haz, y el
+volumen vertido. La
 interfaz las solicita en el panel de geometría de la sesión antes de
 la primera captura; si alguna falta, advierte al operador y le permite
 llenarla o continuar sin ella. Ambas se escriben en el archivo de
@@ -237,12 +148,9 @@ metadatos al crear la sesión (campos
 dejaron vacías) y sus campos quedan bloqueados a partir de ese
 momento, de modo que un valor capturado después no pueda aparentar
 haber sido registrado. La altura del eje del haz sobre el fondo no se
-registra porque la fija la ranura de la ventana de cuarzo, según se
-detalla en el \cref{ap:tiempos_arribo}; la posición del hidrófono a lo
-largo de la celda y la temperatura ambiente tampoco forman parte de
-los metadatos. Con las dos magnitudes registradas, los tiempos de
-arribo de la \cref{tab:tiempos_celda} pueden recalcularse para cada
-sesión mediante el procedimiento del mismo apéndice.
+registra porque la fija la ranura de la ventana de cuarzo; la posición
+del hidrófono a lo largo de la celda y la temperatura ambiente tampoco
+forman parte de los metadatos.
 
 El uso de la celda a lo largo del desarrollo experimental permitió
 identificar además dos limitaciones de su diseño actual.
@@ -252,12 +160,9 @@ punto de falla ante el llenado y vaciado repetidos que exige el
 protocolo de medición, y que introduce un material adicional en
 contacto con la muestra.
 
-La segunda es el tirante de líquido reducido. Un tirante de
-\SI{28.6}{\milli\meter} aproxima la superficie libre al eje del haz y
-acorta la ventana temporal disponible; además, favorece la
-estratificación térmica vertical del líquido en reposo, aspecto
-relevante para la medición de temperatura descrita en la
-\cref{sec:modulo_temperatura}.
+La segunda es el tirante de líquido reducido: un tirante de
+\SI{28.6}{\milli\meter} aproxima la superficie libre al eje del haz, por
+lo que el llenado debe controlarse con cuidado.
 
 Ambas observaciones, junto con la conveniencia de fijar la geometría
 del arreglo, motivan las propuestas de trabajo a futuro presentadas
@@ -298,55 +203,10 @@ seleccionado por su impedancia acústica próxima a la del agua, lo que
 reduce las pérdidas por desacoplamiento en la interfaz entre el medio
 y el transductor.
 
-La caracterización reportada por su autor arroja los resultados
-resumidos en la \cref{tab:hidrofono}.
-
-\begin{table}[H]
-  \centering
-  \caption{Características del hidrófono empleado, según la
-           caracterización de su autor \cite{Rangel2023}.}
-  \label{tab:hidrofono}
-  \begin{tabular}{ll}
-    \toprule
-    \textbf{Parámetro} & \textbf{Valor} \\
-    \midrule
-    Material del elemento sensor & Cerámica KNLNS-BaCaZr \\
-    Dimensiones del elemento sensor & \diameter\,10.71 $\times$ \SI{1.06}{\milli\meter} \\
-    Material de la carcasa & Uretano \\
-    Respuesta en frecuencia de la cerámica aislada
-      & \SIrange{320}{1582}{\kilo\hertz} \\
-    Respuesta en frecuencia del hidrófono ensamblado
-      & \SIrange{41}{797.5}{\kilo\hertz} \\
-    Frecuencia dominante en agua & \SI{41}{\kilo\hertz} \\
-    Resonancias secundarias en agua & \SI{323}{\kilo\hertz}, \SI{797.5}{\kilo\hertz} \\
-    Amplitud máxima en agua tridestilada & \SI{50}{\milli\volt} \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-Rangel Mendieta reporta que la amplitud de la respuesta fotoacústica
-del hidrófono sumergido en agua supera al doble de la obtenida con el
-hidrófono en aire, lo que confirma un acoplamiento acústico adecuado
-con el medio en el que opera \cite{Rangel2023}.
-
 \subsection{Alcance de la caracterización del transductor}
 
-La caracterización del hidrófono, incluida su respuesta en
-frecuencia, corresponde al trabajo en el que fue desarrollado y se
-recoge aquí únicamente como condición de frontera del experimento
-\cite{Rangel2023}. Este trabajo no la reproduce ni la discute: el
-transductor es, como el osciloscopio, un instrumento
-intercambiable del arreglo, y su desempeño no condiciona la validez
-del sistema de automatización sino la interpretación de las señales
-que ese sistema registra.
-
-Interesa, eso sí, la consecuencia metodológica: el análisis
-espectral de las señales adquiridas caracteriza conjuntamente al
-líquido y al transductor, de modo que la comparación entre líquidos
-distintos solo es válida en tanto el transductor permanezca
-invariante. El desarrollo
-de un hidrófono de mayor ancho de banda constituye una línea de
-trabajo identificada y se aborda en el \cref{cap:conclusiones}.
+La caracterización del hidrófono corresponde a Rangel Mendieta
+\cite{Rangel2023} y queda fuera del alcance de este trabajo.
 
 \subsection{Fotodiodo}
 
@@ -357,11 +217,9 @@ canal del osciloscopio.
 
 Su función en el arreglo es doble. En primer lugar, provee la señal
 de disparo (\textit{trigger}) que sincroniza la adquisición con la
-emisión del pulso láser. En segundo lugar, establece el origen
-temporal $t_0$ respecto del cual se miden los tiempos de vuelo
-acústicos; sin esta referencia, los valores de la
-\cref{tab:tiempos_celda} no serían verificables experimentalmente,
-ya que no existiría un instante conocido desde el cual contar.
+emisión del pulso láser. En segundo lugar, fija el origen del eje de
+tiempos de cada registro, que se reconstruye con la
+\cref{eq:conv_tiempo}.
 
 Debe precisarse que el fotodiodo no se emplea como medidor de energía
 del pulso.
@@ -437,7 +295,7 @@ y se reinstala entre sesiones, ese ángulo no es exacto ni se reproduce
 de una sesión a otra; la señal que recibe sirve como referencia
 temporal, no como medida de la energía del pulso.
 
-Como se indicó en la \cref{sec:celda}, la trayectoria óptica no se
+Como se indica en la \cref{sec:celda}, la trayectoria óptica no se
 encuentra fijada de manera permanente y debe restablecerse al inicio
 de cada sesión.
 
@@ -778,7 +636,7 @@ de promedios al cerrar una secuencia, descrita en la
 % ============================================================
 
 La medición de la temperatura de la muestra constituye un subsistema
-desarrollado íntegramente en este trabajo. Su necesidad se estableció
+desarrollado íntegramente en este trabajo. Su necesidad se establece
 en la \cref{sec:fotoacustico_liquidos}: la señal fotoacústica depende
 de $\beta$, $C_p$ y $v_s$, magnitudes que varían con la temperatura,
 y el peso relativo de los mecanismos de generación también lo hace
@@ -880,80 +738,44 @@ conversión se encuentra en curso.
 
 \subsection{Colocación de los sensores}
 
-Los cuatro sensores se disponen en las esquinas de la celda,
-completamente sumergidos y próximos al fondo de la cavidad. Esta
-disposición proporciona cobertura espacial del volumen de muestra y
-permite detectar gradientes horizontales mediante la comparación
-entre lecturas individuales.
+El módulo emplea cuatro sensores DS18B20 en encapsulado sumergible
+\cite{MaximDS18B20}. Se disponen en las esquinas de la celda,
+completamente sumergidos y próximos al fondo de la cavidad.
+% TODO (Zarco): el repositorio no documenta cómo se sujetan los sensores a la celda; completar si procede.
 
-Dos consideraciones acompañan esta elección.
+Cada sensor se conecta a un bus 1-Wire propio del ESP32, en las líneas
+de entrada y salida de propósito general 16, 17, 18 y 19 (una por
+sensor), con una resistencia de polarización de \SI{4.7}{\kilo\ohm} por
+bus. Los sensores se alimentan por su terminal VDD desde la salida de
+\SI{3.3}{\volt} del microcontrolador, y no en modo parásito
+(\cref{fig:modulo_temperatura}).
 
-La primera es de naturaleza acústica y resulta favorable. Con la
-geometría establecida en la \cref{sec:celda}, una esquina se
-encuentra a aproximadamente \SI{100}{\milli\meter} del eje del haz.
-Una onda acústica tardaría unos \SI{68}{\micro\second} solo en llegar
-desde el haz hasta el encapsulado metálico de un sensor, y su eventual
-reflexión arribaría al hidrófono todavía después, fuera de la ventana
-útil de unos pocos microsegundos que sigue a la señal directa
-(\cref{tab:tiempos_celda}). La
-presencia de los sensores no perturba, por tanto, el intervalo de la
-señal que se analiza.
+\subsection{Lectura y promediado de los sensores}
+\label{sec:lectura_promediado}
 
-La segunda es de naturaleza térmica y constituye una limitación. Con
-un tirante de \SI{28.6}{\milli\meter} y el eje del haz situado a
-aproximadamente \SI{20}{\milli\meter} del fondo, unos sensores
-próximos al fondo miden el estrato inferior del líquido, que en
-condiciones de reposo no coincide necesariamente con la temperatura
-del volumen iluminado. La magnitud de esta diferencia
-depende del gradiente vertical presente y no fue cuantificada en este
-trabajo. Se documenta aquí como fuente de incertidumbre sistemática y
-se retoma en el \cref{cap:conclusiones}.
+El fabricante declara para el DS18B20 una exactitud de
+$\pm\SI{0.5}{\celsius}$ entre \SI{-10}{\celsius} y \SI{+85}{\celsius}
+\cite{MaximDS18B20}. A resolución de \SI{12}{bits}, cada sensor entrega
+la temperatura en pasos de \SI{0.0625}{\celsius}. El ESP32 reporta una
+vez por segundo el promedio de las lecturas válidas de los sensores,
+junto con la lectura de cada uno, y ese promedio es el valor de
+temperatura que usa el criterio de disparo de la secuencia automática
+(\cref{sec:secuencia}).
 
-\subsection{Calibración relativa entre sensores}
+Los sensores no se calibraron: no se contaba con un termómetro de
+referencia trazable con el cual obtener constantes de corrección, por lo
+que se optó por promediar los cuatro. El promedio reduce el ruido y el
+paso de cuantización efectivo, pero no corrige los desvíos entre
+unidades, lo que constituye una limitación del módulo.
 
-Los sensores DS18B20 no leen exactamente lo mismo aunque estén a la
-misma temperatura: el fabricante declara una exactitud de
-$\pm\SI{0.5}{\celsius}$ por unidad \cite{MaximDS18B20}. Dado que el criterio de disparo de la secuencia automática
-descrito en el \cref{cap:resultados} opera sobre una banda de
-$\pm\SI{0.02}{\celsius}$ en torno a la temperatura objetivo
-($\pm\SI{0.1}{\celsius}$ en las sesiones previas), una
-dispersión entre sensores del orden de ese margen bastaría para que
-las lecturas individuales discreparan en la misma magnitud que el
-propio criterio de decisión. Este trabajo no cuantificó la dispersión
-del conjunto en condiciones controladas, aunque en las sesiones de
-medición se observaron diferencias de hasta \SI{2.0}{\celsius} entre
-sensores en una misma captura (sesión \texttt{20261103\_200010}); se
-describe a continuación el procedimiento definido para cuantificarla y
-corregirla.
-
-La corrección adoptada es de carácter relativo y no absoluto. El
-experimento no requiere que las lecturas coincidan con un patrón
-trazable, sino que los cuatro sensores concuerden entre sí, puesto que
-las condiciones de disparo se evalúan sobre transiciones de
-temperatura y no sobre valores absolutos.
-
-El procedimiento consiste en sumergir los cuatro sensores en un mismo
-volumen de agua mantenido en agitación continua --- condición
-indispensable, pues sin ella se mide la estratificación del líquido y
-no la dispersión entre sensores --- y registrar sus lecturas en
-varios puntos a lo largo del intervalo de operación. Se designa un
-sensor como referencia y se calcula el desplazamiento medio de cada
-uno de los tres restantes respecto de él. Las constantes de corrección
-resultantes se incorporarían al firmware, de modo que la compensación
-se aplicara antes del promediado. Este procedimiento supone que el
-desvío de cada sensor es fijo; los datos de las sesiones no lo
-confirman, porque el desvío de uno de los sensores cambió de signo
-entre sesiones (\cref{cap:conclusiones}), de modo que unas constantes
-fijas podrían no bastar.
-
-Esta corrección no está implementada en la versión del firmware
-empleada en este trabajo: los cuatro sensores se promedian sin
-compensación entre unidades. En consecuencia, el valor de temperatura
-registrado en cada captura arrastra la dispersión entre unidades, y la
-banda que gobierna el criterio de
-disparo opera sobre lecturas que no han sido igualadas entre sí. La
-consecuencia práctica es acotada, pues dicho criterio se evalúa sobre
-el descenso del promedio y no sobre la concordancia entre sensores,
-pero constituye una limitación vigente del módulo que debe tenerse
-presente al comparar lecturas individuales, y se retoma en el
-\cref{cap:conclusiones}.
+La ventana de disparo se evalúa sobre el promedio de los sensores, no
+sobre la lectura de uno solo. Su semiancho, la constante
+\texttt{MARGEN\_UMBRAL} del módulo \texttt{trigger.py}, fue de
+\SI{0.1}{\celsius} en las sesiones previas (y de \SI{0.05}{\celsius}
+en una intermedia) y es de
+\SI{0.02}{\celsius} en la sesión final y en la versión entregada. Este
+último valor es menor que la resolución de un solo sensor
+(\SI{0.0625}{\celsius}) y del orden del paso del promedio de cuatro
+(\SI{0.0625}{\celsius}$/4\approx\SI{0.016}{\celsius}$). Por esa razón, la
+temperatura de cada captura no puede asegurarse con esa finura: es una
+limitación instrumental, no un resultado.
