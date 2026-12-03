@@ -31,8 +31,10 @@ evidencia. La auditoría de las banderas de estado
 (\cref{sec:val_auditoria}) concluyó con la versión del 3 de octubre de
 2026 (commit \texttt{c67ae06}); con ella se corrieron la simulación, la
 verificación de sesiones y las pruebas de la interfaz sin hardware que
-se reportan en esta sección. La versión entregada, identificada con la
-etiqueta \texttt{v1.0-tesis} del repositorio, añade a aquella cuatro
+se reportan en esta sección (la verificación de sesiones y su prueba de
+mutación se repitieron el 3 de diciembre de 2026 con la versión
+entregada de la herramienta). La versión entregada, identificada con la
+etiqueta \texttt{v1.1-tesis} del repositorio, añade a aquella cuatro
 cambios: la lectura individual de los cuatro sensores en la barra
 superior (20 de octubre), la corrección del testigo de adquisición
 nueva y el indicador de falla en la interfaz (4 de noviembre), la reafirmación del modo de
@@ -215,8 +217,8 @@ modificaron el generador y el verificador para reemplazar el campo de
 pulsos estimados por las columnas de adquisición. La primera etapa se
 repitió el 3 de diciembre de 2026 con la versión entregada de la
 herramienta (10 de 10 sesiones correctas, salida en
-\texttt{corrida5.txt}); la prueba de
-mutación de la segunda etapa no se repitió después del cambio.
+\texttt{corrida5.txt}), y la prueba de mutación de la segunda etapa, en la
+misma fecha (\texttt{corrida6.txt}).
 
 La segunda etapa responde a una objeción que la primera deja abierta.
 El corredor compara las alertas obtenidas contra un conjunto esperado,
@@ -225,7 +227,9 @@ verificador en lugar del comportamiento pretendido; de ser así, la
 prueba pasaría igual con el verificador averiado. Para descartarlo se
 realizó una prueba de mutación: se desactivó la emisión de cada una de
 las nueve condiciones, una a la vez, restaurando el archivo entre
-mutaciones, y se registró qué casos dejaban de detectarse.
+mutaciones, y se registró qué casos dejaban de detectarse. La prueba se
+repitió el 3 de diciembre de 2026 con la versión entregada de la
+herramienta (salida en \texttt{corrida6.txt}).
 
 Las nueve mutaciones provocaron la caída del caso correspondiente.
 Ninguna sobrevivió, y en ningún caso el conjunto completo quedó en
@@ -567,7 +571,7 @@ notas indican con qué versión del código se obtuvo cada resultado.
       Conforme\textsuperscript{g} \\
     Verificación de sesiones & \texttt{generar\_\allowbreak{}sesion\_\allowbreak{}prueba.py},
       \texttt{probar\_\allowbreak{}verificacion.py} &
-      $10+1$\textsuperscript{b} & Conforme\textsuperscript{g,h} \\
+      $9+1$\textsuperscript{b} & Conforme\textsuperscript{h} \\
     Estados de la interfaz & \texttt{codigos\_\allowbreak{}de\_\allowbreak{}prueba/\allowbreak{}ventana\_\allowbreak{}ambos/\allowbreak{}}
       (seis archivos) & 51 & Conforme\textsuperscript{e} \\
     Sesión reabierta & \texttt{probar\_\allowbreak{}guardar\_\allowbreak{}sesion\_\allowbreak{}reabierta.py} & 12 &
@@ -600,8 +604,9 @@ notas indican con qué versión del código se obtuvo cada resultado.
     \textsuperscript{g} Sin hardware, en la corrida del 3 de octubre de
     2026 (\texttt{corrida3.txt}, \texttt{c67ae06}); véase la
     \cref{sec:val_simulador}.\\
-    \textsuperscript{h} La prueba de mutación del verificador se hizo con
-    una versión anterior a la del 3 de octubre.
+    \textsuperscript{h} Sin hardware, el 3 de diciembre de 2026, con la
+    versión entregada de la herramienta (\texttt{corrida5.txt} y, para la
+    prueba de mutación, \texttt{corrida6.txt}).
   \end{minipage}
 \end{table}
 
