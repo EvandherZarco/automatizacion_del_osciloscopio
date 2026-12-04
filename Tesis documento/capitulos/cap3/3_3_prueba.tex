@@ -112,13 +112,13 @@ margen alrededor de cada objetivo. El semiancho de la ventana de
 integración se fijó en $\pm\SI{0.02}{\celsius}$ alrededor de cada
 temperatura objetivo en la sesión final (en sesiones previas,
 $\pm\SI{0.1}{\celsius}$ y $\pm\SI{0.05}{\celsius}$). Este valor no
-representa la incertidumbre de la temperatura asignada a cada señal: el
+es una medida de la temperatura asignada a cada señal: el
 DS18B20 resuelve \SI{0.0625}{\celsius} a 12 bits y su exactitud
 declarada por el fabricante es de $\pm\SI{0.5}{\celsius}$; además, en
 una misma captura de esa sesión se observaron diferencias de hasta
-\SI{1.18}{\celsius} entre los cuatro sensores. La incertidumbre de
-temperatura está dominada, por tanto, por la exactitud y la dispersión
-de los sensores, no por el ancho de la ventana. Con un margen tan
+\SI{1.18}{\celsius} entre los cuatro sensores. La temperatura
+asignada a cada captura está limitada, por tanto, por la exactitud y la
+dispersión de los sensores, no por el ancho de la ventana. Con un margen tan
 estrecho, $N$ varió de 14 a 140 entre objetivos de la misma sesión, y
 en dos de ellos las lecturas registradas al abrir y al cerrar la
 ventana coinciden. Esas lecturas son valores tomados después de que el
@@ -202,9 +202,9 @@ El primero es el objeto de la prueba. Se evalúa la herramienta y no la
 señal fotoacústica: ni la amplitud de la señal ni sus rasgos temporales
 se interpretan.
 
-El segundo es la temperatura. La incertidumbre de la temperatura
-asignada a cada captura la fijan la exactitud y la dispersión de los
-sensores, no el margen de la ventana, y el modo por temperatura recorre
+El segundo es la temperatura. La temperatura asignada a cada
+captura está limitada por la exactitud y la dispersión de los sensores,
+no por el ancho de la ventana, y el modo por temperatura recorre
 solo objetivos en descenso (\cref{sec:secuencia}).
 
 El tercero es el alcance experimental. Las sesiones cubren agua entre

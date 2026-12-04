@@ -758,8 +758,9 @@ $\pm\SI{0.5}{\celsius}$ entre \SI{-10}{\celsius} y \SI{+85}{\celsius}
 la temperatura en pasos de \SI{0.0625}{\celsius}. El ESP32 reporta una
 vez por segundo el promedio de las lecturas válidas de los sensores,
 junto con la lectura de cada uno, y ese promedio es el valor de
-temperatura que usa el criterio de disparo de la secuencia automática
-(\cref{sec:secuencia}).
+temperatura que usa el criterio de disparo de la secuencia automática:
+la aplicación filtra ese promedio con una mediana móvil de tres lecturas
+antes de compararlo con la ventana (\cref{sec:secuencia}).
 
 Los sensores no se calibraron: no se contaba con un termómetro de
 referencia trazable con el cual obtener constantes de corrección, por lo
