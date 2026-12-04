@@ -15,7 +15,7 @@ procesamiento y análisis quedan fuera del alcance de este trabajo
 (\cref{sec:alcance}). Lo que se evalúa es la herramienta: que las
 secuencias automáticas se completen con los tres instrumentos, que el
 testigo de adquisición marque las capturas que no corresponden a una
-adquisición nueva, que el eje de tiempos reconstruido sea estable y que
+adquisición nueva, que el eje de tiempos se reconstruya de forma consistente y que
 el registro de sesión conserve la información necesaria para examinar
 todo ello después sin recurrir a la memoria del operador.
 
@@ -23,7 +23,7 @@ La evidencia proviene de dos grupos de sesiones. El principal son las
 sesiones del 3 y del 5 de noviembre de 2026, tomadas con el formato de
 registro de 34 columnas (\cref{sec:formato_datos}) y con las versiones
 del código que se detallan abajo; con ellas se evalúan el testigo de
-adquisición, la estabilidad del eje de tiempos y el número de promedios
+adquisición, la reconstrucción del eje de tiempos y el número de promedios
 en ambos modos automáticos. El segundo es la sesión del 25 de
 agosto de 2026, que se conserva porque es la única que contiene un
 cambio deliberado de un parámetro del láser.
@@ -39,12 +39,13 @@ osciloscopio a \SI{2}{\milli\volt} por división y
 muestras, el láser en disparo continuo con el nivel \textit{E Adjust} y
 un \textit{EO delay} de \SI{3700}{\micro\second}, y una separación
 hidrófono--haz registrada de \SI{50}{\milli\meter}. En todas ellas el
-M.~en~C. Arturo Ronquillo Arvizu operó el sistema en el laboratorio y
-el autor lo supervisó a distancia.
+M.~en~C. Arturo Ronquillo Arvizu operó el sistema en el laboratorio, con
+supervisión remota del autor de este trabajo mediante escritorio
+remoto.
 
 No todas corrieron con el mismo código, y la diferencia importa para
 lo que sigue. Las del 3 de noviembre usaron la primera versión del
-testigo de adquisición, la que dio lugar a la falla~15
+testigo de adquisición, la que dio lugar a la falla~14
 (\cref{tab:fallas_software}). La sesión \texttt{20261105\_191232} usó
 ya el testigo corregido, con el margen de ventana de
 $\pm\SI{0.1}{\celsius}$; la \texttt{20261105\_195004} añadió la
@@ -52,7 +53,7 @@ reafirmación del modo de adquisición antes de cada orden de marcha y
 un margen de $\pm\SI{0.05}{\celsius}$; y las dos últimas,
 \texttt{20261105\_200231} y \texttt{20261105\_201925}, corrieron con el
 margen de $\pm\SI{0.02}{\celsius}$, es decir, con el código de la
-versión entregada (etiqueta \texttt{v1.0-tesis}). La
+versión entregada (etiqueta \texttt{v1.1-tesis}). La
 \cref{tab:sesiones_congeladas} resume las capturas automáticas
 consideradas.
 
@@ -83,7 +84,7 @@ criterios de exclusión forman parte del resultado. La sesión
 instrumento registró más adquisiciones de las que el láser pudo
 producir, es decir, el promedio arrastraba las capturas anteriores. Son
 las seis capturas con exceso que el testigo de entonces aceptó
-(falla~15). En sentido opuesto, las capturas \texttt{m0006} y
+(falla~14). En sentido opuesto, las capturas \texttt{m0006} y
 \texttt{m0007} de esa sesión y siete de la \texttt{20261103\_194433}
 llevan la marca de error del testigo anterior y se incluyen, porque su
 conteo de adquisiciones es coherente con el ritmo del láser: son falsos
@@ -103,17 +104,6 @@ marcó todas las capturas de esa sesión en el momento de tomarlas. Desde
 la sesión \texttt{20261105\_195004}, el sistema reafirma el modo de
 adquisición y la condición de paro antes de cada orden de marcha.
 
-\subsubsection{Estabilidad del eje de tiempos}
-
-El instante del máximo de la señal principal se mantuvo entre
-\SI{66.64}{\micro\second} y \SI{66.72}{\micro\second} en las ocho
-capturas en modo por tiempo del 3 de noviembre, una diferencia de una
-sola muestra (\SI{0.08}{\micro\second}). En los barridos por
-temperatura ese instante se desplazó unas pocas muestras. Lo que la
-prueba establece es que el sistema resuelve y registra corrimientos de
-pocas muestras de forma estable; su interpretación física queda fuera
-del alcance de este trabajo.
-
 \subsubsection{Número de promedios por captura}
 
 En el modo por temperatura, $N$ no lo fija el operador sino la duración
@@ -122,13 +112,13 @@ margen alrededor de cada objetivo. El semiancho de la ventana de
 integración se fijó en $\pm\SI{0.02}{\celsius}$ alrededor de cada
 temperatura objetivo en la sesión final (en sesiones previas,
 $\pm\SI{0.1}{\celsius}$ y $\pm\SI{0.05}{\celsius}$). Este valor no
-representa la incertidumbre de la temperatura asignada a cada señal: el
+indica con qué exactitud se conoce la temperatura asignada a cada señal: el
 DS18B20 resuelve \SI{0.0625}{\celsius} a 12 bits y su exactitud
 declarada por el fabricante es de $\pm\SI{0.5}{\celsius}$; además, en
 una misma captura de esa sesión se observaron diferencias de hasta
-\SI{1.18}{\celsius} entre los cuatro sensores. La incertidumbre de
-temperatura está dominada, por tanto, por la exactitud y la dispersión
-de los sensores, no por el ancho de la ventana. Con un margen tan
+\SI{1.18}{\celsius} entre los cuatro sensores. La temperatura
+asignada a cada captura está limitada, por tanto, por la exactitud y la
+dispersión de los sensores, no por el ancho de la ventana. Con un margen tan
 estrecho, $N$ varió de 14 a 140 entre objetivos de la misma sesión, y
 en dos de ellos las lecturas registradas al abrir y al cerrar la
 ventana coinciden. Esas lecturas son valores tomados después de que el
@@ -165,25 +155,22 @@ dos valores del retardo no constan en el registro de la sesión: su
 formato, de dieciocho columnas, es anterior a la incorporación de los
 parámetros del láser a cada fila.
 
-\subsubsection{Reconstrucción temporal entre escalas distintas}
+\subsubsection{Verificación del eje de tiempos}
 \label{sec:reconstruccion_escalas}
 
-Las dos series se adquirieron con bases de tiempo diferentes, de modo
-que el máximo de la señal aparece en índices de muestra muy distintos
-según la serie: alrededor de la muestra \num{13641} en la primera y de
-la \num{6729} en la segunda. Reconstruidos los ejes con sus respectivos
-valores de \texttt{XINCR}, \texttt{XZERO} y \texttt{PT\_OFF} mediante la
-\cref{eq:conv_tiempo}, las diecisiete capturas sitúan el máximo de la
-amplitud absoluta entre \SI{69.06}{\micro\second} y
-\SI{69.24}{\micro\second}, con media de \SI{69.16}{\micro\second} y
-desviación estándar de \SI{0.05}{\micro\second}.
+Las dos series se adquirieron con bases de tiempo diferentes. En cada
+captura el sistema reconstruye el eje de tiempos mediante la
+\cref{eq:conv_tiempo}, a partir de los parámetros que reporta el
+osciloscopio en el preámbulo (\texttt{XINCR}, \texttt{XZERO} y
+\texttt{PT\_OFF}, junto con el número de puntos, \texttt{NR\_PT}), y esos
+parámetros se guardan en los metadatos de la propia captura. Cada una de
+las diecisiete capturas lleva así consigo lo necesario para reconstruir
+su eje, aun cuando la base de tiempo cambió entre series.
 
-Dos muestreos con resoluciones distintas, aplicados a la misma señal
-física, convergen al mismo instante tras la reconstrucción. Eso valida
-simultáneamente tres cosas: que el preámbulo se consulta de forma
-atómica con la transferencia de la forma de onda, que sus valores se
-escriben correctamente en el registro de sesión, y que la fórmula de
-conversión los interpreta como corresponde. La
+Lo que esta sesión verifica es esa cadena: que el preámbulo se consulta
+de forma atómica con la transferencia de la forma de onda, que sus
+valores se escriben correctamente en el registro de sesión, y que la
+fórmula de conversión los interpreta como corresponde. La
 \cref{sec:fallas_entorno} documenta un caso en el que ese emparejamiento
 entre muestras y metadatos falló y produjo una reconstrucción falsa que
 no se anunciaba como tal.
@@ -207,21 +194,20 @@ futuro.
 \label{sec:alcance_prueba}
 % ---------------------------------------------------------
 
-Ambos modos automáticos se recorrieron de punta a punta con los tres
-instrumentos reales; las dos últimas sesiones, con el código de la
+Ambos modos automáticos se ejecutaron de principio a fin, con los tres
+instrumentos reales conectados; las dos últimas sesiones, con el código de la
 versión entregada. Quedan tres límites que conviene declarar.
 
 El primero es el objeto de la prueba. Se evalúa la herramienta y no la
 señal fotoacústica: ni la amplitud de la señal ni sus rasgos temporales
-se interpretan, y su identificación con trayectos de la celda
-(\cref{ap:tiempos_arribo}) queda como trabajo a futuro.
+se interpretan.
 
-El segundo es la temperatura.El tercero es la temperatura. La incertidumbre de la temperatura
-asignada a cada captura la fijan la exactitud y la dispersión de los
-sensores, no el margen de la ventana, y el modo por temperatura recorre
+El segundo es la temperatura. La temperatura asignada a cada
+captura está limitada por la exactitud y la dispersión de los sensores,
+no por el ancho de la ventana, y el modo por temperatura recorre
 solo objetivos en descenso (\cref{sec:secuencia}).
 
 El tercero es el alcance experimental. Las sesiones cubren agua entre
-unos 29 y \SI{42}{\celsius} en enfriamiento pasivo; no queda establecido
+unos 29 y \SI{41}{\celsius} en enfriamiento pasivo; no queda establecido
 el comportamiento del sistema con otros líquidos, intervalos más
 amplios o regímenes distintos del enfriamiento pasivo.

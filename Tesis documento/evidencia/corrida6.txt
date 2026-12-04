@@ -1,0 +1,64 @@
+# Prueba de mutación manual de verificar_sesion.py, 2026-12-03
+# Entorno: contenedor Linux, Python 3.13.18; commit base 77422df
+# Método: por cada condición de chequeos(), se sustituye únicamente su alertas.append(...) por `pass` (equivale a comentarlo sin romper el bloque), se corre herramientas/probar_verificacion.py y se restaura el archivo original antes de la siguiente mutación.
+# Un caso cae si probar_verificacion.py lo reporta FALLA.
+
+======================================================================
+Mutación: se desactiva `npy_ausente` (verificar_sesion.py, líneas 133-133)
+  Casos que fallaron: npy_ausente, sin_reconstruibles
+  8/10 casos correctos
+  [FALLA] npy_ausente
+  [FALLA] sin_reconstruibles
+======================================================================
+Mutación: se desactiva `sin_reconstruibles` (verificar_sesion.py, líneas 136-136)
+  Casos que fallaron: sin_reconstruibles
+  9/10 casos correctos
+  [FALLA] sin_reconstruibles
+======================================================================
+Mutación: se desactiva `saturacion` (verificar_sesion.py, líneas 141-145)
+  Casos que fallaron: saturacion
+  9/10 casos correctos
+  [FALLA] saturacion
+======================================================================
+Mutación: se desactiva `buffer_repetido_escala_distinta` (verificar_sesion.py, líneas 150-155)
+  Casos que fallaron: buffer_repetido_escala_distinta
+  9/10 casos correctos
+  [FALLA] buffer_repetido_escala_distinta
+======================================================================
+Mutación: se desactiva `buffer_repetido_misma_escala` (verificar_sesion.py, líneas 157-161)
+  Casos que fallaron: buffer_repetido_misma_escala
+  9/10 casos correctos
+  [FALLA] buffer_repetido_misma_escala
+======================================================================
+Mutación: se desactiva `mezcla_escalas` (verificar_sesion.py, líneas 169-172)
+  Casos que fallaron: buffer_repetido_escala_distinta, mezcla_escalas
+  8/10 casos correctos
+  [FALLA] buffer_repetido_escala_distinta
+  [FALLA] mezcla_escalas
+======================================================================
+Mutación: se desactiva `temperatura_estancada` (verificar_sesion.py, líneas 176-179)
+  Casos que fallaron: temperatura_estancada
+  9/10 casos correctos
+  [FALLA] temperatura_estancada
+======================================================================
+Mutación: se desactiva `error_flag` (verificar_sesion.py, líneas 183-183)
+  Casos que fallaron: error_flag
+  9/10 casos correctos
+  [FALLA] error_flag
+======================================================================
+Mutación: se desactiva `dispersion_vpp` (verificar_sesion.py, líneas 192-195)
+  Casos que fallaron: dispersion_vpp
+  9/10 casos correctos
+  [FALLA] dispersion_vpp
+======================================================================
+RESUMEN
+npy_ausente: cayó: npy_ausente, sin_reconstruibles
+sin_reconstruibles: cayó: sin_reconstruibles
+saturacion: cayó: saturacion
+buffer_repetido_escala_distinta: cayó: buffer_repetido_escala_distinta
+buffer_repetido_misma_escala: cayó: buffer_repetido_misma_escala
+mezcla_escalas: cayó: buffer_repetido_escala_distinta, mezcla_escalas
+temperatura_estancada: cayó: temperatura_estancada
+error_flag: cayó: error_flag
+dispersion_vpp: cayó: dispersion_vpp
+9/9 mutaciones detectadas

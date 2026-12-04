@@ -1,0 +1,69 @@
+# Corrida de probar_verificacion.py (verificar_sesion.py sobre las sesiones sintéticas de generar_sesion_prueba.py), 2026-12-03
+# Entorno: contenedor Linux, Python 3.13.18, numpy 2.5.3; herramientas sin la comprobación de deriva de onset ni la columna de pico (nueve condiciones más una sesión limpia); commit base adc38d3 con cambios sin commit en herramientas/
+
+
+=== Caso — npy_ausente ===
+[npy_ausente] /home/user/automatizacion_del_osciloscopio/datos/sesiones_prueba/npy_ausente/npy_ausente.csv  (4 mediciones)
+  exit=1 (esperado 1) esperadas=['npy_ausente'] faltantes=[] inesperadas=[]
+
+=== Caso — sin_reconstruibles ===
+[sin_reconstruibles] /home/user/automatizacion_del_osciloscopio/datos/sesiones_prueba/sin_reconstruibles/sin_reconstruibles.csv  (2 mediciones)
+  exit=1 (esperado 1) esperadas=['npy_ausente', 'sin_reconstruibles'] faltantes=[] inesperadas=[]
+
+=== Caso — saturacion ===
+[saturacion] /home/user/automatizacion_del_osciloscopio/datos/sesiones_prueba/saturacion/saturacion.csv  (3 mediciones)
+  exit=1 (esperado 1) esperadas=['saturacion'] faltantes=[] inesperadas=[]
+
+=== Caso — buffer_repetido_misma_escala ===
+[buffer_repetido_misma_escala] /home/user/automatizacion_del_osciloscopio/datos/sesiones_prueba/buffer_repetido_misma_escala/buffer_repetido_misma_escala.csv  (3 mediciones)
+  exit=1 (esperado 1) esperadas=['buffer_repetido_misma_escala'] faltantes=[] inesperadas=[]
+
+=== Caso — buffer_repetido_escala_distinta ===
+[buffer_repetido_escala_distinta] /home/user/automatizacion_del_osciloscopio/datos/sesiones_prueba/buffer_repetido_escala_distinta/buffer_repetido_escala_distinta.csv  (3 mediciones)
+  exit=1 (esperado 1) esperadas=['buffer_repetido_escala_distinta', 'mezcla_escalas'] faltantes=[] inesperadas=[]
+
+=== Caso — mezcla_escalas ===
+[mezcla_escalas] /home/user/automatizacion_del_osciloscopio/datos/sesiones_prueba/mezcla_escalas/mezcla_escalas.csv  (3 mediciones)
+  exit=1 (esperado 1) esperadas=['mezcla_escalas'] faltantes=[] inesperadas=[]
+
+=== Caso — temperatura_estancada ===
+[temperatura_estancada] /home/user/automatizacion_del_osciloscopio/datos/sesiones_prueba/temperatura_estancada/temperatura_estancada.csv  (3 mediciones)
+  exit=1 (esperado 1) esperadas=['temperatura_estancada'] faltantes=[] inesperadas=[]
+
+=== Caso — error_flag ===
+[error_flag] /home/user/automatizacion_del_osciloscopio/datos/sesiones_prueba/error_flag/error_flag.csv  (3 mediciones)
+  exit=1 (esperado 1) esperadas=['error_flag'] faltantes=[] inesperadas=[]
+
+=== Caso — dispersion_vpp ===
+[dispersion_vpp] /home/user/automatizacion_del_osciloscopio/datos/sesiones_prueba/dispersion_vpp/dispersion_vpp.csv  (4 mediciones)
+  exit=1 (esperado 1) esperadas=['dispersion_vpp'] faltantes=[] inesperadas=[]
+
+=== Caso — limpio ===
+[limpio] /home/user/automatizacion_del_osciloscopio/datos/sesiones_prueba/limpio/limpio.csv  (4 mediciones)
+  exit=0 (esperado 0) esperadas=[] faltantes=[] inesperadas=[]
+
+======================================================================
+RESUMEN
+======================================================================
+[OK   ] npy_ausente
+          exit=1 (esperado 1) esperadas=['npy_ausente'] faltantes=[] inesperadas=[]
+[OK   ] sin_reconstruibles
+          exit=1 (esperado 1) esperadas=['npy_ausente', 'sin_reconstruibles'] faltantes=[] inesperadas=[]
+[OK   ] saturacion
+          exit=1 (esperado 1) esperadas=['saturacion'] faltantes=[] inesperadas=[]
+[OK   ] buffer_repetido_misma_escala
+          exit=1 (esperado 1) esperadas=['buffer_repetido_misma_escala'] faltantes=[] inesperadas=[]
+[OK   ] buffer_repetido_escala_distinta
+          exit=1 (esperado 1) esperadas=['buffer_repetido_escala_distinta', 'mezcla_escalas'] faltantes=[] inesperadas=[]
+[OK   ] mezcla_escalas
+          exit=1 (esperado 1) esperadas=['mezcla_escalas'] faltantes=[] inesperadas=[]
+[OK   ] temperatura_estancada
+          exit=1 (esperado 1) esperadas=['temperatura_estancada'] faltantes=[] inesperadas=[]
+[OK   ] error_flag
+          exit=1 (esperado 1) esperadas=['error_flag'] faltantes=[] inesperadas=[]
+[OK   ] dispersion_vpp
+          exit=1 (esperado 1) esperadas=['dispersion_vpp'] faltantes=[] inesperadas=[]
+[OK   ] limpio
+          exit=0 (esperado 0) esperadas=[] faltantes=[] inesperadas=[]
+----------------------------------------------------------------------
+10/10 casos correctos

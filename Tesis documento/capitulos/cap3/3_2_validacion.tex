@@ -31,8 +31,10 @@ evidencia. La auditoría de las banderas de estado
 (\cref{sec:val_auditoria}) concluyó con la versión del 3 de octubre de
 2026 (commit \texttt{c67ae06}); con ella se corrieron la simulación, la
 verificación de sesiones y las pruebas de la interfaz sin hardware que
-se reportan en esta sección. La versión entregada, identificada con la
-etiqueta \texttt{v1.0-tesis} del repositorio, añade a aquella cuatro
+se reportan en esta sección (la verificación de sesiones y su prueba de
+mutación se repitieron el 3 de diciembre de 2026 con la versión
+entregada de la herramienta). La versión entregada, identificada con la
+etiqueta \texttt{v1.1-tesis} del repositorio, añade a aquella cuatro
 cambios: la lectura individual de los cuatro sensores en la barra
 superior (20 de octubre), la corrección del testigo de adquisición
 nueva y el indicador de falla en la interfaz (4 de noviembre), la reafirmación del modo de
@@ -134,8 +136,8 @@ muestra sino un intervalo invertido, que la interfaz no valida. Es un
 defecto menor de la interfaz y no una confirmación del caso~7.
 
 La simulación no sustituye el recorrido con el equipo real: la
-ejecución de punta a punta del modo por temperatura con los tres
-instrumentos se documenta en la \cref{sec:val_instrumento}.
+ejecución completa del modo por temperatura, de principio a fin y con los tres
+instrumentos conectados, se documenta en la \cref{sec:val_instrumento}.
 
 \subsection{Validación de la cadena de medición y almacenamiento}
 \label{sec:val_cadena}
@@ -174,15 +176,14 @@ las anomalías documentadas en la \cref{sec:fallas}.
 \label{sec:val_verificador}
 
 La herramienta \texttt{verificar\_\allowbreak{}sesion.py} recorre una sesión ya
-guardada y evalúa diez condiciones anómalas: ausencia de archivos de
+guardada y evalúa nueve condiciones anómalas: ausencia de archivos de
 muestras (\texttt{npy\_ausente}), imposibilidad de reconstruir captura
 alguna (\texttt{sin\_\allowbreak{}reconstruibles}), saturación de la señal
 (\texttt{saturacion}), repetición de un mismo contenido binario bajo
 la misma escala o bajo escalas distintas
 (\texttt{buffer\_\allowbreak{}repetido\_\allowbreak{}misma\_\allowbreak{}escala} y
 \texttt{buffer\_\allowbreak{}repetido\_\allowbreak{}escala\_\allowbreak{}distinta}), coexistencia de escalas
-diferentes en una misma serie (\texttt{mezcla\_escalas}), deriva del
-tiempo de arribo (\texttt{deriva\_onset}), estancamiento de la lectura
+diferentes en una misma serie (\texttt{mezcla\_escalas}), estancamiento de la lectura
 de temperatura (\texttt{temperatura\_\allowbreak{}estancada}), presencia de
 capturas marcadas con error (\texttt{error\_flag}) y dispersión
 excesiva de la amplitud pico a pico (\texttt{dispersion\_vpp}). Es la
@@ -196,13 +197,13 @@ herramienta verificada, sino una herramienta afortunada. Su validación
 se realizó en dos etapas.
 
 La primera consistió en fabricar, mediante
-\texttt{generar\_\allowbreak{}sesion\_\allowbreak{}prueba.py}, once sesiones sintéticas: diez
+\texttt{generar\_\allowbreak{}sesion\_\allowbreak{}prueba.py}, diez sesiones sintéticas: nueve
 diseñadas para provocar cada una de las condiciones anteriores, y una
-undécima deliberadamente limpia. Esta última no es un caso menor. Un
+décima deliberadamente limpia. Esta última no es un caso menor. Un
 verificador que declarara anomalías en toda sesión que examina
-detectaría las diez condiciones sin dificultad y sería inútil; la
+detectaría las nueve condiciones sin dificultad y sería inútil; la
 sesión limpia es la que exige que no las declare cuando no las hay. El
-verificador identifica las diez condiciones y no emite alerta alguna
+verificador identifica las nueve condiciones y no emite alerta alguna
 sobre la sesión limpia.
 
 Las sesiones sintéticas se escriben con un encabezado de 23 columnas,
@@ -214,9 +215,10 @@ del resultado: las dos etapas de esta validación se ejecutaron sobre la versió
 de la herramienta del 1 de septiembre de 2026. El 22 de septiembre se
 modificaron el generador y el verificador para reemplazar el campo de
 pulsos estimados por las columnas de adquisición. La primera etapa se
-repitió el 3 de octubre de 2026 con esa versión (11 de 11
-sesiones correctas, salida en \texttt{corrida3.txt}); la prueba de
-mutación de la segunda etapa no se repitió después del cambio.
+repitió el 3 de diciembre de 2026 con la versión entregada de la
+herramienta (10 de 10 sesiones correctas, salida en
+\texttt{corrida5.txt}), y la prueba de mutación de la segunda etapa, en la
+misma fecha (\texttt{corrida6.txt}).
 
 La segunda etapa responde a una objeción que la primera deja abierta.
 El corredor compara las alertas obtenidas contra un conjunto esperado,
@@ -224,10 +226,12 @@ y ese conjunto podría haberse derivado de la salida observada del
 verificador en lugar del comportamiento pretendido; de ser así, la
 prueba pasaría igual con el verificador averiado. Para descartarlo se
 realizó una prueba de mutación: se desactivó la emisión de cada una de
-las diez condiciones, una a la vez, restaurando el archivo entre
-mutaciones, y se registró qué casos dejaban de detectarse.
+las nueve condiciones, una a la vez, restaurando el archivo entre
+mutaciones, y se registró qué casos dejaban de detectarse. La prueba se
+repitió el 3 de diciembre de 2026 con la versión entregada de la
+herramienta (salida en \texttt{corrida6.txt}).
 
-Las diez mutaciones provocaron la caída del caso correspondiente.
+Las nueve mutaciones provocaron la caída del caso correspondiente.
 Ninguna sobrevivió, y en ningún caso el conjunto completo quedó en
 verde con un chequeo desactivado. Dos de ellas arrastraron además un
 caso ajeno: al desactivar \texttt{npy\_ausente} cae también
@@ -297,7 +301,7 @@ casos concretos, con su nivel de detección y su estado, están en la
     \textbf{Clase} & \textbf{Defectos} & \textbf{Qué ocurría} &
     \textbf{Regla de diseño} \\
     \midrule
-    Estado anunciado, no confirmado & 8, 13 &
+    Estado anunciado, no confirmado & 7, 12 &
     El paro de emergencia, la aplicación de parámetros del láser y el
     cambio de canal informaban éxito por haber enviado la orden; la
     bandera de conexión del osciloscopio no bajaba al agotarse los
@@ -307,13 +311,13 @@ casos concretos, con su nivel de detección y su estado, están en la
     envío queda incierto hasta releerlo, y una lectura fallida se
     trata como desconocida, no como detenida \\
     \addlinespace[2pt]
-    Valor obsoleto presentado como vigente & 2, 10 &
+    Valor obsoleto presentado como vigente & 2, 9 &
     Se escribía o se mostraba el último valor leído cuando ya no había
     lectura; también se usaba la longitud de registro leída al conectar &
     Sin lectura fresca no hay dato: \texttt{nan} en el registro y guion
     gris en la pantalla, nunca el último valor \\
     \addlinespace[2pt]
-    Metadatos incompletos & 3, 5, 11 &
+    Metadatos incompletos & 3, 5, 10 &
     Filas con bandera y sin descripción, columnas declaradas y vacías,
     geometría tomada después de crear la sesión; un sensor ausente sin
     bandera y un fallo de guardado sin marca &
@@ -321,19 +325,19 @@ casos concretos, con su nivel de detección y su estado, están en la
     encabezado declara se escribe en la misma rutina que obtiene la
     captura; la geometría se fija al crear la sesión \\
     \addlinespace[2pt]
-    Escritura silenciosa & 14 &
+    Escritura silenciosa & 13 &
     Una sesión reabierta, quizá de otro día, recibía capturas sin aviso &
     Ninguna primera escritura en una sesión reabierta sin confirmar su
     fecha \\
     \addlinespace[2pt]
-    Supuesto no medido & 7, 15 &
+    Supuesto no medido & 6, 14 &
     Una frecuencia supuesta se registraba como dato; una propiedad del
     contador medida con el osciloscopio en marcha continua se extendió
     al régimen de secuencias &
     El registro guarda lo que el instrumento reporta; una propiedad
     medida en un régimen no se extiende a otro sin volver a medirla \\
     \addlinespace[2pt]
-    Comunicación sin arranque explícito & 9 &
+    Comunicación sin arranque explícito & 8 &
     El firmware no reanudaba la transmisión tras \texttt{STOP} y la
     aplicación no enviaba \texttt{START} &
     El puerto se abre sin activar el reinicio de la placa y se envía
@@ -450,7 +454,7 @@ del láser y del módulo de temperatura se reduce al de un dispositivo
 ausente. Lo que estas pruebas establecen es que la lógica de la
 interfaz reacciona como se pretende ante cada condición; no que las
 condiciones se presenten en el equipo real como se supuso. Un indicio
-concreto de esa frontera apareció en una corrida de punta a punta sin
+concreto de esa frontera apareció en una ejecución completa sin
 hardware ---la aplicación completa operada con clics reales y el
 osciloscopio simulado---: la
 interfaz mostró el diálogo «Dispositivo crítico desconectado», que
@@ -482,8 +486,8 @@ sustituir.
 
 La cuarta comprobación es la que ninguna simulación puede sustituir:
 el modo de adquisición gobernado por temperatura, ejercitado en ocho
-escenarios simulados según la \cref{sec:val_simulador}, no había recorrido nunca
-de punta a punta los tres instrumentos simultáneos.
+escenarios simulados según la \cref{sec:val_simulador}, no había recorrido nunca,
+de principio a fin, los tres instrumentos simultáneos.
 
 La sesión \texttt{20260908\_203856} lo recorrió. Con la muestra
 calentada por encima del rango de interés y midiendo sobre su
@@ -567,7 +571,7 @@ notas indican con qué versión del código se obtuvo cada resultado.
       Conforme\textsuperscript{g} \\
     Verificación de sesiones & \texttt{generar\_\allowbreak{}sesion\_\allowbreak{}prueba.py},
       \texttt{probar\_\allowbreak{}verificacion.py} &
-      $10+1$\textsuperscript{b} & Conforme\textsuperscript{g,h} \\
+      $9+1$\textsuperscript{b} & Conforme\textsuperscript{h} \\
     Estados de la interfaz & \texttt{codigos\_\allowbreak{}de\_\allowbreak{}prueba/\allowbreak{}ventana\_\allowbreak{}ambos/\allowbreak{}}
       (seis archivos) & 51 & Conforme\textsuperscript{e} \\
     Sesión reabierta & \texttt{probar\_\allowbreak{}guardar\_\allowbreak{}sesion\_\allowbreak{}reabierta.py} & 12 &
@@ -587,7 +591,7 @@ notas indican con qué versión del código se obtuvo cada resultado.
     \textsuperscript{a} El caso~6 aprobó el 3 de octubre, falló el 3 de
     noviembre y aprobó en tres repeticiones el 4 de noviembre; véase la
     \cref{sec:val_simulador}.\\
-    \textsuperscript{b} Diez condiciones de alerta más una sesión limpia
+    \textsuperscript{b} Nueve condiciones de alerta más una sesión limpia
     de control negativo.\\
     \textsuperscript{c} Dos de las cinco exigieron corregir el sistema
     antes de resultar conformes; véase la \cref{sec:val_instrumento}.\\
@@ -600,8 +604,9 @@ notas indican con qué versión del código se obtuvo cada resultado.
     \textsuperscript{g} Sin hardware, en la corrida del 3 de octubre de
     2026 (\texttt{corrida3.txt}, \texttt{c67ae06}); véase la
     \cref{sec:val_simulador}.\\
-    \textsuperscript{h} La prueba de mutación del verificador se hizo con
-    una versión anterior a la del 3 de octubre.
+    \textsuperscript{h} Sin hardware, el 3 de diciembre de 2026, con la
+    versión entregada de la herramienta (\texttt{corrida5.txt} y, para la
+    prueba de mutación, \texttt{corrida6.txt}).
   \end{minipage}
 \end{table}
 

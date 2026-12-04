@@ -23,9 +23,7 @@ from pathlib import Path
 import numpy as np
 
 MARGEN_SATURACION = 0.98
-UMBRAL_ONSET_SIGMA = 8.0
 DISPERSION_ACEPTABLE_PCT = 5.0
-TOLERANCIA_ONSET_FRAC = 0.02
 
 
 class Captura:
@@ -76,20 +74,6 @@ class Captura:
         return float(self.voltaje_mv.max() - self.voltaje_mv.min())
 
     @property
-    def onset_us(self) -> float:
-        if self.voltaje_mv is None or self.ruido_mv == 0:
-            return float("nan")
-        sobre = np.abs(self.voltaje_mv) > UMBRAL_ONSET_SIGMA * self.ruido_mv
-        idx = np.flatnonzero(sobre)
-        return float(self.tiempo_us[idx[0]]) if idx.size else float("nan")
-
-    @property
-    def pico_us(self) -> float:
-        if self.voltaje_mv is None:
-            return float("nan")
-        return float(self.tiempo_us[np.argmax(np.abs(self.voltaje_mv))])
-
-    @property
     def saturada(self) -> bool:
         if self.raw is None:
             return False
@@ -128,16 +112,15 @@ def agrupar_por_escala(capturas: list[Captura]) -> dict[tuple, list[Captura]]:
 
 
 def tabla(capturas: list[Captura]) -> None:
-    print(f"\n{'ID':>6}  {'T °C':>7}  {'Vpp mV':>9}  {'onset µs':>9}  {'umbral mV':>9}  "
-          f"{'pico µs':>9}  {'ruido mV':>9}  {'modo':>8}  flag")
-    print("-" * 86)
+    print(f"\n{'ID':>6}  {'T °C':>7}  {'Vpp mV':>9}  "
+          f"{'ruido mV':>9}  {'modo':>8}  flag")
+    print("-" * 56)
     for c in capturas:
         if c.problema:
             print(f"{c.etiqueta:>6}  {'—':>7}  {c.problema}")
             continue
-        umbral_mv = UMBRAL_ONSET_SIGMA * c.ruido_mv
         print(f"{c.etiqueta:>6}  {c.temperatura:>7.2f}  {c.vpp_mv:>9.3f}  "
-              f"{c.onset_us:>9.2f}  {umbral_mv:>9.4f}  {c.pico_us:>9.2f}  {c.ruido_mv:>9.4f}  "
+              f"{c.ruido_mv:>9.4f}  "
               f"{c.modo:>8}  {c.error_flag}")
 
 
@@ -187,21 +170,6 @@ def chequeos(capturas: list[Captura]) -> list[str]:
             f"La sesión mezcla {len(grupos)} configuraciones de escala ({detalle}). "
             "El Vpp solo es comparable dentro de cada grupo."
         )
-
-    for grupo in grupos.values():
-        onsets = np.array([c.onset_us for c in grupo])
-        onsets = onsets[~np.isnan(onsets)]
-        if onsets.size < 3:
-            continue
-        span = grupo[0].tiempo_us[-1] - grupo[0].tiempo_us[0]
-        deriva = onsets.max() - onsets.min()
-        if deriva > TOLERANCIA_ONSET_FRAC * span:
-            alertas.append(
-                f"El onset se desplaza {deriva:.1f} µs dentro de un mismo grupo de "
-                f"escala ({TOLERANCIA_ONSET_FRAC:.0%} del registro es "
-                f"{TOLERANCIA_ONSET_FRAC * span:.1f} µs). Alguien movió la posición "
-                "horizontal, o el disparo no es estable."
-            )
 
     temps = [c.temperatura for c in validas if not np.isnan(c.temperatura)]
     if temps and len(set(temps)) == 1:

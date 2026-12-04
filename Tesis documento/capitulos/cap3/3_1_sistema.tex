@@ -398,16 +398,9 @@ láser opera de forma continua durante toda la secuencia; su activación
 y desactivación forman parte del flujo de inicio y del procedimiento de
 modo seguro, respectivamente.
 
-En modo temperatura el láser dispara de forma continua durante toda la
-secuencia. Se consideró detenerlo entre ventanas para reducir la energía
-depositada en la muestra; sin embargo, se observó cualitativamente que
-la señal tarda varios segundos en estabilizarse tras reanudar los
-disparos, y ese tiempo no se caracterizó. Ante esa incertidumbre se optó
-por el disparo continuo, que garantiza que todas las adquisiciones de
-cada ventana correspondan a régimen estable, a costa de una mayor
-exposición de la muestra.
+\subsubsection{Modo tiempo}
 
-En \textbf{modo tiempo}, la secuencia toma el número de capturas que
+En este modo, la secuencia toma el número de capturas que
 indica el operador, separadas por el intervalo que este fija, de
 \SI{15}{\second} como mínimo y medido entre el inicio de una captura y
 el de la siguiente. Cada captura es el promedio de 100 adquisiciones
@@ -425,7 +418,18 @@ anotar el exceso en \texttt{error\_desc}, sin activar
 funcionamiento no se ha verificado, ni en las pruebas ni con el
 equipo.
 
-En \textbf{modo temperatura}, la secuencia recorre una lista de
+\subsubsection{Modo temperatura}
+
+En modo temperatura el láser dispara de forma continua durante toda la
+secuencia. Se consideró detenerlo entre ventanas para reducir la energía
+depositada en la muestra; sin embargo, se observó cualitativamente que
+la señal tarda varios segundos en estabilizarse tras reanudar los
+disparos, y ese tiempo no se caracterizó. Por ello se optó
+por el disparo continuo, que garantiza que todas las adquisiciones de
+cada ventana correspondan a régimen estable, a costa de una mayor
+exposición de la muestra.
+
+La secuencia recorre una lista de
 temperaturas objetivo separadas por el paso indicado, \emph{de mayor a
 menor}. El sentido es una decisión de diseño y no una limitación del
 algoritmo: la muestra de agua se calienta en un horno de microondas y se
@@ -486,8 +490,8 @@ modo seguro desactiva el láser, el osciloscopio recupera el modo y los
 promedios memorizados y la interfaz informa cuántas mediciones quedaron
 con \texttt{error\_flag}.
 
-Cada medición, en cualquiera de los dos modos, se procesa con las
-mismas reglas. Si el ESP32 no tiene una lectura reciente, la
+\paragraph{Reglas comunes a ambos modos.} Cada medición, en cualquiera
+de los dos modos, se procesa con las mismas reglas. Si el ESP32 no tiene una lectura reciente, la
 temperatura se registra como \texttt{nan}, se activa
 \texttt{error\_flag} y \texttt{error\_desc} indica que el ESP32 no
 respondió y en qué puerto; si algún sensor está ausente, se activa
@@ -597,7 +601,7 @@ testigo de entonces tampoco marcó dos capturas de la sesión
 \texttt{20261103\_190015} con un cambio de escala y una de ellas con
 solo 44 adquisiciones en \SI{45}{\second}; el testigo corregido compara
 las escalas al abrir y al cerrar, pero en modo temperatura no acota un
-número de adquisiciones demasiado bajo, solo el exceso. Es la falla~15 de la \cref{tab:fallas_software}; la versión
+número de adquisiciones demasiado bajo, solo el exceso. Es la falla~14 de la \cref{tab:fallas_software}; la versión
 descrita arriba es la corregida.
 
 \paragraph{Validación.} El testigo de las capturas manuales se validó
