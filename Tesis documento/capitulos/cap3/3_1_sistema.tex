@@ -3,10 +3,10 @@
 \label{sec:sistema}
 % =========================================================
 
-El software se desarrolló como una aplicación de escritorio en
+El \ingles{software} se desarrolló como una aplicación de escritorio en
 Python~3.12 con interfaz gráfica basada en \texttt{PySide6}~6.11
 \cite{PySide6}, el
-enlace oficial de Qt~6 para Python. Cada subsistema de hardware
+enlace oficial de Qt~6 para Python. Cada subsistema de \ingles{hardware}
 corresponde a un paquete independiente, y la interfaz gráfica actúa
 como coordinador de alto nivel.
 
@@ -32,7 +32,7 @@ los siguientes.
     (\cref{sec:verificacion_adquisicion}).
   \item \texttt{temperatura/} — hilo de lectura continua de los cuatro
     DS18B20 a través del ESP32; conserva la última lectura e indica si
-    es reciente. El firmware está en \texttt{esp32/temperatura/}.
+    es reciente. El \ingles{firmware} está en \texttt{esp32/temperatura/}.
   \item \texttt{medicion/} — orquestador de la secuencia y lógica de
     disparo por tiempo o por temperatura; las anomalías se emiten como
     advertencias sin interrumpir la secuencia.
@@ -51,7 +51,7 @@ los siguientes.
 
 Fuera de \texttt{app/}, \texttt{herramientas/} y
 \texttt{codigos\_de\_prueba/} reúnen los programas de verificación y las
-pruebas de la interfaz sin hardware (\cref{sec:validacion}). La
+pruebas de la interfaz sin \ingles{hardware} (\cref{sec:validacion}). La
 \cref{fig:arquitectura} resume la organización: el módulo de medición
 ocupa la posición central y coordina a los tres instrumentos.
 
@@ -78,7 +78,7 @@ seguridad del haz, y su ausencia se registra en cada medición afectada
 
 \texttt{PySide6} se eligió por su compatibilidad nativa con Qt~6, su
 soporte de largo plazo y la disponibilidad de \texttt{pyqtgraph} para
-visualización en tiempo real. Todas las operaciones de hardware se
+visualización en tiempo real. Todas las operaciones de \ingles{hardware} se
 ejecutan en hilos secundarios (\texttt{QThread}) y comunican su
 resultado al hilo principal mediante señales Qt, porque bloquear ese hilo
 durante una transferencia o una espera de conexión deja la ventana sin
@@ -130,13 +130,13 @@ arranca, si el osciloscopio rechaza la configuración del modo, o si en
 modo temperatura la lectura falta durante más de \SI{300}{\second}
 (\cref{sec:secuencia}).
 
-La última decisión de esta subsección no es de software, pero condiciona
-lo que el software puede informar. Los cuatro sensores de temperatura
-admiten compartir un mismo bus 1-Wire, que es su modo de empleo
-habitual; en este montaje cada uno ocupa un bus propio, según se muestra
+La última decisión de esta subsección no es de \ingles{software}, pero condiciona
+lo que el \ingles{software} puede informar. Los cuatro sensores de temperatura
+admiten compartir un mismo \ingles{bus} 1-Wire, que es su modo de empleo
+habitual; en este montaje cada uno ocupa un \ingles{bus} propio, según se muestra
 en la \cref{fig:modulo_temperatura}. La razón es de diagnóstico: sobre
-un bus compartido, la caída de un sensor se manifiesta como una lectura
-ausente entre varias y exige identificar cuál falló; con buses
+un \ingles{bus} compartido, la caída de un sensor se manifiesta como una lectura
+ausente entre varias y exige identificar cuál falló; con \ingles{buses}
 separados, la línea que deja de responder nombra al dispositivo sin
 ambigüedad. Esa correspondencia es la que permite que el registro de
 sesión consigne qué sensor se perdió y no solo que se perdió alguno,
@@ -151,6 +151,19 @@ del osciloscopio, y modo combinado que habilita la secuencia de
 medición automática. Cada modo abre una ventana independiente; al
 cerrarla, la aplicación regresa a la bienvenida sin necesidad de
 reiniciar el proceso.
+
+% ── FIGURA PROPUESTA 1 (comentada; acomodar a mano) ──────────────────
+% Flujo general de operación. Fuente: Diagramas/flujo_general_v2.mermaid
+% (exportado con Diagramas/mermaid_config.json). Si se descomenta,
+% citarla en el texto con \cref{fig:flujo_general}.
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.85\textwidth,keepaspectratio]{diagrama_flujo_general.pdf}
+%   \caption{Flujo general de operación de la aplicación: desde la
+%   bienvenida hasta el modo seguro, con las validaciones previas a la
+%   secuencia automática, el monitoreo de conexión y el aviso de fin.}
+%   \label{fig:flujo_general}
+% \end{figure}
 
 La bienvenida incluye además el botón \textit{Conexión}, que abre un
 diálogo para elegir el puerto serie del ESP32, el del láser y la
@@ -204,11 +217,11 @@ se muestran en la \cref{fig:ventana_ambos}:
 \begin{itemize}
   \item \textbf{Parámetros} (\cref{fig:ventana_ambos_parametros}) —
     configura los parámetros del láser (nivel de energía, modo de
-    disparo, longitud de ráfaga, \textit{EO delay} y temperatura de
-    consigna del enfriamiento, \textit{Set cooling}) y los aplica con
+    disparo, longitud de ráfaga, \ingles{EO delay} y temperatura de
+    consigna del enfriamiento, \ingles{Set cooling}) y los aplica con
     un botón propio. El panel del osciloscopio permite elegir el canal
     de la señal (CH1 o CH2) y el modo de adquisición
-    (\textit{Sample} o \textit{Average}, con su número de promedios),
+    (\ingles{Sample} o \ingles{Average}, con su número de promedios),
     que se envían con \textit{Aplicar parámetros}, y muestra en modo
     de solo lectura las escalas y el disparo vigentes. Debajo, el panel
     \textit{Geometría de la sesión} recoge la separación entre el
@@ -320,12 +333,12 @@ reglas de diseño que de ellos resultaron, en la
     ausente se nombra en la descripción.
 
   \item \textbf{Bloqueo durante la secuencia.} Mientras una secuencia
-    automática está en curso, el worker de medición es el único que
+    automática está en curso, el \ingles{worker} de medición es el único que
     configura y lee el osciloscopio. Por ello se deshabilitan la
     selección de canal, el modo de adquisición, el número de promedios
     y su botón de aplicación, así como \textit{Capturar} y
     \textit{Guardar}, que escribiría en la sesión al mismo tiempo que
-    el worker. También se bloquean la reapertura de sesiones, el
+    el \ingles{worker}. También se bloquean la reapertura de sesiones, el
     cambio de modo automático y el diálogo de conexión. Al terminar o
     abortarse la secuencia, los controles se restablecen;
     \textit{Guardar} vuelve solo si quedó una captura manual sin
@@ -352,7 +365,7 @@ reglas de diseño que de ellos resultaron, en la
   \item \textbf{Parada de emergencia, red de seguridad y modo
     degradado.} El botón de parada envía las órdenes de modo seguro al
     láser de forma inmediata, sin depender de que la secuencia
-    responda, y solicita la detención del worker y del trigger. La
+    responda, y solicita la detención del \ingles{worker} y del \ingles{trigger}. La
     interfaz no se libera hasta que ambos confirman su fin. Si esa
     confirmación no llega en \SI{150}{\second}, plazo elegido por
     encima del peor caso de una captura, que es de \SI{90}{\second},
@@ -373,7 +386,7 @@ reglas de diseño que de ellos resultaron, en la
     puerto serie del ESP32 se abre con las líneas DTR y RTS en bajo,
     para no activar el circuito de reinicio automático de la placa, y
     a continuación se le envía la orden \texttt{START}, ya que el
-    firmware conserva detenida la transmisión si la sesión anterior
+    \ingles{firmware} conserva detenida la transmisión si la sesión anterior
     terminó con \texttt{STOP}.
 
   \item \textbf{Aviso de inactividad.} Con el láser en \texttt{RUN} y
@@ -451,7 +464,7 @@ resolución de los sensores se discuten en la
 \cref{sec:sesiones_congeladas}.
 
 La decisión sobre los cruces de umbral no se toma con lecturas
-aisladas. El trigger consulta la temperatura cada \SI{0.5}{\second},
+aisladas. El \ingles{trigger} consulta la temperatura cada \SI{0.5}{\second},
 la filtra con una mediana móvil de tres lecturas y exige dos lecturas
 consecutivas por debajo del umbral para confirmar un cruce, de modo que
 el ruido del sensor no abra ni cierre una ventana antes de tiempo.
@@ -489,6 +502,20 @@ hace en el análisis posterior con las
 modo seguro desactiva el láser, el osciloscopio recupera el modo y los
 promedios memorizados y la interfaz informa cuántas mediciones quedaron
 con \texttt{error\_flag}.
+
+% ── FIGURA PROPUESTA 2 (comentada; acomodar a mano) ──────────────────
+% Secuencia de medición automática (ambos modos). Fuente:
+% Diagramas/secuencia_automatica.mermaid. Si se descomenta, citarla en
+% el texto con \cref{fig:secuencia_automatica}.
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.8\textwidth,keepaspectratio]{diagrama_secuencia_automatica.pdf}
+%   \caption{Secuencia de medición automática: inicio del láser y del
+%   osciloscopio, captura por intervalo (modo tiempo) o por ventana de
+%   temperatura (modo temperatura), verificación y guardado, y salida
+%   por el modo seguro en el fin normal, la detención o el aborto.}
+%   \label{fig:secuencia_automatica}
+% \end{figure}
 
 \paragraph{Reglas comunes a ambos modos.} Cada medición, en cualquiera
 de los dos modos, se procesa con las mismas reglas. Si el ESP32 no tiene una lectura reciente, la
@@ -534,7 +561,7 @@ solo se observa como una caída entre dos lecturas.
 \paragraph{Criterios.} La clase \texttt{TestigoNumacq} sigue el
 contador durante la captura. La captura es \emph{fresca} si el contador
 subió respecto a la lectura base sin caer, o si cayó y después volvió a
-subir; y \emph{completa}, en modo \textit{Average}, si las adquisiciones
+subir; y \emph{completa}, en modo \ingles{Average}, si las adquisiciones
 acumuladas desde el último reinicio alcanzan el número de promedios
 configurado.
 
@@ -605,7 +632,7 @@ número de adquisiciones demasiado bajo, solo el exceso. Es la falla~14 de la \c
 descrita arriba es la corregida.
 
 \paragraph{Validación.} El testigo de las capturas manuales se validó
-con el equipo: siete capturas en modo \textit{Sample}, con cambios de
+con el equipo: siete capturas en modo \ingles{Sample}, con cambios de
 escala entre ellas, se aceptaron sin marca y son distintas entre sí; con
 el láser sin emisión, dos capturas con promedio de 16 quedaron marcadas como
 \texttt{osciloscopio sin adquisición nueva; promedio incompleto (0 de
@@ -614,7 +641,7 @@ posterior sin emisión se marcó aunque su registro difería del anterior,
 lo que confirma que la diferencia de arreglos no sirve como testigo.
 Estas capturas se tomaron el 22 de septiembre con una versión anterior
 a la del 3 de octubre. La versión corregida para los modos automáticos
-se verificó sin hardware con nueve casos
+se verificó sin \ingles{hardware} con nueve casos
 (\texttt{probar\_\allowbreak{}testigo\_\allowbreak{}adquisicion.py}) y con instrumentos el 5 de
 noviembre, cuando marcó todas las capturas de la sesión
 \texttt{20261105\_184959} (\cref{sec:sesiones_congeladas}); no se han
@@ -704,7 +731,7 @@ vigente.
     Láser &
       \texttt{output\_level}, \texttt{eo\_delay\_us},
       \texttt{burst\_mode} &
-      Nivel de salida, \textit{EO delay} en \si{\micro\second} y modo
+      Nivel de salida, \ingles{EO delay} en \si{\micro\second} y modo
       de disparo leídos al láser; en la captura manual, en el instante
       de capturar. \\
     \addlinespace
@@ -719,7 +746,7 @@ vigente.
 Las columnas de adquisición sustituyen a una estimación del número de
 pulsos integrados que versiones anteriores calculaban multiplicando la
 duración de la ventana por una frecuencia supuesta: ahora se registra lo
-que el osciloscopio reporta. En modo \textit{Sample}, \texttt{numavg}
+que el osciloscopio reporta. En modo \ingles{Sample}, \texttt{numavg}
 conserva el último número de promedios configurado sin intervenir en la
 señal. En modo temperatura, como \texttt{ACQ:STATE RUN} reinicia el
 contador con retraso, la relación de \texttt{adquisiciones\_promediadas}

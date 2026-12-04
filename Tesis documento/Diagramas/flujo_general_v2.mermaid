@@ -1,169 +1,28 @@
 flowchart TD
-    START([Inicio]) --> MAIN
+    START(["Inicio"]) --> BIEN["Bienvenida<br/>Láser · Osciloscopio · Láser + osciloscopio"]
+    BIEN --> VENT["Ventana principal<br/>Barra: LEDs de láser, osciloscopio y ESP32,<br/>sensores S1–S4, paro de emergencia<br/>Pestañas: Parámetros · Medición · Visualizar datos"]
 
-    %% ─────────────────────────────
-    %% PANTALLA PRINCIPAL
-    %% ─────────────────────────────
-    MAIN["Pantalla Principal
-    ──────────────────────────────
-    Láser · Osciloscopio · ESP32
-    Sensor 1 · 2 · 3 · 4 (DS18B20)
-    ──────────────────────────────
-    Columna 1 — Manual
-    Columna 2 — Automático"]
+    VENT --> PAR["Parámetros: aplicar al láser y al osciloscopio<br/>Iniciar láser (con confirmación)"]
+    PAR --> MED{"Pestaña Medición"}
 
-    MAIN --> |Modo Manual| MCONFIG
-    MAIN --> |Automático por Tiempo| TCONFIG
-    MAIN --> |Automático por Temperatura| TEMPCHECK
+    MED -- Manual --> MAN["Capturar → Guardar<br/>(crea la sesión; geometría y<br/>confirmación de sesión reabierta)"]
+    MED -- "Automático:<br/>tiempo o temperatura" --> CFG["Intervalo y número de mediciones,<br/>o T inicial, T final y paso<br/>Iniciar secuencia (requiere sesión creada)"]
+    MAN -. "habilita" .-> CFG
 
-    %% ─────────────────────────────
-    %% MODO MANUAL
-    %% ─────────────────────────────
-    MCONFIG["Configurar
-    Osciloscopio y Láser"]
+    CFG --> VAL{"¿Láser en RUN, osciloscopio<br/>(y ESP32) conectados,<br/>parámetros válidos?"}
+    VAL -- No --> AVISO["Aviso y regreso<br/>a la pestaña"]
+    VAL -- Sí --> CONF{"Diálogo<br/>¿Continuar?"}
+    CONF -- Cancelar --> AVISO
+    CONF -- Aceptar --> SEQ["Secuencia automática<br/>(figura de la secuencia)"]
 
-    MCONFIG --> MCONCHECK{¿Láser y osciloscopio
-    conectados?}
-    MCONCHECK --> |No| MCONWARN[/Dispositivos desconectados
-    Verifique conexiones/]
-    MCONWARN --> MAIN
-    MCONCHECK --> |Sí| MSTART([Botón: Iniciar])
-    MSTART --> MACTIVE[Medición Manual Activa]
+    SEQ --> END["Fin, detención o aborto"]
+    END --> SAFE
+    SEQ -. "Detener o paro de emergencia" .-> SAFE
+    MAN -. "paro de emergencia" .-> SAFE
+    INAC["Láser en RUN sin actividad 1 min:<br/>¿sigues usando el láser?<br/>(sin tiempo límite)"] -- No --> SAFE
+    MON["Monitoreo de conexión en paralelo:<br/>3 reintentos; si falla láser u osciloscopio"] -.-> SAFE
 
-    MACTIVE --> MIDLE{¿1 min sin
-    actividad?}
-    MIDLE --> |No| MSAVEBTN{¿Botón
-    Guardar?}
-    MSAVEBTN --> |No| MACTIVE
-    MSAVEBTN --> |Sí| MSAVE[Guarda datos actuales]
-    MSAVE --> MVISUALIZE{¿Desea
-    visualizar?}
-    MVISUALIZE --> |No| MACTIVE
-    MVISUALIZE --> |Sí| VIZ
+    SAFE["Modo seguro del láser<br/>STOP · EO delay 3800 µs<br/>nivel de salida OFF · Burst continuo"]
+    SAFE --> POP["Aviso de fin con el número<br/>de mediciones con error_flag"]
 
-    MIDLE --> |Sí| MWARN[/Popup: ¿Sigues usando el láser?
-    Tienes 1 minuto para responder/]
-    MWARN --> MRESP{¿Usuario
-    responde?}
-    MRESP --> |Sí| MACTIVE
-    MRESP --> |No — Timeout| SAFE
-
-    %% ─────────────────────────────
-    %% AUTOMÁTICO — POR TIEMPO
-    %% ─────────────────────────────
-    TCONFIG["Configurar
-    Intervalo · Duración total"]
-
-    TCONFIG --> TCONCHECK{¿Láser y osciloscopio
-    conectados?}
-    TCONCHECK --> |No| TCONWARN[/Dispositivos desconectados
-    Verifique conexiones/]
-    TCONWARN --> MAIN
-    TCONCHECK --> |Sí| TASTART
-
-    %% ─────────────────────────────
-    %% AUTOMÁTICO — POR TEMPERATURA
-    %% ─────────────────────────────
-    TEMPCHECK{¿Láser, osciloscopio
-    y ESP32 conectados?}
-    TEMPCHECK --> |No| TEMPWARN[/Dispositivos desconectados
-    Verifique conexiones/]
-    TEMPWARN --> MAIN
-    TEMPCHECK --> |Sí| SENSORCHECK{¿Todos los sensores
-    DS18B20 en línea?}
-    SENSORCHECK --> |Sí| TEMPCONFIG
-    SENSORCHECK --> |No| SENSORWARN[/"Hay X sensores desconectados
-    ¿Desea continuar de todas formas?
-    Los datos faltantes quedarán
-    registrados en el CSV"/]
-    SENSORWARN --> SENSORCONF{¿Confirmar?}
-    SENSORCONF --> |No| MAIN
-    SENSORCONF --> |Sí| TEMPCONFIG
-
-    TEMPCONFIG["Configurar
-    Diferencial °C · Rango inicial → final"]
-    TEMPCONFIG --> TASTART
-
-    %% ─────────────────────────────
-    %% INICIO AUTOMÁTICO COMPARTIDO
-    %% ─────────────────────────────
-    TASTART([Botón: Iniciar])
-    TASTART --> AWARN[/"Está a punto de iniciar el láser.
-    Verifique que tenga las protecciones necesarias
-    y esté correctamente configurado.
-    Una vez iniciado, deberá detenerlo
-    completamente para cambiar parámetros."/]
-    AWARN --> ACONFIRM{¿Confirmar?}
-    ACONFIRM --> |Cancelar| MAIN
-    ACONFIRM --> |Confirmar| ARUN[Inicia secuencia automática]
-
-    %% LOOP DE MEDICIÓN
-    ARUN --> TRIGGER{¿Condición de
-    disparo alcanzada?}
-    TRIGGER --> |No| STOPBTN{¿Botón
-    Detener?}
-    STOPBTN --> |No| TRIGGER
-    STOPBTN --> |Sí — Paro de emergencia| SAFE
-
-    TRIGGER --> |Sí| MEASURE[Toma medición]
-    MEASURE --> CONERR{¿Error de
-    conexión?}
-
-    CONERR --> |No| FINALCHECK
-    CONERR --> |Sí| RETRY["LED parpadeando
-    Reintenta conexión ×3
-    Medición continúa
-    error_flag = 1 en CSV"]
-    RETRY --> RETRYOK{¿Reconectó?}
-    RETRYOK --> |Sí| FINALCHECK
-    RETRYOK --> |No — 3 fallos| SAFE
-
-    FINALCHECK{¿Condición final
-    alcanzada?}
-    FINALCHECK --> |No| TRIGGER
-    FINALCHECK --> |Sí — Última medición| DONE
-
-    DONE["Secuencia completada
-    Guarda todos los datos"]
-    DONE --> ERRCOUNT[/"Medición completada.
-    Errores detectados: N
-    Revise muestras marcadas en CSV"/]
-    ERRCOUNT --> VIZPOPUP
-
-    %% ─────────────────────────────
-    %% POPUP VISUALIZAR
-    %% ─────────────────────────────
-    VIZPOPUP[/¿Desea visualizar los resultados?/]
-    VIZPOPUP --> VIZCHOICE{¿Visualizar?}
-    VIZCHOICE --> |No| SAFE
-    VIZCHOICE --> |Sí| VIZ
-
-    %% ─────────────────────────────
-    %% PESTAÑA VISUALIZAR DATOS
-    %% ─────────────────────────────
-    VIZ["Pestaña: Visualizar Datos"]
-    VIZ --> VLIST["Lista de mediciones
-    por diferencial tiempo · temperatura"]
-    VLIST --> VSELECT[Usuario selecciona medición]
-    VSELECT --> VSIGNAL[Muestra señal del osciloscopio]
-    VSIGNAL --> VBACK{¿Ver otra
-    medición?}
-    VBACK --> |Sí| VLIST
-    VBACK --> |No| VEXPORT{¿Exportar
-    o reimportar CSV?}
-    VEXPORT --> |Sí| VEXPACTION["Exportar datos
-    o cargar CSV anterior"]
-    VEXPACTION --> VBACK
-    VEXPORT --> |No| SAFE
-
-    %% ─────────────────────────────
-    %% MODO SEGURO — NODO CENTRAL
-    %% ─────────────────────────────
-    SAFE["Parámetros Seguros
-    ──────────────────────
-    Láser → STOP
-    E Adjust = 3800
-    EO → OFF
-    Burst → mínimo
-    Osciloscopio → sin cambios"]
-    SAFE --> MAIN
+    VENT --> VIZ["Visualizar datos (en cualquier momento)<br/>Tabla de mediciones → señal<br/>Abrir CSV · Exportar · Convertir a MATLAB"]

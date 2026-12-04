@@ -7,14 +7,14 @@
 
 Este trabajo desarrolla el sistema de control e instrumentación de un
 arreglo fotoacústico del Laboratorio de Fotofísica y Películas Delgadas
-del ICAT, con el software como objeto de estudio. El sistema integra
+del ICAT, con el \ingles{software} como objeto de estudio. El sistema integra
 tres instrumentos bajo una sola aplicación de escritorio escrita en
 Python con interfaz gráfica PySide6: un láser Nd:YAG pulsado EKSPLA
 NL303HT-10-SH, controlado a través de la biblioteca de enlace dinámico
 del fabricante; un osciloscopio digital Tektronix de la serie TDS5000B,
 comunicado por VXI-11 sobre Ethernet; y un módulo de medición de
 temperatura desarrollado íntegramente en este trabajo, compuesto por un
-microcontrolador ESP32 WROOM-32 y cuatro sensores DS18B20 sobre buses
+microcontrolador ESP32 WROOM-32 y cuatro sensores DS18B20 sobre \ingles{buses}
 1-Wire independientes.
 
 La aplicación ejecuta secuencias de medición sin intervención del
@@ -37,7 +37,7 @@ sesiones sintéticas construidas para provocar cada una de las
 condiciones que la herramienta de verificación debe detectar; esta
 última se sometió además a una prueba de mutación. Una auditoría de las
 banderas de estado del código dio lugar a pruebas de la interfaz sin
-hardware: 51 casos, más 12 de la escritura en una sesión reabierta. Lo
+\ingles{hardware}: 51 casos, más 12 de la escritura en una sesión reabierta. Lo
 que depende de la respuesta del equipo se verificó en sesiones de
 laboratorio, en las que el sistema fue operado por el M. en C. Arturo
 Ronquillo Arvizu, con supervisión remota del autor de este trabajo
@@ -50,7 +50,7 @@ El criterio con el que se juzga el resultado no es la ausencia de
 fallas, inevitable en un sistema que integra tres instrumentos
 independientes, sino la capacidad del sistema para dejar constancia de
 ellas en lugar de aparentar normalidad. Las fallas observadas durante el
-desarrollo se separan en fallas del entorno y defectos de software, y
+desarrollo se separan en fallas del entorno y defectos de \ingles{software}, y
 estos últimos se agrupan en seis clases, cada una con la regla de
 diseño que de ella resultó: los estados se confirman y no se suponen,
 sin lectura vigente no hay dato, y lo que una propiedad medida en un

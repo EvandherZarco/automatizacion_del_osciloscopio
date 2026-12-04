@@ -16,12 +16,12 @@ historial de versiones del programa, y pueden reconstruirse a partir de
 ellos. Se encontraron por cinco vías: durante la ejecución, en la
 verificación posterior de los datos, en la auditoría del código, al
 provocar deliberadamente la condición frente al instrumento y con las
-pruebas de la interfaz sin hardware (51 casos, más los de la sesión
+pruebas de la interfaz sin \ingles{hardware} (51 casos, más los de la sesión
 reabierta). Las historias completas de cada
-falla, con sus sesiones y sus commits, quedan en el repositorio; esta
+falla, con sus sesiones y sus \ingles{commits}, quedan en el repositorio; esta
 sección conserva lo que cambió el diseño. Se separan las que se
 originaron fuera del programa (\cref{tab:fallas_entorno}) de los
-defectos del propio software (\cref{tab:fallas_software}), cuyas
+defectos del propio \ingles{software} (\cref{tab:fallas_software}), cuyas
 clases y reglas de diseño se resumen en la \cref{tab:clases_defectos}.
 
 \subsection{Fallas del entorno}
@@ -51,7 +51,7 @@ sistema podía hacer ---y se verificó que hizo--- es registrarlas.
     Registrada; reconexión automática implementada y verificada con el
     equipo \\
     \addlinespace[2pt]
-    4 & Captura sin adquisición nueva (buffer duplicado) &
+    4 & Captura sin adquisición nueva (\ingles{buffer} duplicado) &
     Verificación posterior; en ejecución con el testigo de adquisición &
     Arreglos idénticos en capturas sucesivas de cinco sesiones, con
     escalas distintas en los metadatos &
@@ -88,7 +88,7 @@ así en al menos cinco sesiones, sin levantar bandera en ninguna. Hoy la
 marca el testigo del contador de adquisiciones del instrumento
 (\cref{sec:verificacion_adquisicion}).
 
-\subsection{Defectos de software}
+\subsection{Defectos de \ingles{software}}
 \label{sec:fallas_software}
 
 Los once defectos de la \cref{tab:fallas_software} se agrupan en seis
@@ -105,11 +105,11 @@ examinando los datos captura por captura: aparecieron al contrastar el
 archivo con lo que su encabezado declaraba contener, al seguir cada
 campo hasta el código que lo produce, al auditar cada bandera de estado
 contra la confirmación que debía respaldarla y al ejercitar la interfaz
-sin hardware.
+sin \ingles{hardware}.
 
 \begin{table}[H]
   \centering
-  \caption{Defectos de software por clase, nivel al que fueron
+  \caption{Defectos de \ingles{software} por clase, nivel al que fueron
            detectados y estado con la versión entregada.}
   \label{tab:fallas_software}
   \footnotesize
@@ -130,7 +130,7 @@ sin hardware.
     Ejecución & Corregida; lectura del estado cada segundo \\
     12 & Envíos anunciados como confirmaciones (paro de emergencia,
     parámetros del láser, banderas de conexión) &
-    Auditoría del código & Corregida; 51 pruebas sin hardware \\
+    Auditoría del código & Corregida; 51 pruebas sin \ingles{hardware} \\
     \addlinespace[2pt]
     \multicolumn{4}{@{}l}{\textit{Metadatos incompletos}} \\
     3 & Descripción de error omitida en el guardado manual: dos
@@ -138,7 +138,7 @@ sin hardware.
     Verificación posterior & Corregida \\
     5 & Regresión en el registro de escalas: veintiuna capturas con las
     columnas vacías & Auditoría del código &
-    Corregida y verificada en hardware \\
+    Corregida y verificada en \ingles{hardware} \\
     10 & Geometría capturada después de crear la sesión: tres sesiones
     con la geometría \enquote{no disponible} &
     Verificación posterior & Evitada; campos bloqueados al crear la
@@ -146,7 +146,7 @@ sin hardware.
     \addlinespace[2pt]
     \multicolumn{4}{@{}l}{\textit{Escritura silenciosa}} \\
     13 & Capturas agregadas sin aviso a una sesión reabierta &
-    Pruebas sin hardware & Corregida; confirmación antes de escribir \\
+    Pruebas sin \ingles{hardware} & Corregida; confirmación antes de escribir \\
     \addlinespace[2pt]
     \multicolumn{4}{@{}l}{\textit{Supuesto no medido}} \\
     6 & Frecuencia de repetición del láser supuesta en el campo de
@@ -157,7 +157,7 @@ sin hardware.
     ella y seis aceptadas con exceso de adquisiciones &
     Ejecución, como alarma falsa; verificación posterior &
     Corregida (\cref{sec:verificacion_adquisicion}); verificada sin
-    hardware y con instrumentos el 5 de noviembre
+    \ingles{hardware} y con instrumentos el 5 de noviembre
     (\cref{sec:sesiones_congeladas}) \\
     \addlinespace[2pt]
     \multicolumn{4}{@{}l}{\textit{Comunicación sin arranque explícito}} \\

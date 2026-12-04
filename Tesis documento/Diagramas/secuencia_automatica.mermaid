@@ -1,0 +1,21 @@
+flowchart TD
+    A(["Operador confirma el inicio"]) --> B["START del láser y configuración<br/>del osciloscopio (modo AVERAGE)"]
+    B --> BOK{"¿Respondieron<br/>ambos?"}
+    BOK -- No --> ABORT
+    BOK -- Sí --> MODO{"Modo"}
+
+    MODO -- Tiempo --> T1["Cada intervalo (inicio a inicio):<br/>100 adquisiciones promediadas<br/>por el osciloscopio"]
+    MODO -- Temperatura --> W1["Por cada objetivo (de mayor a menor):<br/>abre la ventana con T ≤ T_obj + m<br/>y la cierra con T ≤ T_obj − m"]
+    W1 -. "300 s sin lectura vigente" .-> ABORT
+
+    T1 --> PROC
+    W1 --> PROC
+    PROC["Transfiere la curva y verifica<br/>que sea una adquisición nueva<br/>Lee S1–S4 · marca error_flag si procede"]
+    PROC --> SAVE["Guarda archivo .npy y fila en el CSV"]
+    SAVE --> FIN{"¿Faltan capturas<br/>u objetivos?"}
+    FIN -- Sí --> MODO
+    FIN -- No --> SAFE
+
+    STOP(["Detener o paro<br/>de emergencia"]) --> SAFE
+    ABORT["Aborta con aviso del motivo"] --> SAFE
+    SAFE["Modo seguro del láser<br/>Restaura el osciloscopio"] --> END(["Informa las mediciones<br/>con error_flag"])

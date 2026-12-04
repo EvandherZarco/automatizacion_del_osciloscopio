@@ -11,7 +11,8 @@ flowchart TD
 
     CONNOK --> |Sí| WAITFIRST["Espera primera trama válida\n(máx. 5 s)"]
     WAITFIRST --> FIRSTOK{¿Llega trama\nválida?}
-    FIRSTOK --> |No — 5 s| CONNERR
+    FIRSTOK --> |No — 5 s| NOFRAME[/"⚠️ ESP32: sin lecturas en el puerto durante 5 s\nVerifique cable USB y puerto en Conexión"/]
+    NOFRAME --> CONNFAIL
     FIRSTOK --> |Sí| PARSECHECK["Parsea: promedio, S1, S2, S3, S4 en °C\nformato: '21.47,21.44,21.69,21.25,21.50'"]
     PARSECHECK --> SENSORCHECK{¿S1–S4 dentro\nde 10–50 °C?}
     SENSORCHECK --> |Sí| READY

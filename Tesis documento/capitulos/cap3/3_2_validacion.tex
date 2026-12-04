@@ -29,8 +29,8 @@ serían irreproducibles.
 Conviene fijar también a qué versión del código corresponde cada
 evidencia. La auditoría de las banderas de estado
 (\cref{sec:val_auditoria}) concluyó con la versión del 3 de octubre de
-2026 (commit \texttt{c67ae06}); con ella se corrieron la simulación, la
-verificación de sesiones y las pruebas de la interfaz sin hardware que
+2026 (\ingles{commit} \texttt{c67ae06}); con ella se corrieron la simulación, la
+verificación de sesiones y las pruebas de la interfaz sin \ingles{hardware} que
 se reportan en esta sección (la verificación de sesiones y su prueba de
 mutación se repitieron el 3 de diciembre de 2026 con la versión
 entregada de la herramienta). La versión entregada, identificada con la
@@ -93,12 +93,12 @@ metadatos, descritos en la \cref{sec:val_cadena}.
 \end{table}
 
 La corrida del 3 de octubre de 2026, conservada en
-\texttt{corrida3.txt}, ejecutó la suite completa: los ocho escenarios y
+\texttt{corrida3.txt}, ejecutó la \ingles{suite} completa: los ocho escenarios y
 los niveles dos y tres aprobaron, diez de diez. Se hizo en un contenedor
 Linux sin interfaz gráfica, con cada caso en un proceso independiente y
 con el módulo \texttt{vxi11} sustituido por uno vacío. No es, por tanto,
 una corrida con el equipo conectado: verifica la lógica de disparo, no
-la respuesta de los instrumentos. La suite se repitió el 3 de noviembre
+la respuesta de los instrumentos. La \ingles{suite} se repitió el 3 de noviembre
 sobre el código posterior, en Windows (\texttt{corrida4.txt}): nueve de
 diez aprobaron y el caso~6 falló, como se detalla abajo. En el caso~5
 los plazos de aviso y de aborto se reducen a 2 y \SI{6}{\second} para
@@ -261,7 +261,7 @@ válido y nada lo advierte. La herramienta que somete al sistema a
 verificación continua está, ella misma, verificada por una prueba de
 un solo momento.
 
-\subsection{Auditoría del código y pruebas de la interfaz sin hardware}
+\subsection{Auditoría del código y pruebas de la interfaz sin \ingles{hardware}}
 \label{sec:val_auditoria}
 
 Las comprobaciones anteriores verifican que el sistema produzca los
@@ -273,14 +273,14 @@ que ninguna de las pruebas anteriores alcanza: el archivo resultante
 es correcto, pero el operador decide sobre una premisa falsa. Para
 atenderla se realizó, entre el 25 y el 26 de septiembre de 2026, una
 auditoría de las banderas de estado del código, que dio lugar a doce
-commits y a la versión que se
+\ingles{commits} y a la versión que se
 congeló para esta tesis.
 
 \subsubsection{Clases de defectos y reglas de diseño}
 
 La auditoría se organizó en cuatro grupos, uno por subsistema: la
 ventana principal (grupo~A), el osciloscopio (B), el módulo de
-temperatura (C) y el almacenamiento (D), con un commit de corrección
+temperatura (C) y el almacenamiento (D), con un \ingles{commit} de corrección
 por grupo. Sus hallazgos, junto con los que aportaron las demás vías
 de detección (\cref{sec:fallas}), se agrupan en las clases de la
 \cref{tab:clases_defectos}. Cada clase dejó una regla de diseño que el
@@ -290,7 +290,7 @@ casos concretos, con su nivel de detección y su estado, están en la
 
 \begin{table}[H]
   \centering
-  \caption{Clases de defectos de software y regla de diseño que resultó
+  \caption{Clases de defectos de \ingles{software} y regla de diseño que resultó
            de cada una. Los números remiten a la
            \cref{tab:fallas_software}.}
   \label{tab:clases_defectos}
@@ -338,7 +338,7 @@ casos concretos, con su nivel de detección y su estado, están en la
     medida en un régimen no se extiende a otro sin volver a medirla \\
     \addlinespace[2pt]
     Comunicación sin arranque explícito & 8 &
-    El firmware no reanudaba la transmisión tras \texttt{STOP} y la
+    El \ingles{firmware} no reanudaba la transmisión tras \texttt{STOP} y la
     aplicación no enviaba \texttt{START} &
     El puerto se abre sin activar el reinicio de la placa y se envía
     \texttt{START} al abrir \\
@@ -364,12 +364,12 @@ depende de esa confirmación: el modo seguro se activa de forma
 síncrona al pulsar el paro de emergencia. La sincronización entre
 hilos en sí no se modificó, de modo que una carrera ya identificada en
 la cancelación de la espera del osciloscopio puede retrasar la
-confirmación de un stop hasta alrededor de \SI{90}{\second}; la red de
+confirmación de un \ingles{stop} hasta alrededor de \SI{90}{\second}; la red de
 seguridad contiene ese efecto en la interfaz, pero no lo elimina.
 
 \subsubsection{Pruebas reconstruidas como archivos del repositorio}
 
-Durante la sesión de correcciones, los commits reportaron conteos de
+Durante la sesión de correcciones, los \ingles{commits} reportaron conteos de
 verificaciones aprobadas. Esos conteos no son trazables: provenían de
 guiones que se ejecutaron en un directorio temporal de la sesión,
 fuera del repositorio, y que se perdieron al terminar. Por esa razón
@@ -382,7 +382,7 @@ los archivos reconstruidos cuentan casos, cada uno con varias
 verificaciones.
 
 Las pruebas comparten un arnés (\texttt{\_apoyo.py}) que construye la
-ventana principal sin hardware: Qt en modo sin pantalla, un directorio
+ventana principal sin \ingles{hardware}: Qt en modo sin pantalla, un directorio
 de configuración de usuario temporal, un sustituto del módulo
 \texttt{vxi11} que emula al osciloscopio, y la intercepción de los
 cuadros de diálogo y de selección de archivos para que una prueba no
@@ -394,7 +394,7 @@ El almacenamiento escribe siempre en un directorio temporal. La
 
 \begin{table}[H]
   \centering
-  \caption[Pruebas sin hardware de la interfaz]{Pruebas sin hardware
+  \caption[Pruebas sin \ingles{hardware} de la interfaz]{Pruebas sin \ingles{hardware}
            de la interfaz, registradas en
            \texttt{codigos\_de\_prueba/\allowbreak ventana\_ambos/}.}
   \label{tab:pruebas_interfaz}
@@ -455,7 +455,7 @@ ausente. Lo que estas pruebas establecen es que la lógica de la
 interfaz reacciona como se pretende ante cada condición; no que las
 condiciones se presenten en el equipo real como se supuso. Un indicio
 concreto de esa frontera apareció en una ejecución completa sin
-hardware ---la aplicación completa operada con clics reales y el
+\ingles{hardware} ---la aplicación completa operada con clics reales y el
 osciloscopio simulado---: la
 interfaz mostró el diálogo «Dispositivo crítico desconectado», que
 aparece cuando el monitor de conexión deja de obtener respuesta del
@@ -478,7 +478,7 @@ monitor, el recorrido completo del modo por temperatura y la
 exportación al formato \texttt{.mat}. Tres resultaron conformes en su
 primera ejecución; las otras dos, la captura sin módulo de temperatura
 y la limpieza de la bandera, exigieron corregir el sistema, y
-su resumen figura en la sección de defectos de software
+su resumen figura en la sección de defectos de \ingles{software}
 (\cref{sec:fallas}). Se detalla aquí la que ninguna simulación puede
 sustituir.
 
@@ -597,14 +597,14 @@ notas indican con qué versión del código se obtuvo cada resultado.
     antes de resultar conformes; véase la \cref{sec:val_instrumento}.\\
     \textsuperscript{d} Resultado obtenido con una versión del código
     anterior a la del 3 de octubre.\\
-    \textsuperscript{e} Sin hardware, con la versión del 3 de octubre; véase la
+    \textsuperscript{e} Sin \ingles{hardware}, con la versión del 3 de octubre; véase la
     \cref{sec:val_auditoria}.\\
     \textsuperscript{f} Capturas manuales, en las sesiones
     \texttt{20260922\_194624} y \texttt{20260922\_195642}.\\
-    \textsuperscript{g} Sin hardware, en la corrida del 3 de octubre de
+    \textsuperscript{g} Sin \ingles{hardware}, en la corrida del 3 de octubre de
     2026 (\texttt{corrida3.txt}, \texttt{c67ae06}); véase la
     \cref{sec:val_simulador}.\\
-    \textsuperscript{h} Sin hardware, el 3 de diciembre de 2026, con la
+    \textsuperscript{h} Sin \ingles{hardware}, el 3 de diciembre de 2026, con la
     versión entregada de la herramienta (\texttt{corrida5.txt} y, para la
     prueba de mutación, \texttt{corrida6.txt}).
   \end{minipage}
