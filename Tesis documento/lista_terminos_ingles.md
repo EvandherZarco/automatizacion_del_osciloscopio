@@ -9,7 +9,7 @@ SCPI, nombres propios de productos o protocolos (Thorlabs, Python, Qt,
 Todo lo de la tabla se marca con `\ingles{...}` (definida en `main.tex`,
 equivale a `\textit{...}`).
 
-## Términos en cursiva (84 apariciones nuevas)
+## Términos en cursiva (82 apariciones nuevas)
 
 | Término | Apariciones | Dónde |
 |---|---:|---|
@@ -20,7 +20,6 @@ equivale a `\textit{...}`).
 | commit / commits | 2 / 4 | cap. 1: 1, cap. 4: 5 |
 | worker | 3 | cap. 4 |
 | trigger | 2 (+1 que ya estaba en cursiva, cap. 3) | cap. 4 |
-| suite | 2 | cap. 4 |
 | buffer | 1 | cap. 4 |
 | stop | 1 | cap. 4 |
 
@@ -42,3 +41,5 @@ cursiva** (21 apariciones) y ahora pasan por la misma macro (sin cambio visual):
 
 Si el sinodal también quiere `bits` o `bytes` en cursiva, se aplica
 la misma macro a esas 12 apariciones.
+
+`suite` (2) se sustituyó por "conjunto de pruebas" (sin cursiva), a petición.
