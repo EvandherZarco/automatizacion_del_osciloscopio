@@ -332,7 +332,7 @@ reglas de diseño que de ellos resultaron, en la
     \texttt{error\_desc} nombra al dispositivo y su puerto; un sensor
     ausente se nombra en la descripción.
 
-  \item \textbf{Bloqueo durante la secuencia.} Mientras una secuencia
+  \item \textbf{Bloqueo del panel del osciloscopio durante la secuencia.} Mientras una secuencia
     automática está en curso, el \ingles{worker} de medición es el único que
     configura y lee el osciloscopio. Por ello se deshabilitan la
     selección de canal, el modo de adquisición, el número de promedios
@@ -342,7 +342,8 @@ reglas de diseño que de ellos resultaron, en la
     cambio de modo automático y el diálogo de conexión. Al terminar o
     abortarse la secuencia, los controles se restablecen;
     \textit{Guardar} vuelve solo si quedó una captura manual sin
-    guardar.
+    guardar. El panel del láser, en cambio, no se bloquea durante la
+    secuencia (\cref{sec:limitaciones}).
 
   \item \textbf{Geometría fija por sesión.} La separación
     hidrófono--haz y el volumen vertido se escriben en los metadatos

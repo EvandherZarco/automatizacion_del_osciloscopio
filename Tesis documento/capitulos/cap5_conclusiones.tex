@@ -197,7 +197,7 @@ adquisición parte en \ingles{Sample} sin leer el modo vigente del
 osciloscopio. La bandera del monitor de conexiones se actualiza con un
 ciclo de retraso (falla~11). El modo degradado, al que la interfaz
 entra si un paro de emergencia no obtiene confirmación en
-\SI{150}{\second}, solo se abandona reiniciando la aplicación. Y si el monitor de conexión activa el modo seguro tras tres reconexiones fallidas del láser o del osciloscopio con una secuencia en curso, esta no se aborta ni se detiene: continúa hasta agotar sus objetivos, las capturas que fallan no escriben fila pero se cuentan como marcadas, y las que se completan se registran con \texttt{error\_flag} en 0, salvo que fallen el ESP32 o los sensores (con los parámetros del láser vacíos si fue este el que dejó de responder), mientras que la interfaz solo muestra el diálogo «Dispositivo crítico desconectado» y el indicador del dispositivo en rojo; ningún paso de la secuencia vuelve a enviar órdenes de encendido al láser.
+\SI{150}{\second}, solo se abandona reiniciando la aplicación. Si el monitor de conexión activa el modo seguro tras tres reconexiones fallidas del láser o del osciloscopio con una secuencia en curso, esta no se aborta ni se detiene: continúa hasta agotar sus objetivos. Las capturas que fallan no escriben fila pero se cuentan como marcadas, y las que se completan se registran con \texttt{error\_flag} en 0, salvo que fallen el ESP32 o los sensores, con los parámetros del láser vacíos si fue este el que dejó de responder. La interfaz solo muestra el diálogo «Dispositivo crítico desconectado» y el indicador del dispositivo en rojo. Ningún paso de la secuencia vuelve a enviar órdenes de encendido al láser, pero el panel del láser no se bloquea durante la secuencia, de modo que el operador puede reencenderlo a mano, con confirmación. Este comportamiento se determinó por inspección del código y no se provocó con el equipo.
 
 \subsection{Balance}
 
@@ -257,9 +257,9 @@ testigo corregido marcó con instrumentos una sesión con el promedio
 acumulado, pero no se ha provocado deliberadamente cada una de sus
 condiciones frente al equipo.
 Una terminación anómala del proceso no pasa por el modo seguro del
-láser; cubrir ese caso, hacer que el modo seguro activado por el monitor de conexión aborte la secuencia en curso, registrar con \texttt{error\_flag} las capturas tomadas con el láser sin respuesta o detenido, y dotar al aviso de inactividad de un plazo
+láser; convendría cubrir ese caso. También convendría que el modo seguro activado por el monitor de conexión aborte la secuencia en curso, que el panel del láser se bloquee mientras esta dura y que se registren con \texttt{error\_flag} las capturas tomadas con el láser sin respuesta o detenido. Dotar al aviso de inactividad de un plazo
 vencido el cual se ejecute el mismo procedimiento que el paro de
-emergencia, lo convertiría en la protección que su texto anuncia. El
+emergencia lo convertiría en la protección que su texto anuncia. El
 selector de modo de adquisición debería leer el modo vigente al
 conectarse, y la aplicación de los parámetros del láser y del canal del
 osciloscopio debería confirmarse releyendo el valor aplicado, como ya
