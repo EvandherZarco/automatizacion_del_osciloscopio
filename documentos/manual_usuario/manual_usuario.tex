@@ -112,10 +112,10 @@
   top=7mm, bottom=7mm, left=4mm, right=4mm, before skip=3mm, after skip=3mm,
   fontupper=\small\color{mute}}
 \newcommand{\marcador}[1]{\begin{marcadorbox}#1\end{marcadorbox}}
-\newcommand{\captura}[2]{\par\needspace{0.35\textheight}\begin{center}
-  \fcolorbox{black!25}{white}{\includegraphics[width=\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax]{#1}}\\[1.5mm]
+\newcommand{\captura}[2]{\par\begin{center}\begin{minipage}{\linewidth}\centering
+  \fcolorbox{black!25}{white}{\includegraphics[width=\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax,height=0.36\textheight,keepaspectratio]{#1}}\\[1.5mm]
   {\small\itshape\color{black!65}#2}
-\end{center}}
+\end{minipage}\end{center}}
 \newcommand{\cod}[1]{\texttt{#1}}
 \newcommand{\bs}{\textbackslash\allowbreak}
 
@@ -174,15 +174,15 @@ Automatización de un sistema fotoacústico\\para la caracterización de líquid
 {\small\renewcommand{\arraystretch}{1.3}
 \begin{tabularx}{0.86\linewidth}{>{\bfseries}L{2.7cm}Y}
 \toprule
-Para & Operación del sistema sin programar\\
+Para & Quien opere el sistema en el laboratorio; no requiere programar\\
 \midrule
-Versión del software & rama \cod{main}, commit \cod{c67ae06}\newline(congelada el 30-sep-2026)\\
+Versión del software & etiqueta \cod{v1.0-tesis} del repositorio\newline\url{https://github.com/EvandherZarco/automatizacion_del_osciloscopio}\\
 \midrule
-Versión del manual & 2\\
+Versión del manual & 3 (noviembre de 2026)\\
 \midrule
 Autor del sistema & Evandher Joel Zarco Hernández\\
 \midrule
-Asesor & M. en C. Arturo Ronquillo Arvizu\\
+Asesor de la tesis & M. en C. Arturo Ronquillo Arvizu\\
 \bottomrule
 \end{tabularx}\par}
 \vspace{5mm}
@@ -199,7 +199,7 @@ Lo marcado con \sv{sin verificar} es información que no se ha comprobado con el
 \tableofcontents
 \hypersetup{linkcolor=acc}
 \vspace{2mm}
-{\small\color{mute}Los anexos A--C están pensados para anotarse a mano o con el lápiz de la tablet.\par}
+{\small\color{mute}Los anexos A--C son hojas para imprimir y llenar a mano durante la sesión.\par}
 
 % 1
 \clearpage
@@ -273,7 +273,7 @@ El diálogo recuerda que el láser puede estar emitiendo por su control CAN exte
 
 % 4
 \section{La ventana principal y los LEDs}\label{sec:ventana}
-\captura{figuras/ventana_principal.png}{Ventana «Láser + Osciloscopio» con los tres equipos y los cuatro sensores en verde.}
+\captura{figuras/ventana_principal_v2.jpeg}{Ventana «Láser + Osciloscopio» (pestaña Medición) con los tres equipos y los cuatro sensores en verde, el valor de cada sensor y el promedio.}
 \subsection*{Barra superior}
 \begin{tabla}{L{3.3cm}Y}
 \toprule
@@ -281,11 +281,11 @@ El diálogo recuerda que el láser puede estar emitiendo por su control CAN exte
 \midrule
 \led{g} \textbf{Láser}, \textbf{Osciloscopio}, \textbf{ESP32} & \led{g} verde = conectado y respondiendo. Amarillo = reintentando la conexión, o advertencia en la última orden o captura. \led{r} rojo = sin conexión. \led{n} gris = aún sin estado.\\
 \midrule
-\textbf{S1 S2 S3 S4} & Un LED por sensor. Verde = lectura válida. Rojo = ese sensor no responde o está fuera de 10--50~\si{\degreeCelsius}. Gris = no hay lectura reciente del ESP32.\\
+\textbf{S1 S2 S3 S4} & Un LED y la temperatura de cada sensor en \si{\degreeCelsius}. Verde = lectura válida. Rojo = ese sensor no responde o está fuera de 10--50~\si{\degreeCelsius}; su valor se muestra como «---». Gris = no hay lectura reciente del ESP32.\\
 \midrule
 \btn{$\circlearrowleft$ Reconectar} & Aparece junto al ESP32 si está desconectado.\\
 \midrule
-Número azul \textbf{«xx.xx~\si{\degreeCelsius}»} & Temperatura de la muestra (promedio que envía el ESP32), actualizada cada segundo. Si se pone gris y muestra \textbf{«---»}, no hay lectura de los últimos 3~s.\\
+Número azul \textbf{«Prom xx.xx~\si{\degreeCelsius}»} & Temperatura de la muestra: el promedio de los sensores que envía el ESP32, actualizado cada segundo. Es el valor que usa la secuencia por temperatura. Si se pone gris y muestra \textbf{«---»}, no hay lectura de los últimos 3~s.\\
 \midrule
 \btn{$\triangle$ Stop emergencia} & Siempre habilitado. Ver \S\ref{sec:emergencia}.\\
 \bottomrule
@@ -426,13 +426,13 @@ Reinicio tras un stop sin confirmar & «Reinicio necesario» (\S\ref{sec:falla})
   \item \textbf{Nº mediciones} (1 -- 9999, defecto 10).
   \item \textbf{Intervalo (s)} (15 -- 3600, defecto 60): tiempo entre el \textit{inicio} de una medición y el de la siguiente.
   \item Cada medición usa \textbf{Average con 100 promedios}, sin importar lo elegido en el panel del osciloscopio. Antes de empezar, la aplicación estima cuánto tarda una captura; si no cabe en el intervalo, no deja iniciar.
-  \item Si una captura se pasa del intervalo, su fila lleva en \cod{error\_desc} la nota \textit{«captura excedió el intervalo por N~s»}.
+  \item Si una captura se pasa del intervalo, la aplicación está diseñada para anotar en \cod{error\_desc} \textit{«captura excedió el intervalo por N~s»}; esta nota no se ha visto en uso, así que no confíes en ella para detectar retrasos.
 \end{itemize}
 \subsection*{Por temperatura}
 La muestra empieza caliente y \textbf{se enfría sola}; el sistema mide al pasar por cada temperatura objetivo, de la inicial hacia la final.
 \begin{itemize}
   \item \textbf{T inicial (\si{\degreeCelsius})} (defecto 35), \textbf{T final (\si{\degreeCelsius})} (defecto 20), \textbf{Paso (\si{\degreeCelsius})} (defecto 1.0, mayor que 0). Los objetivos van de T inicial a T final, bajando un paso cada vez.
-  \item Para cada objetivo, el osciloscopio empieza a acumular (Average, hasta 10000 promedios) cuando la muestra baja a objetivo + 0.1~\si{\degreeCelsius}, y se detiene y captura cuando baja a objetivo $-$ 0.1~\si{\degreeCelsius}. Se guardan la temperatura al abrir y al cerrar esa ventana y su duración.
+  \item Para cada objetivo, el osciloscopio empieza a acumular (Average, hasta 10000 promedios) cuando la muestra baja a objetivo + 0.02~\si{\degreeCelsius}, y se detiene y captura cuando baja a objetivo $-$ 0.02~\si{\degreeCelsius}. Se guardan la temperatura al abrir y al cerrar esa ventana y su duración. Con una ventana tan estrecha, cada captura reúne pocos promedios (de una decena a poco más de cien, según qué tan rápido se enfríe la muestra) y su ruido varía de un objetivo a otro.
   \item Los objetivos que la muestra ya rebasó al empezar se omiten, con un aviso.
   \item El rango concreto del barrido \textbf{lo decide quien mide}, dentro de 10--50~\si{\degreeCelsius}; anótalo en el Anexo A.
   \item Se recomiendan pasos de \textbf{0.5~\si{\degreeCelsius} o mayores}: los sensores digitales tienen exactitud y tiempo de conversión limitados. Con pasos menores de 0.2~\si{\degreeCelsius} las ventanas de objetivos vecinos se enciman.
@@ -447,6 +447,9 @@ La muestra empieza caliente y \textbf{se enfría sola}; el sistema mide al pasar
 \end{pasos}
 \begin{advertencia}{Durante la secuencia}
 El panel del osciloscopio, \btn{Capturar}, \btn{Guardar}, \textit{Abrir CSV\ldots} y \btn{Conexión} quedan \textbf{bloqueados} a propósito. No muevas escalas ni trigger del equipo mientras corre: se guardarían con cada medición y mezclarían condiciones.
+\end{advertencia}
+\begin{advertencia}{No toques Run/Stop en el osciloscopio}
+Durante una secuencia \textbf{no presiones Run/Stop ni Single en el panel frontal del osciloscopio}, aunque parezca que «se detuvo»: entre ventanas el osciloscopio espera a propósito. Si lo presionas, el promedio deja de reiniciarse y cada captura arrastra las anteriores. El sistema marca esas capturas con \cod{error\_flag}, pero ya no sirven: hay que repetir la secuencia.
 \end{advertencia}
 \subsubsection*{Cómo termina}
 \begin{tabla}{L{3.1cm}Y}
@@ -495,6 +498,7 @@ Primero eliges la carpeta de destino; después pregunta si incluir también los 
 
 % 9
 \section{Si algo falla}\label{sec:falla}
+\subsection*{Equipos y conexión}
 \begin{tabla}{L{3.6cm}Y}
 \toprule
 \textbf{Síntoma} & \textbf{Qué revisar}\\
@@ -507,6 +511,14 @@ Primero eliges la carpeta de destino; después pregunta si incluir también los 
 \midrule
 \led{r} Láser rojo & Cable y puerto en Conexión. No inicies secuencia.\\
 \midrule
+Aviso rojo \textit{«Láser en falla: revise el equipo»} y estado \textbf{FAULT} & El láser reportó una falla propia (enfriamiento, lámpara, interlock\ldots). Los controles quedan bloqueados y \btn{Detener} se desactiva. Revisa el panel del láser; para reiniciar la falla suele bastar con RUN desde el panel, y algunas solo se borran apagando con la llave.\\
+\bottomrule
+\end{tabla}
+\subsection*{Botones apagados y filas marcadas}
+\begin{tabla}{L{3.6cm}Y}
+\toprule
+\textbf{Síntoma} & \textbf{Qué revisar}\\
+\midrule
 \btn{Capturar} apagado & No has elegido canal, el osciloscopio está sin conexión, hay una captura en curso o una secuencia corriendo.\\
 \midrule
 \btn{Iniciar secuencia} apagado & Falta una captura manual guardada, o hay una secuencia en curso, o la aplicación pide reinicio (abajo).\\
@@ -516,6 +528,8 @@ Parámetros del láser apagados & El láser está en marcha o su estado es «?»
 Fila marcada \textit{«osciloscopio sin adquisición nueva»} & El osciloscopio no adquirió durante la captura: láser apagado o en E OFF, o el trigger no se disparó. Revisa y repite.\\
 \midrule
 Fila marcada \textit{«escala cambiada durante la captura\ldots»} & Se movió una perilla mientras se capturaba. Repite sin tocar el equipo.\\
+\midrule
+Filas marcadas con \textit{«exceso de adquisiciones»} o \textit{«ACQ:NUMACQ? cayó a mitad de la ventana»} & Alguien presionó Run/Stop o Single en el osciloscopio durante la secuencia, o se movió una escala. Esas capturas no sirven: repite la secuencia sin tocar el panel.\\
 \bottomrule
 \end{tabla}
 \subsection*{Mensajes que exigen reiniciar}
@@ -562,18 +576,21 @@ Con la \textbf{X} de la ventana no hay preguntas: se detiene la secuencia, se en
 \end{pasos}
 
 % 11
-\section[Qué enviarle al autor al terminar]{Qué enviarle al autor}\label{sec:enviar}
-\markboth{\thesection.\ Qué enviarle al autor}{}
+\section[Qué conservar al terminar y cómo reportar problemas]{Qué conservar y cómo reportar}\label{sec:enviar}
+\markboth{\thesection.\ Qué conservar y cómo reportar}{}
+\subsection*{Qué conservar de cada sesión}
 \begin{checklist}
-  \item Carpetas completas de las sesiones del día (.csv, .npy, metadatos, advertencias).
-  \item Hojas de los anexos A y C (foto o PDF anotado).
+  \item Carpetas completas de las sesiones del día (.csv, .npy, metadatos, advertencias), respaldadas fuera de la PC del laboratorio.
+  \item Hojas de los anexos A y C (foto o PDF anotado), junto a la carpeta de la sesión.
   \item Fotos del montaje y de la pantalla del osciloscopio (con hora visible).
   \item Capturas de pantalla de cualquier mensaje de error inesperado.
-  \item Si usaste el método manual (sin la aplicación), los archivos que guardó el osciloscopio.
+  \item Si también mediste con el método manual (sin la aplicación), los archivos que guardó el osciloscopio.
 \end{checklist}
 \begin{nota}{Reloj del osciloscopio}
 En una sesión el reloj del osciloscopio no coincidía con el de la PC. Anota ambas horas en el Anexo A para poder cuadrar fotos y datos.
 \end{nota}
+\subsection*{Cómo reportar un problema}
+Si algo se comporta distinto de lo que describe este manual, repórtalo en la sección \textit{Issues} del repositorio (enlace en la portada) con: la versión del software, qué hacías, qué esperabas, qué pasó, la captura del mensaje y, si se puede, la carpeta de la sesión. Lo marcado como \sv{sin verificar} en este manual es lo primero que conviene confirmar.
 \appendix
 \renewcommand{\thesection}{\Alph{section}}
 
@@ -637,9 +654,9 @@ En una sesión el reloj del osciloscopio no coincidía con el de la PC. Anota am
 \anexo{B}{Protocolo sugerido: manual vs.\ automático}{ (para anotar)}\label{anx:protocolo}
 \begingroup\small\setlength{\parskip}{1.5mm}
 \begin{nota}{Es una propuesta}
-Lo define Arturo; edita, tacha o añade. Se escribe aquí para que ambas mediciones sean \textbf{comparables}.
+Lo define el responsable del arreglo; edita, tacha o añade. Se escribe aquí para que ambas mediciones sean \textbf{comparables}.
 \end{nota}
-\textbf{Idea:} la misma muestra (agua destilada), el mismo montaje y el mismo día, medida primero con el método habitual (sin la aplicación) y luego con el sistema automatizado, y comparar.
+\textbf{Idea:} la misma muestra, el mismo montaje y el mismo día, medida primero con el método habitual (sin la aplicación) y luego con el sistema automatizado, y comparar.
 \subsection*{Condiciones que deben ser idénticas}
 \begin{checklist}
   \item Misma muestra, mismo volumen y misma celda, sin moverla entre métodos.
@@ -651,7 +668,7 @@ Lo define Arturo; edita, tacha o añade. Se escribe aquí para que ambas medicio
 \end{checklist}
 \subsection*{Orden propuesto}
 \begin{pasos}
-  \item Método habitual de Arturo: \hueco{8mm} capturas. Archivos: \hueco{4.2cm}
+  \item Método habitual del laboratorio (sin la aplicación): \hueco{8mm} capturas. Archivos: \hueco{4.2cm}
   \item Sistema automatizado: captura manual de prueba + secuencia de \hueco{8mm} mediciones.
 \end{pasos}
 \vspace{1.5mm}
