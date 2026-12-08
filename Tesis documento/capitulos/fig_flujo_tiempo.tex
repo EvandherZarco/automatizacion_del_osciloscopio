@@ -1,0 +1,47 @@
+% =========================================================
+% Figura: diagrama de flujo de la secuencia en modo tiempo
+% Requiere: \usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+% =========================================================
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      font=\footnotesize,
+      every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\relax}},
+      proceso/.style={draw, rounded corners=2pt, align=center,
+        text width=62mm, minimum height=9mm, inner sep=2pt},
+      extremo/.style={proceso, rounded corners=4.5mm, fill=black!6},
+      decision/.style={draw, diamond, aspect=2.6, align=center,
+        inner sep=0.5pt, text width=40mm},
+      aviso/.style={proceso, dashed, text width=36mm},
+      flecha/.style={-{Stealth[length=2mm]}, thick},
+      node distance=6mm and 9mm
+    ]
+    \node[extremo] (ini) {El operador fija el número de capturas $N$\\
+      y el intervalo (mín.\ \SI{15}{\second})};
+    \node[decision, below=of ini] (est) {¿El intervalo cubre la duración estimada de una captura?};
+    \node[aviso, right=of est] (rech) {No deja iniciar e indica el
+      intervalo mínimo realizable};
+    \node[proceso, below=of est] (run) {Inicia la captura: \texttt{ACQ:STATE RUN}\\
+      (\textit{Average}, 100 promedios, \texttt{STOPAFTER SEQUENCE})};
+    \node[proceso, below=of run] (poll) {Consulta \texttt{ACQ:STATE?} hasta que el
+      osciloscopio termina el promedio};
+    \node[proceso, below=of poll] (cap) {Transfiere con \texttt{CURVE?}, verifica la
+      adquisición nueva (\cref{fig:flujo_testigo}) y guarda la fila};
+    \node[decision, below=of cap] (mas) {¿Quedan capturas?};
+    \node[proceso, right=of mas] (esp) {Espera el inicio del\\siguiente intervalo};
+    \node[extremo, below=of mas] (fin) {Fin de la secuencia};
+
+    \draw[flecha] (ini) -- (est);
+    \draw[flecha] (est) -- node[above]{No} (rech);
+    \draw[flecha] (est) -- node[right]{Sí} (run);
+    \draw[flecha] (run) -- (poll);
+    \draw[flecha] (poll) -- (cap);
+    \draw[flecha] (cap) -- (mas);
+    \draw[flecha] (mas) -- node[above]{Sí} (esp);
+    \draw[flecha] (esp) |- (run);
+    \draw[flecha] (mas) -- node[right]{No} (fin);
+  \end{tikzpicture}
+  \caption{Flujo de la secuencia automática en modo tiempo. El intervalo
+    se mide entre el inicio de una captura y el de la siguiente.}
+  \label{fig:flujo_tiempo}
+\end{figure}

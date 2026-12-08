@@ -15,7 +15,7 @@ Laboratorio de Fotofísica y Películas Delgadas del ICAT, cuya operación
 manual exigía coordinar el disparo del láser, la adquisición del
 osciloscopio y el registro de la temperatura de la muestra en cada
 punto experimental. El resultado es un sistema de control e
-instrumentación orientado a software: los tres instrumentos se operan
+instrumentación orientado a \textit{software}: los tres instrumentos se operan
 desde una sola aplicación, la secuencia de medición se ejecuta sin
 intervención entre puntos, y cada captura queda guardada junto con los
 metadatos necesarios para reconstruirla en unidades físicas. El aporte es ese sistema y la
@@ -47,7 +47,7 @@ salvedades se desarrollan en las limitaciones que cierran esta sección.
     \cref{sec:reconstruccion_escalas} &
     Cumplido; testigo de adquisición nueva validado en capturas
     manuales con el equipo descrito en la \cref{sec:equipos}; la versión
-    corregida para los modos automáticos, verificada sin hardware y con
+    corregida para los modos automáticos, verificada sin \textit{hardware} y con
     instrumentos (\cref{sec:sesiones_congeladas}) \\
     \addlinespace[2pt]
     3 & Interfaz de temperatura &
@@ -73,7 +73,7 @@ salvedades se desarrollan en las limitaciones que cierran esta sección.
     \cref{tab:resumen_validacion}; 51 casos de interfaz y 12 de sesión
     reabierta &
     Cumplido con salvedades; simulador, verificador y pruebas de la
-    interfaz corridos sin hardware con la versión del 3 de octubre; el
+    interfaz corridos sin \textit{hardware} con la versión del 3 de octubre; el
     verificador y su prueba de mutación se repitieron el 3 de diciembre
     de 2026; el simulador, repetido el 3 de noviembre, mostró un caso no
     determinista (caso~6) \\
@@ -110,14 +110,14 @@ ocurrir una sesión completa con el promedio acumulado.
 
 El acceso al laboratorio fue el recurso más escaso, y obligó a separar
 lo que depende de la lógica del programa ---validable por simulación,
-sesiones sintéticas y pruebas de la interfaz sin hardware--- de lo que
+sesiones sintéticas y pruebas de la interfaz sin \textit{hardware}--- de lo que
 depende de la respuesta efectiva del equipo (\cref{sec:validacion}). La
 separación tiene una frontera que los resultados hicieron visible:
 dos de las cinco comprobaciones con instrumento no resultaron conformes
 en su primera ejecución y no podían detectarse por simulación, y el
 mismo testigo de adquisición que había
-pasado sus pruebas sin hardware falló en la primera secuencia
-automática con el equipo. Las pruebas sin hardware establecen que la
+pasado sus pruebas sin \textit{hardware} falló en la primera secuencia
+automática con el equipo. Las pruebas sin \textit{hardware} establecen que la
 lógica reacciona como se pretende; no que las condiciones se presenten
 en el equipo real como se supuso. La herramienta de verificación de
 sesiones no se dio por buena porque pasara sus pruebas, sino porque una
@@ -143,7 +143,7 @@ ejercitó por simulación y se recorrió contra los tres instrumentos
 reales sobre agua, en enfriamiento pasivo; ambos modos automáticos se
 recorrieron con el formato de 34 columnas en las sesiones del 3 de
 noviembre de 2026, que revelaron la falla del testigo de adquisición
-(falla~14). La versión corregida se verificó sin hardware y, el 5 de
+(falla~14). La versión corregida se verificó sin \textit{hardware} y, el 5 de
 noviembre, marcó en el momento de ocurrir una sesión completa con el
 promedio acumulado (\cref{sec:sesiones_congeladas}). La prueba
 integrada (\cref{sec:prueba_integrada}) se apoya en las sesiones del 3 y
@@ -152,7 +152,7 @@ establecido el
 comportamiento del sistema sobre otros líquidos, intervalos más amplios
 o regímenes distintos del enfriamiento pasivo, y el modo por temperatura
 recorre solo objetivos en descenso (\cref{sec:secuencia}). En la
-ejecución completa sin hardware apareció el diálogo «Dispositivo
+ejecución completa sin \textit{hardware} apareció el diálogo «Dispositivo
 crítico desconectado»; se atribuyó a la ausencia de la biblioteca del
 láser en el entorno de prueba, pero la atribución no se ha confirmado en
 el equipo.
@@ -223,7 +223,7 @@ temperatura en ascenso. Soportar ambos sentidos es un cambio acotado en
 la lógica de la secuencia, pero exige una fuente de calor controlada en
 la celda, y debe hacerse junto con ella.
 
-\subsection{Mejoras al hardware}
+\subsection{Mejoras al \textit{hardware}}
 
 El módulo de temperatura podría sustituir la comunicación USB-serial
 por una conexión inalámbrica y alimentarse directamente del puerto USB
@@ -248,7 +248,7 @@ podría detener el láser entre ventanas y reanudarlo con esa anticipación
 respecto de la apertura que predice la velocidad de enfriamiento,
 reduciendo la energía depositada en la muestra.
 
-\subsection{Mejoras al software}
+\subsection{Mejoras al \textit{software}}
 
 La prueba de mutación del verificador (\cref{sec:val_verificador}) se
 aplicó a mano; incorporarla como procedimiento automatizado es lo que

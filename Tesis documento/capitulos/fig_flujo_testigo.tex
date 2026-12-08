@@ -1,0 +1,60 @@
+% =========================================================
+% Figura: verificación de adquisición nueva en los modos automáticos
+% Requiere: \usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+% =========================================================
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      font=\footnotesize,
+      every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\relax}},
+      proceso/.style={draw, rounded corners=2pt, align=center,
+        text width=62mm, minimum height=8mm, inner sep=2pt},
+      extremo/.style={proceso, rounded corners=4mm, fill=black!6},
+      decision/.style={draw, diamond, aspect=2.8, align=center,
+        inner sep=0.5pt, text width=38mm},
+      marca/.style={draw, dashed, rounded corners=2pt, align=left,
+        text width=38mm, inner sep=2pt, font=\scriptsize},
+      flecha/.style={-{Stealth[length=2mm]}, thick},
+      amarca/.style={-{Stealth[length=1.6mm]}, dashed, black!60},
+      node distance=5mm and 9mm
+    ]
+    \node[proceso] (prev) {Lee \texttt{ACQ:NUMACQ?} y envía \texttt{ACQ:STATE RUN}};
+    \node[decision, below=of prev] (base) {¿En \SI{3}{\second} aparece una lectura menor que la previa o igual a 0?};
+    \node[proceso, below=of base] (cap) {Esa lectura es la base; transcurre la captura};
+    \node[decision, below=of cap] (nueva) {¿El contador subió respecto a la base?};
+    \node[decision, below=of nueva] (modo) {¿Modo?};
+    \node[proceso, below=9mm of modo, xshift=-34mm, text width=44mm] (tiempo)
+      {\textbf{Tiempo:} ¿promedio completo ($k \ge N$) y $k \le N$?};
+    \node[proceso, below=9mm of modo, xshift=26mm, text width=56mm] (temp)
+      {\textbf{Temperatura:} ¿el contador no cayó a mitad de la ventana,
+       el total no excede duración $\times$ \SI{10}{\hertz} $+$\SI{15}{\percent}
+       y las escalas al abrir y cerrar coinciden?};
+    \coordinate (junta) at ([yshift=-5mm]modo |- temp.south);
+    \node[decision, below=5mm of junta] (nrpt) {¿Longitud de la curva igual a \texttt{NR\_PT}?};
+    \node[extremo, below=of nrpt] (fila) {Guarda la fila; con cualquier marca,
+      \texttt{error\_flag}~=~1 y la marca en \texttt{error\_desc}};
+
+    \node[marca, right=of base] (m1) {No: \texttt{ACQ:NUMACQ? no mostró el reinicio tras RUN}};
+    \node[marca, right=of nueva] (m2) {No: \texttt{osciloscopio sin adquisición nueva}};
+    \node[marca, right=of nrpt] (m5) {No: \texttt{curva de $n$ puntos y NR\_PT=\ldots}};
+
+    \draw[flecha] (prev) -- (base);
+    \draw[flecha] (base) -- node[right]{Sí} (cap);
+    \draw[flecha] (cap) -- (nueva);
+    \draw[flecha] (nueva) -- node[right]{Sí} (modo);
+    \draw[flecha] (modo.west) -| (tiempo.north);
+    \draw[flecha] (modo.east) -| (temp.north);
+    \draw[thick] (tiempo.south) |- (junta);
+    \draw[thick] (temp.south) |- (junta);
+    \draw[flecha] (junta) -- (nrpt.north);
+    \draw[flecha] (nrpt) -- node[right]{Sí} (fila);
+    \draw[amarca] (base) -- (m1);
+    \draw[amarca] (nueva) -- (m2);
+    \draw[amarca] (nrpt) -- (m5);
+  \end{tikzpicture}
+  \caption{Verificación de adquisición nueva en los modos automáticos. Una
+    condición incumplida no detiene la secuencia: agrega a la fila la marca
+    correspondiente (\cref{sec:verificacion_adquisicion}) y la captura
+    sigue el flujo.}
+  \label{fig:flujo_testigo}
+\end{figure}

@@ -261,7 +261,7 @@ de \SI{1064}{\nano\meter}. La frecuencia de repetición de
 \SI{10}{\hertz} de la \cref{tab:laser} es el valor nominal del
 fabricante, y el sistema no la emplea para contar pulsos: el número de
 adquisiciones que integra cada captura se lee del propio osciloscopio
-(\texttt{ACQ:NUMACQ?}) y se guarda junto con ella. El software usa el
+(\texttt{ACQ:NUMACQ?}) y se guarda junto con ella. El \textit{software} usa el
 valor nominal de \SI{10}{\hertz} solo para estimar la duración de una
 captura y para acotar el exceso de adquisiciones en modo temperatura. La
 tasa medida en el osciloscopio varió entre sesiones: de 9.1 a 10.0
@@ -468,7 +468,7 @@ En el modo de adquisición controlada por evento externo, empleado por
 la medición por temperatura, la aplicación inicia y detiene la
 integración de forma explícita mediante \texttt{ACQ:STATE RUN} y
 \texttt{ACQ:STATE STOP}, en función de una condición evaluada por el
-software. El número de promedios se fija en \num{10000} para que el
+\textit{software}. El número de promedios se fija en \num{10000} para que el
 instrumento no concluya la secuencia por sí mismo. El osciloscopio
 actúa entonces como integrador y el número de adquisiciones
 promediadas queda determinado por la duración del intervalo, siempre
@@ -649,15 +649,15 @@ variaciones observadas.
 El módulo se compone de un microcontrolador ESP32 WROOM-32
 \cite{EspressifWROOM32} y cuatro sensores digitales de temperatura
 DS18B20 \cite{MaximDS18B20} en encapsulado sumergible.
-Cada sensor se conecta a un bus 1-Wire independiente, sobre las líneas
+Cada sensor se conecta a un \textit{bus} 1-Wire independiente, sobre las líneas
 de entrada y salida de propósito general 16, 17, 18 y 19 del
 microcontrolador, con una resistencia de polarización de
-\SI{4.7}{\kilo\ohm} por bus. Los sensores se alimentan por su terminal
+\SI{4.7}{\kilo\ohm} por \textit{bus}. Los sensores se alimentan por su terminal
 VDD desde la salida de \SI{3.3}{\volt} del propio microcontrolador, y no
 en modo parásito. La alternativa
-habitual ---un único bus compartido por los cuatro sensores--- reduce
+habitual ---un único \textit{bus} compartido por los cuatro sensores--- reduce
 el cableado, pero hace que el fallo de un dispositivo o de su conexión
-degrade la lectura de los cuatro. Con buses separados, la pérdida de un
+degrade la lectura de los cuatro. Con \textit{buses} separados, la pérdida de un
 sensor deja intactos a los restantes y resulta además localizable, pues
 la línea afectada identifica al dispositivo. La
 \cref{fig:modulo_temperatura} muestra esta topología.
@@ -693,9 +693,9 @@ una resolución de \SI{0.0625}{\celsius} y una muestra que se enfría
 lentamente, dos tramas consecutivas idénticas son lo normal en un sensor
 sano, y en las sesiones de noviembre de 2026 la marca aparece activa en
 el \SI{81}{\percent} de las lecturas. Esa función la cumple el contador
-de fallos del firmware que se describe a continuación.
+de fallos del \textit{firmware} que se describe a continuación.
 
-\subsection{Consideraciones de firmware}
+\subsection{Consideraciones de \textit{firmware}}
 
 La adquisición de los cuatro sensores incorpora cuatro decisiones que
 merecen mención.
@@ -709,8 +709,8 @@ concluida y no a una medición válida.
 La segunda es la detección de desconexión. Un sensor que deja de
 responder produciría, con la implementación más directa, la repetición
 indefinida de su última lectura válida, que es la peor forma de fallar:
-el dato sigue pareciendo bueno. El firmware lleva por ello un contador
-de fallos consecutivos por bus, en el que cuenta también la lectura de
+el dato sigue pareciendo bueno. El \textit{firmware} lleva por ello un contador
+de fallos consecutivos por \textit{bus}, en el que cuenta también la lectura de
 \SI{85}{\celsius}. Durante los dos primeros fallos repite el último
 valor válido, para tolerar una conversión fallida aislada; al tercero
 declara el sensor desconectado y emite un valor no numérico en lugar
@@ -718,22 +718,22 @@ de repetir el anterior. La recuperación es automática en cuanto el
 sensor vuelve a responder. Las repeticiones toleradas quedan visibles
 en las columnas de valor repetido del registro descritas arriba.
 
-La tercera es la identificación de los sensores. En un bus compartido,
+La tercera es la identificación de los sensores. En un \textit{bus} compartido,
 la correspondencia entre el índice de lectura y el sensor físico
-depende del orden de respuesta en el bus, de modo que una misma
+depende del orden de respuesta en el \textit{bus}, de modo que una misma
 posición del arreglo puede referirse a dispositivos distintos en
-lecturas sucesivas. La topología de un sensor por bus elimina esa
+lecturas sucesivas. La topología de un sensor por \textit{bus} elimina esa
 ambigüedad sin necesidad de direccionamiento explícito: cada objeto de
 lectura interroga una única línea, y el índice cero de esa línea
 corresponde invariablemente al mismo dispositivo. La identificación
-queda así resuelta por el cableado y no por el firmware.
+queda así resuelta por el cableado y no por el \textit{firmware}.
 
 La cuarta es el manejo del tiempo de conversión. A resolución de
 \SI{12}{bits} la conversión de temperatura requiere aproximadamente
 \SI{750}{\milli\second}. Bloquear el ciclo de ejecución durante ese
 intervalo impide atender los comandos entrantes, por lo que la
 conversión se solicita y se recoge de forma no bloqueante,
-permitiendo que el firmware permanezca receptivo mientras la
+permitiendo que el \textit{firmware} permanezca receptivo mientras la
 conversión se encuentra en curso.
 
 \subsection{Colocación de los sensores}
@@ -742,10 +742,10 @@ El módulo emplea cuatro sensores DS18B20 en encapsulado sumergible
 \cite{MaximDS18B20}, uno en cada una de las cuatro esquinas de la celda,
 completamente sumergidos y próximos al fondo de la cavidad.
 
-Cada sensor se conecta a un bus 1-Wire propio del ESP32, en las líneas
+Cada sensor se conecta a un \textit{bus} 1-Wire propio del ESP32, en las líneas
 de entrada y salida de propósito general 16, 17, 18 y 19 (una por
 sensor), con una resistencia de polarización de \SI{4.7}{\kilo\ohm} por
-bus. Los sensores se alimentan por su terminal VDD desde la salida de
+\textit{bus}. Los sensores se alimentan por su terminal VDD desde la salida de
 \SI{3.3}{\volt} del microcontrolador, y no en modo parásito
 (\cref{fig:modulo_temperatura}).
 

@@ -1,0 +1,61 @@
+% =========================================================
+% Figura: diagrama de flujo de la secuencia en modo temperatura
+% Requiere: \usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+% =========================================================
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      font=\footnotesize,
+      every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\relax}},
+      proceso/.style={draw, rounded corners=2pt, align=center,
+        text width=66mm, minimum height=9mm, inner sep=2pt},
+      extremo/.style={proceso, rounded corners=4.5mm, fill=black!6},
+      decision/.style={draw, diamond, aspect=2.6, align=center,
+        inner sep=0.5pt, text width=40mm},
+      aviso/.style={proceso, dashed, text width=34mm},
+      flecha/.style={-{Stealth[length=2mm]}, thick},
+      node distance=5.5mm and 8mm
+    ]
+    \node[extremo] (ini) {El operador fija $T_\text{inicial}$, $T_\text{final}$ y el paso;\\
+      el láser debe estar en \texttt{RUN}};
+    \node[proceso, below=of ini] (conf) {Memoriza el modo del osciloscopio y lo configura:\\
+      \textit{Average}, 10\,000 promedios. Omite, con aviso, los objetivos ya rebasados};
+    \node[proceso, below=of conf] (obj) {Siguiente objetivo $T_\text{obj}$ (de mayor a menor)};
+    \node[proceso, below=of obj] (lee) {Lee la temperatura cada \SI{0.5}{\second}\\
+      (mediana móvil de 3 lecturas)};
+    \node[decision, below=of lee] (abre) {¿$T \le T_\text{obj} + m$\\en 2 lecturas seguidas?};
+    \node[aviso, right=22mm of lee] (sin) {Sin lectura reciente:\\aviso a los \SI{30}{\second},\\
+      aborto a los \SI{300}{\second}};
+    \node[proceso, below=of abre] (run) {Reafirma \texttt{STOP}, \textit{Average} y
+      \texttt{STOPAFTER SEQUENCE};\\abre la ventana: \texttt{ACQ:STATE RUN}};
+    \node[proceso, below=of run] (acum) {El osciloscopio acumula; la aplicación
+      muestrea \texttt{ACQ:NUMACQ?} cada \SI{0.5}{\second}};
+    \node[decision, below=of acum] (cierra) {¿$T \le T_\text{obj} - m$\\en 2 lecturas seguidas?};
+    \node[proceso, below=of cierra] (stop) {Cierra la ventana: \texttt{ACQ:STATE STOP};\\
+      transfiere con \texttt{CURVE?}, verifica (\cref{fig:flujo_testigo})\\
+      y guarda la fila con las temperaturas y la duración};
+    \node[decision, below=of stop] (mas) {¿Quedan objetivos?};
+    \node[extremo, below=of mas] (fin) {Modo seguro: desactiva el láser; el osciloscopio
+      recupera su modo; informa las filas marcadas};
+
+    \draw[flecha] (ini) -- (conf);
+    \draw[flecha] (conf) -- (obj);
+    \draw[flecha] (obj) -- (lee);
+    \draw[flecha] (lee) -- (abre);
+    \draw[-, dashed, black!55] (lee) -- (sin);
+    \draw[flecha] (abre.west) -- ++(-6mm,0) node[above, pos=0.5]{No} |- (lee.west);
+    \draw[flecha] (abre) -- node[right]{Sí} (run);
+    \draw[flecha] (run) -- (acum);
+    \draw[flecha] (acum) -- (cierra);
+    \draw[flecha] (cierra.west) -- ++(-6mm,0) node[above, pos=0.5]{No} |- (acum.west);
+    \draw[flecha] (cierra) -- node[right]{Sí} (stop);
+    \draw[flecha] (stop) -- (mas);
+    \draw[flecha] (mas.east) -- ++(30mm,0) node[above, pos=0.4]{Sí} |- (obj.east);
+    \draw[flecha] (mas) -- node[right]{No} (fin);
+  \end{tikzpicture}
+  \caption{Flujo de la secuencia automática en modo temperatura. La muestra
+    se enfría sola; cada captura promedia las adquisiciones obtenidas
+    mientras la temperatura atraviesa la banda $T_\text{obj} \pm m$, con
+    $m = \SI{0.02}{\celsius}$ en la versión entregada.}
+  \label{fig:flujo_temperatura}
+\end{figure}

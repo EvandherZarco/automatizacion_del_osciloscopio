@@ -3,10 +3,10 @@
 \label{sec:sistema}
 % =========================================================
 
-El software se desarrolló como una aplicación de escritorio en
+El \textit{software} se desarrolló como una aplicación de escritorio en
 Python~3.12 con interfaz gráfica basada en \texttt{PySide6}~6.11
 \cite{PySide6}, el
-enlace oficial de Qt~6 para Python. Cada subsistema de hardware
+enlace oficial de Qt~6 para Python. Cada subsistema de \textit{hardware}
 corresponde a un paquete independiente, y la interfaz gráfica actúa
 como coordinador de alto nivel.
 
@@ -32,7 +32,7 @@ los siguientes.
     (\cref{sec:verificacion_adquisicion}).
   \item \texttt{temperatura/} — hilo de lectura continua de los cuatro
     DS18B20 a través del ESP32; conserva la última lectura e indica si
-    es reciente. El firmware está en \texttt{esp32/temperatura/}.
+    es reciente. El \textit{firmware} está en \texttt{esp32/temperatura/}.
   \item \texttt{medicion/} — orquestador de la secuencia y lógica de
     disparo por tiempo o por temperatura; las anomalías se emiten como
     advertencias sin interrumpir la secuencia.
@@ -51,7 +51,7 @@ los siguientes.
 
 Fuera de \texttt{app/}, \texttt{herramientas/} y
 \texttt{codigos\_de\_prueba/} reúnen los programas de verificación y las
-pruebas de la interfaz sin hardware (\cref{sec:validacion}). La
+pruebas de la interfaz sin \textit{hardware} (\cref{sec:validacion}). La
 \cref{fig:arquitectura} resume la organización: el módulo de medición
 ocupa la posición central y coordina a los tres instrumentos.
 
@@ -78,7 +78,7 @@ seguridad del haz, y su ausencia se registra en cada medición afectada
 
 \texttt{PySide6} se eligió por su compatibilidad nativa con Qt~6, su
 soporte de largo plazo y la disponibilidad de \texttt{pyqtgraph} para
-visualización en tiempo real. Todas las operaciones de hardware se
+visualización en tiempo real. Todas las operaciones de \textit{hardware} se
 ejecutan en hilos secundarios (\texttt{QThread}) y comunican su
 resultado al hilo principal mediante señales Qt, porque bloquear ese hilo
 durante una transferencia o una espera de conexión deja la ventana sin
@@ -130,13 +130,13 @@ arranca, si el osciloscopio rechaza la configuración del modo, o si en
 modo temperatura la lectura falta durante más de \SI{300}{\second}
 (\cref{sec:secuencia}).
 
-La última decisión de esta subsección no es de software, pero condiciona
-lo que el software puede informar. Los cuatro sensores de temperatura
-admiten compartir un mismo bus 1-Wire, que es su modo de empleo
-habitual; en este montaje cada uno ocupa un bus propio, según se muestra
+La última decisión de esta subsección no es de \textit{software}, pero condiciona
+lo que el \textit{software} puede informar. Los cuatro sensores de temperatura
+admiten compartir un mismo \textit{bus} 1-Wire, que es su modo de empleo
+habitual; en este montaje cada uno ocupa un \textit{bus} propio, según se muestra
 en la \cref{fig:modulo_temperatura}. La razón es de diagnóstico: sobre
-un bus compartido, la caída de un sensor se manifiesta como una lectura
-ausente entre varias y exige identificar cuál falló; con buses
+un \textit{bus} compartido, la caída de un sensor se manifiesta como una lectura
+ausente entre varias y exige identificar cuál falló; con \textit{buses}
 separados, la línea que deja de responder nombra al dispositivo sin
 ambigüedad. Esa correspondencia es la que permite que el registro de
 sesión consigne qué sensor se perdió y no solo que se perdió alguno,
@@ -373,7 +373,7 @@ reglas de diseño que de ellos resultaron, en la
     puerto serie del ESP32 se abre con las líneas DTR y RTS en bajo,
     para no activar el circuito de reinicio automático de la placa, y
     a continuación se le envía la orden \texttt{START}, ya que el
-    firmware conserva detenida la transmisión si la sesión anterior
+    \textit{firmware} conserva detenida la transmisión si la sesión anterior
     terminó con \texttt{STOP}.
 
   \item \textbf{Aviso de inactividad.} Con el láser en \texttt{RUN} y
@@ -416,7 +416,9 @@ durante la secuencia una captura excede el intervalo, el diseño prevé
 anotar el exceso en \texttt{error\_desc}, sin activar
 \texttt{error\_flag}; ese aviso no se presentó en ninguna sesión y su
 funcionamiento no se ha verificado, ni en las pruebas ni con el
-equipo.
+equipo. La \cref{fig:flujo_tiempo} resume el flujo de este modo.
+
+\input{capitulos/fig_flujo_tiempo}
 
 \subsubsection{Modo temperatura}
 
@@ -488,7 +490,10 @@ hace en el análisis posterior con las
 \cref{eq:conv_voltaje,eq:conv_tiempo}. Al agotarse los objetivos, el
 modo seguro desactiva el láser, el osciloscopio recupera el modo y los
 promedios memorizados y la interfaz informa cuántas mediciones quedaron
-con \texttt{error\_flag}.
+con \texttt{error\_flag}. La \cref{fig:flujo_temperatura} resume este
+flujo.
+
+\input{capitulos/fig_flujo_temperatura}
 
 \paragraph{Reglas comunes a ambos modos.} Cada medición, en cualquiera
 de los dos modos, se procesa con las mismas reglas. Si el ESP32 no tiene una lectura reciente, la
@@ -556,7 +561,10 @@ de promedios no se alcanza por diseño, el contador se muestrea cada
 \SI{0.5}{\second} y una caída a mitad de la ventana marca la captura; el
 total de adquisiciones no puede exceder la duración de la ventana por la
 frecuencia del láser (\SI{10}{\hertz}) con \SI{15}{\percent} de tolerancia; y las
-escalas leídas al abrir y al cerrar la ventana deben coincidir.
+escalas leídas al abrir y al cerrar la ventana deben coincidir. La
+\cref{fig:flujo_testigo} resume estas comprobaciones.
+
+\input{capitulos/fig_flujo_testigo}
 
 \paragraph{Coherencia y retorno a marcha.} Toda captura compara la
 longitud del arreglo con \texttt{NR\_PT} del preámbulo. Las capturas
@@ -614,7 +622,7 @@ posterior sin emisión se marcó aunque su registro difería del anterior,
 lo que confirma que la diferencia de arreglos no sirve como testigo.
 Estas capturas se tomaron el 22 de septiembre con una versión anterior
 a la del 3 de octubre. La versión corregida para los modos automáticos
-se verificó sin hardware con nueve casos
+se verificó sin \textit{hardware} con nueve casos
 (\texttt{probar\_\allowbreak{}testigo\_\allowbreak{}adquisicion.py}) y con instrumentos el 5 de
 noviembre, cuando marcó todas las capturas de la sesión
 \texttt{20261105\_184959} (\cref{sec:sesiones_congeladas}); no se han
